@@ -19,6 +19,7 @@ Reusable agent skills for scientifically rigorous, productive bioinformatics wor
 | [samap-alignment](skills/samap-alignment/SKILL.md) | SAMap cross-species scRNA-seq: input and identifier contracts, homology-graph build or reuse, per-species SAM fits, joint scoring, reference-composition sensitivities and claim checks. |
 | [scientific-report-writing](skills/scientific-report-writing/SKILL.md) | Reader-facing scientific narratives organized around research questions and selected evidence, with technical provenance maintained separately. |
 | [bioinformatics-skill-authoring](skills/bioinformatics-skill-authoring/SKILL.md) | Turn a completed analysis into a validated skill: scope and genre, evidence/decision boundary, SKILL.md grammar, synthetic validation, README indexing and installation. Includes a read-only structural checker. |
+| [cluster-lineage-tracing](skills/scRNAseq/cluster-lineage-tracing/SKILL.md) | Cluster ancestry: question classification, partition audit, direction-bearing evidence, size-matched flow, six-control falsification and claim-level wording. Includes R audit helpers and synthetic tests. |
 
 The scRNA-seq collection is under `skills/scRNAseq/`. Install the complete
 `seurat-qc-clustering` subfolder using the discovery paths below. This skill requires R/Seurat,
@@ -200,6 +201,15 @@ headings in older skills. The checker is structural only and does not judge
 scope, scientific quality or activation. Run
 `python skills/bioinformatics-skill-authoring/tests/test_check_skill.py` to
 repeat the portable tests.
+
+`cluster-lineage-tracing` passed eight synthetic R fixtures on 2026-11-19
+(R 4.4.2, Matrix 1.7.2, RANN 2.6.2): separated and overlapping pairs, directed
+and reversed chains, a symmetric graph, per-sample sign agreement, bridge doublet
+enrichment, shuffled cell order and invalid-input rejection. A real-data audit on
+a 57,851-cell object (persistent session `scentinel-lineage-r`, Slurm job 46638)
+exercised the partition, composition, resolution and size-matched adjacency steps
+and produced the size-bias and not-assessable rules now in the skill. The fixtures
+validate software behaviour; neither run establishes a biological lineage.
 
 On an HPC, run resource-consuming checks through your scheduler. The skill can also be checked with Codex's official `skill-creator/scripts/quick_validate.py` when available.
 
