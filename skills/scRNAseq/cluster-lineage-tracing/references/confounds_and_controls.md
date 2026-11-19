@@ -83,12 +83,15 @@ producing the arrow.
 
 ## Size bias in a symmetric graph
 
-A kNN adjacency is symmetric, yet the per-cell edge fractions are not: the smaller
-cluster spends more of its neighbours on the larger one. A raw comparison can
-therefore report the opposite direction to the one that would survive matching.
-Match n per cluster, recompute the graph inside the matched set, and compare the
-two orientations. Residual asymmetry after matching is a density or geometry
-effect at the boundary, not ancestry.
+A kNN adjacency is not symmetric: cell i can have j among its k neighbours without
+the reverse. The per-cell fraction also scales with the source cluster size, and a
+cluster-pair total scales with cells times k, so an unnormalised comparison can
+report the opposite direction to the one that survives correction.
+
+Correct in this order. Divide by cells times k. Then compare the two orientations.
+Then match n and recompute inside the matched set. Then report local density,
+because residual asymmetry after matching is a density or geometry effect at the
+boundary, not ancestry.
 
 A cluster with several similarly strong neighbours is a junction. Report the
 competing edges and treat a linear chain through a junction as a hypothesis that

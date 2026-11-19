@@ -29,9 +29,17 @@ Project `SCENTINELsep25_mar26_int`, accepted gal-reference object (57,851 cells,
   57,851 cells, so bridge enrichment cannot be estimated from the accepted object.
 - Cross-resolution Jaccard ranged from 0.14 to 0.96. This measured split and
   merge, and was replaced in the skill by a resampling-at-one-resolution rule.
-- Size-matched adjacency at n = 500 per cluster reversed the apparent direction
-  on every pair, because the larger cluster receives more edges than it sends.
-  This is the observation behind the size-bias section.
+- The first topology run divided cluster-pair totals by k rather than by cells
+  times k, which inflated every edge by the source cluster size. The corrected
+  per-cell fractions were nearly symmetric, so the apparent reversal came from the
+  normalisation rather than from biology. This is the observation behind the
+  normalisation order in the size-bias section.
+- A random-mixing lift (symmetrised edges over `2 * k * n_a * n_b / N`) placed one
+  pair at 1.08 and every other tested pair below 1. The global null understates
+  expected cross-cluster edges on a manifold, so the lift ranks depletion rather
+  than testing ancestry.
+- Cell-cycle phase was absent from the accepted object, so the cycling-versus-
+  quiescent hypothesis could not be tested. This produced the not-assessable rule.
 - The upstream cluster of the calibration edge had two similarly strong
   neighbours, so the proposed chain passed through a junction rather than a
   sequence.

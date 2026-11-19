@@ -110,8 +110,10 @@ plausible.
 Report a directed matrix with both orientations and with the normalisation
 stated. Per-source and per-cell normalisations answer different questions:
 per-source asks whether cells leave, per-cell asks how far the average cell goes.
-A symmetric graph returns unequal per-cell fractions when cluster sizes differ, so
-match n before reading an asymmetry.
+A cluster-pair total scales with the source cluster size, so divide by cells times
+k before comparing pairs. A directed kNN graph is not symmetric even when the
+point cloud is, and its per-cell fractions also depend on local density; report
+both before reading an asymmetry.
 
 ```r
 source("scripts/lineage_audit.R")
