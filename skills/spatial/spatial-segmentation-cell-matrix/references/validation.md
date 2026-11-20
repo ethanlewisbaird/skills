@@ -1,0 +1,73 @@
+# Validation record
+
+## Synthetic tests
+
+Run from the skill root on 2026-11-20.
+
+| Command | Environment | Result |
+| --- | --- | --- |
+| `python3 tests/test_evaluate_assignments.py` | system Python 3.12, pandas 3.1, pyarrow 26 | pass |
+| `/data/ebaird/miniconda3/envs/sainsc/bin/python tests/test_check_platform_inputs.py` | sainsc env, tifffile 2026.10.15 | pass |
+
+`test_evaluate_assignments.py` covers a perfect assignment, a merged method cell,
+a split reference cell, unmatched transcripts, duplicate transcript IDs, and a
+cell table without `transcript_counts`. `test_check_platform_inputs.py` covers a
+minimal Xenium-like directory and the missing-input report. The tests use
+temporary files only; they do not read research objects or use the network.
+
+The check script needs `tifffile` for the DAPI audit; run it in an environment
+that has it. The evaluate script needs pandas and pyarrow.
+
+## Structural check
+
+`python3 /home/ebaird/.config/opencode/skills/bioinformatics-skill-authoring/scripts/check_skill.py .`
+reported PASS on 2026-11-20: 1,503 words, 12 sections, 9 completion criteria,
+5 reference pointers, 0 errors, 0 warnings.
+
+## Activation prompts
+
+Should trigger:
+
+1. "My Xenium Cellpose run found 5,000 cells. Was it configured correctly?"
+2. "Generate a cell × gene matrix from these transcripts and add it to the
+   Xenium Explorer bundle."
+3. "Should I use Proseg or BIDCell for this spatial section, and how do I know
+   the matrix is usable?"
+
+Should not trigger (near-misses):
+
+1. "Cluster my Seurat object and find marker genes." → **seurat-qc-clustering**
+2. "Test differential expression between tumour and control." →
+   **single-cell-differential-expression**
+3. "Integrate two spatial samples and compare clusters." → integration /
+   **reference-cluster-representation**
+
+## Real-data evidence
+
+The Dec25 Xenium benchmark supplied the observed failure modes and the reference
+numbers. The evaluation ran in persistent session `spatial-dec25-segeval-py2`
+(Slurm job 46671; the earlier session was 46669). The full-resolution Cellpose
+run was on the GPU host `ws-gcm-lab`, RTX 4500 Ada.
+
+| Method | Cells | Capture | Median purity | Median recall |
+| --- | ---: | ---: | ---: | ---: |
+| Cellpose cpsam, full-res tiled | 151,251 | 86.5% | 0.947 | 0.945 |
+| Cellpose cpsam, 0.5 µm, cellprob -1.0 | 99,697 | 78.6% | 0.918 | 0.941 |
+| Proseg | 130,980 | ~99% of its input | 0.568 | 0.617 |
+
+Marker coherence: full-res Cellpose median max cosine 0.565 (91.8% above the
+gene-permutation null), 0.5 µm cpm1 0.594 (94.1%), Proseg 0.486 (83.4%).
+
+BIDCell and ComSeg were observed to fail on configuration (BIDCell whole-image
+OOM; ComSeg tile kills), but their corrected runs were not complete when this
+record was written. Treat those branches as observed failure plus a proposed fix,
+not as validated success.
+
+## What the validation does not establish
+
+The tests establish that the helper computes the documented metrics and rejects
+duplicate IDs. They do not establish that a segmentation is biologically correct,
+that a marker profile is specific, or that a matrix is suitable for a particular
+downstream model. The real-data numbers are descriptive against a Xenium default,
+which is not ground truth and is nucleus-derived. CosMx and MERSCOPE branches are
+unvalidated.

@@ -1,0 +1,66 @@
+# BIDCell configuration template for a 0.5 um/px ROI DAPI.
+# Replace every <...> path. Keep nuclei.max_height/max_width below the DAPI
+# dimensions; otherwise BIDCell processes the whole image and may be OOM-killed.
+
+cpus: 6
+
+files:
+  data_dir: <WORKDIR>/bidcell
+  fp_dapi: <WORKDIR>/inputs/dapi_roi_0p5um.tif
+  fp_transcripts: <WORKDIR>/bidcell/transcripts.csv.gz
+  fp_ref: <WORKDIR>/inputs/bidcell_reference_combined.csv
+  fp_pos_markers: <WORKDIR>/inputs/bidcell_markers_pos.csv
+  fp_neg_markers: <WORKDIR>/inputs/bidcell_markers_neg.csv
+
+nuclei_fovs:
+  stitch_nuclei_fovs: False
+
+nuclei:
+  diameter:
+  # Force patching: set below the DAPI height and width.
+  max_height: 6000
+  max_width: 6000
+
+transcripts:
+  shift_to_origin: False
+  x_col: x_location
+  y_col: y_location
+  gene_col: feature_name
+  transcripts_to_filter:
+  - NegControlProbe_
+  - antisense_
+  - NegControlCodeword_
+  - BLANK_
+  - Blank-
+  - NegPrb
+
+affine:
+  target_pix_um: 0.5
+  base_pix_x: 0.5
+  base_pix_y: 0.5
+  base_ts_x: 1.0
+  base_ts_y: 1.0
+  global_shift_x: 0
+  global_shift_y: 0
+
+model_params:
+  name: custom
+  patch_size: 48
+  elongated: []
+
+training_params:
+  total_epochs: 1
+  total_steps: 4000
+  ne_weight: 1.0
+  os_weight: 1.0
+  cc_weight: 0.0
+  ov_weight: 1.0
+  pos_weight: 0.0
+  neg_weight: 0.0
+
+testing_params:
+  test_epoch: 1
+  test_step: 4000
+
+experiment_dirs:
+  dir_id: last

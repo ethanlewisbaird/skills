@@ -15,6 +15,7 @@ Reusable agent skills for scientifically rigorous, productive bioinformatics wor
 | [scrna-integration](skills/scRNAseq/scrna-integration/SKILL.md) | Integration model comparison after diagnostics: paired mixing metrics, displacement versus composition change, detached-island evidence, representation and tuning sweeps, and correction-versus-preservation tables. |
 | [reference-cluster-representation](skills/scRNAseq/reference-cluster-representation/SKILL.md) | Fixed-reference representation in a new dataset, including why a named old cluster is missing or scattered: validated transfer, matched-scope label adequacy, query attrition, composition, marker concordance and query-cluster fate. Separates merged, shifted, altered, depleted, low-confidence and undetected labels; CHOIR, ClustAssess and conformal options; eleven figures and synthetic tests. |
 | [ambient-rna-removal](skills/scRNAseq/ambient-rna-removal/SKILL.md) | Per-capture SoupX and CellBender estimation, visible rho gates, cell-call ownership, and verification that corrected counts reached the accepted object. |
+| [spatial-segmentation-cell-matrix](skills/spatial/spatial-segmentation-cell-matrix/SKILL.md) | Spatial transcriptomics segmentation and cell/region × gene matrix generation: platform audit, pixel-scale gate, method triage including segmentation-free, assignment preservation, Xenium Explorer bundle addition without duplication, and capture/boundary/marker-coherence evaluation. |
 | [orthologue-coverage](skills/orthologue-coverage/SKILL.md) | Cross-species signature feasibility: stable-ID resolution, reciprocal score-best versus broader mapping, paralogue ambiguity and assayed/expressed coverage. Includes a metadata-only audit helper. |
 | [human-relevancy-evaluation](skills/human-relevancy-evaluation/SKILL.md) | Human relevancy of a non-human disease model: claim ladder, bulk pan-disease resemblance, conserved signature and family scoring, disease specificity, SAMap state mapping, annotation transfer, calibration nulls and measurement audits. |
 | [scientific-report-writing](skills/scientific-report-writing/SKILL.md) | Paper-style report from existing results: summary, claim-led Results, reproducible Methods and Limitations in `analysis.md`, viewed in VS Code, with technical provenance maintained separately. |
@@ -24,6 +25,8 @@ Reusable agent skills for scientifically rigorous, productive bioinformatics wor
 The scRNA-seq collection is under `skills/scRNAseq/`. Install the complete
 `seurat-qc-clustering` subfolder using the discovery paths below. This skill requires R/Seurat,
 Slurm, and the companion persistent-analysis workflow.
+
+The spatial collection is under `skills/spatial/`.
 
 `single-cell-plot-style` is a personal style skill. Install its whole folder using
 the same discovery directories. For a standing Codex default, add to your global
@@ -188,6 +191,16 @@ under reordered and subset cells/genes, unknown counts reported rather than
 attributed, identical candidates reported as indistinguishable, and fractional
 counts not silently rounded into a match. Its SoupX driver and CellBender launcher
 were syntax-checked only; neither was run on real data by these tests.
+
+`spatial-segmentation-cell-matrix` passed two synthetic helper tests and the
+structural checker on 2026-11-20. The evaluation helper covered perfect, merged,
+split and unmatched assignments, duplicate transcript IDs and a cells table
+without `transcript_counts`; the input audit covered a minimal Xenium directory
+and missing inputs. The Dec25 Xenium evidence recorded full-resolution tiled
+Cellpose at 151,251 cells, 86.5% capture and median purity/recall 0.947/0.945.
+The tests establish metric computation and input handling, not biological
+correctness, marker specificity, or CosMx/MERSCOPE support; BIDCell and ComSeg
+corrected runs were still pending.
 
 Run the isolated helper tests on Linux:
 
