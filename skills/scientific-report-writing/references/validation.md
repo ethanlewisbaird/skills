@@ -54,7 +54,7 @@ Three retained reports were converted and checked on 2026-11-20:
 | --- | --- | ---: | ---: | ---: | ---: | --- |
 | May QC | PASS | 2,601 | 5 | 3 | 8 | `05cf578` |
 | May reference | PASS | 2,552 | 4 | 0 | 4 | `0c85614` |
-| TCGA comparison | PASS | 3,873 | 3 | 2 | 5 | `e0b613d` |
+| TCGA comparison | PASS | 3,874 | 3 | 2 | 5 | `e0b613d` |
 
 The May reference report's four base64-embedded images were matched byte-for-byte
 to canonical source files before linking; the 27.8 MB HTML was replaced by the
