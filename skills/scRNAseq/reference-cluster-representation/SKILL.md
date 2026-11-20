@@ -247,8 +247,8 @@ calibrated probabilities; an undetected label is not proven absent.
 
 Related skills: sample structure before integration is `batch-effect-diagnostics`;
 integration model choice is `scrna-integration`; within-state condition contrasts
-are `single-cell-differential-expression`; cross-species work is `samap-alignment`
-or `orthologue-coverage`.
+are `single-cell-differential-expression`; cross-species work is
+`human-relevancy-evaluation` or `orthologue-coverage`.
 
 ## Validation
 

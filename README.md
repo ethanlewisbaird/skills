@@ -16,7 +16,7 @@ Reusable agent skills for scientifically rigorous, productive bioinformatics wor
 | [reference-cluster-representation](skills/scRNAseq/reference-cluster-representation/SKILL.md) | Fixed-reference representation in a new dataset: validated label transfer, matched genotype/condition composition, marker concordance, query-cluster purity and supported/shifted/undetected/unresolved verdicts. Includes the accepted composition, crosstab, projection, difference, marker-support, status, alluvial and age figures, plus the two cell heatmaps, with reusable R helpers and synthetic tests. |
 | [ambient-rna-removal](skills/scRNAseq/ambient-rna-removal/SKILL.md) | Per-capture SoupX and CellBender estimation, visible rho gates, cell-call ownership, and verification that corrected counts reached the accepted object. |
 | [orthologue-coverage](skills/orthologue-coverage/SKILL.md) | Cross-species signature feasibility: stable-ID resolution, reciprocal score-best versus broader mapping, paralogue ambiguity and assayed/expressed coverage. Includes a metadata-only audit helper. |
-| [samap-alignment](skills/samap-alignment/SKILL.md) | SAMap cross-species scRNA-seq: input and identifier contracts, homology-graph build or reuse, per-species SAM fits, joint scoring, reference-composition sensitivities and claim checks. |
+| [human-relevancy-evaluation](skills/human-relevancy-evaluation/SKILL.md) | Human relevancy of a non-human disease model: claim ladder, bulk pan-disease resemblance, conserved signature and family scoring, disease specificity, SAMap state mapping, annotation transfer, calibration nulls and measurement audits. |
 | [scientific-report-writing](skills/scientific-report-writing/SKILL.md) | Paper-style report from existing results: summary, claim-led Results, reproducible Methods and Limitations in `analysis.md`, viewed in VS Code, with technical provenance maintained separately. |
 | [bioinformatics-skill-authoring](skills/bioinformatics-skill-authoring/SKILL.md) | Turn a completed analysis into a validated skill: scope and genre, evidence/decision boundary, SKILL.md grammar, synthetic validation, README indexing and installation. Includes a read-only structural checker. |
 | [cluster-lineage-tracing](skills/scRNAseq/cluster-lineage-tracing/SKILL.md) | Cluster ancestry: question classification, partition audit, direction-bearing evidence, size-matched flow, six-control falsification and claim-level wording. Includes R audit helpers and synthetic tests. |
@@ -135,13 +135,17 @@ conservation or a disease classifier.
 Run `python skills/orthologue-coverage/scripts/test_audit_coverage.py` for the
 portable synthetic checks; the pilot data are not bundled with the skill.
 
-`samap-alignment` was written on 2026-11-17 from a completed fly-versus-human
-analysis (fourteen reference-sensitivity fits plus two Neftel fits). Every encoded
-gotcha was observed and corrected there: categorical-obs loss, shared-interpreter name
-collisions, the pandas 3 positional-index bug, padded-graph versus initial-match
-metadata, and UMAP initialisation fallback. The documented graph-reuse path reproduced
-338,910 stored homology edges without BLAST, and the claim-check pattern reproduced
-the narrative tallies. It adds no bundled validation script.
+`human-relevancy-evaluation` replaced `samap-alignment` on 2026-11-20. It was
+built from the completed fly-versus-human glioma analysis (bulk pan-cancer ranking,
+conserved program and family scoring, disease specificity, SAMap state mapping,
+calibration and annotation transfer), and the SAMap module retains every observed
+gotcha: categorical-obs loss, shared-interpreter name collisions, the pandas 3
+positional-index bug, padded-graph versus initial-match metadata, and UMAP
+initialisation fallback. The documented graph-reuse path reproduced 338,910 stored
+homology edges without BLAST. The skill is documentation-only and adds no analysis
+code. Its structural checker passed, its local links and eleven reference pointers
+resolved, activation prompts were recorded, and key quoted numbers were checked
+against retained analysis records; the checker does not judge scientific validity.
 
 `single-cell-plot-style` passed skill validation and synthetic R checks on
 2026-11-05 (Slurm job 40501; R 4.4.2, ggplot2 4.0.2, scales 1.4.0,

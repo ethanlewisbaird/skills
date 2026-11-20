@@ -1,0 +1,4 @@
+interface:
+  display_name: "Human relevancy evaluation"
+  short_description: "Evaluate a non-human model's relevance to human disease"
+  default_prompt: "Use $human-relevancy-evaluation to state the claim, audit mapping, choose a method, calibrate and record the evidence."
