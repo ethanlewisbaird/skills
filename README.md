@@ -179,9 +179,10 @@ python skills/bioinformatics-socratic-mentor/scripts/test_learning_record.py
 covering required sections and order, word and display boundaries and overrides,
 reference and code exclusions, figure and table captions and numbering, figure and
 table citations, citation order, local images and links, anchors, external scope,
-HTML and base64 leakage, placeholders and read-only CLI JSON/exit behaviour.
-Real-report evidence is recorded in the skill's
-[validation record](skills/scientific-report-writing/references/validation.md).
+HTML and base64 leakage, placeholders and read-only CLI JSON/exit behaviour. Three
+converted reports passed at 2,601 words and 8 displays, 2,552 and 4, and 3,873 and 5;
+the 27.8 MB base64 HTML was replaced by a 4-figure Markdown report. Details are in
+the skill's [validation record](skills/scientific-report-writing/references/validation.md).
 Run `python skills/scientific-report-writing/scripts/test_check_report.py` to
 repeat the portable tests. The checker neither decodes raster images nor verifies
 scientific claims, numerical agreement or preview layout; those remain separate

@@ -48,9 +48,23 @@ Read cold against the description:
 
 ### Real-report evidence
 
-Pending the conversion of the three retained reports in stage 3. Each converted
-report is checked with `check_report.py --json`; the report SHA256, word and display
-counts, and the pass/fail result are recorded in that project's existing run record.
+Three retained reports were converted and checked on 2026-11-20:
+
+| Report | Result | Words | Figures | Tables | Displays | Commit |
+| --- | --- | ---: | ---: | ---: | ---: | --- |
+| May QC | PASS | 2,601 | 5 | 3 | 8 | `05cf578` |
+| May reference | PASS | 2,552 | 4 | 0 | 4 | `0c85614` |
+| TCGA comparison | PASS | 3,873 | 3 | 2 | 5 | `e0b613d` |
+
+The May reference report's four base64-embedded images were matched byte-for-byte
+to canonical source files before linking; the 27.8 MB HTML was replaced by the
+4-figure Markdown report. The May QC and TCGA generators now emit Markdown and run
+the checker, and the May reference generator was converted from HTML to Markdown.
+Numerical statements were checked against the retained tables. Re-inspected
+figures included the joint-group UMAP, the 7/14 marker panel, the family-abundance
+heatmap and the SAMap state-weight panel; earlier visual checks of the remaining
+figures remain valid because the images were unchanged. The checker did not verify
+the scientific claims or the VS Code preview layout.
 
 ### Known limits
 
