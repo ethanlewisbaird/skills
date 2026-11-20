@@ -13,7 +13,7 @@ Reusable agent skills for scientifically rigorous, productive bioinformatics wor
 | [single-cell-plot-style](skills/scRNAseq/single-cell-plot-style/SKILL.md) | Ethan's default feature/module-map palette, shared feature limits, and white-to-forest-green expression dotplots on a 0–2.5 colour scale. Includes reusable R plot components. |
 | [single-cell-differential-expression](skills/scRNAseq/single-cell-differential-expression/SKILL.md) | Within-state condition contrasts: exploratory Seurat screens, raw-count pseudobulks, sample/design gates and replicated edgeR QL tests. |
 | [scrna-integration](skills/scRNAseq/scrna-integration/SKILL.md) | Integration model comparison after diagnostics: paired mixing metrics, displacement versus composition change, detached-island evidence, representation and tuning sweeps, and correction-versus-preservation tables. |
-| [reference-cluster-representation](skills/scRNAseq/reference-cluster-representation/SKILL.md) | Fixed-reference representation in a new dataset: validated label transfer, matched genotype/condition composition, marker concordance, query-cluster purity and supported/shifted/undetected/unresolved verdicts. Includes the accepted composition, crosstab, projection, difference, marker-support, status, alluvial and age figures, plus the two cell heatmaps, with reusable R helpers and synthetic tests. |
+| [reference-cluster-representation](skills/scRNAseq/reference-cluster-representation/SKILL.md) | Fixed-reference representation in a new dataset, including why a named old cluster is missing or scattered: validated transfer, matched-scope label adequacy, query attrition, composition, marker concordance and query-cluster fate. Separates merged, shifted, altered, depleted, low-confidence and undetected labels; CHOIR, ClustAssess and conformal options; eleven figures and synthetic tests. |
 | [ambient-rna-removal](skills/scRNAseq/ambient-rna-removal/SKILL.md) | Per-capture SoupX and CellBender estimation, visible rho gates, cell-call ownership, and verification that corrected counts reached the accepted object. |
 | [orthologue-coverage](skills/orthologue-coverage/SKILL.md) | Cross-species signature feasibility: stable-ID resolution, reciprocal score-best versus broader mapping, paralogue ambiguity and assayed/expressed coverage. Includes a metadata-only audit helper. |
 | [human-relevancy-evaluation](skills/human-relevancy-evaluation/SKILL.md) | Human relevancy of a non-human disease model: claim ladder, bulk pan-disease resemblance, conserved signature and family scoring, disease specificity, SAMap state mapping, annotation transfer, calibration nulls and measurement audits. |
@@ -166,6 +166,22 @@ and symmetry, focal purity and pure-group counts against a deterministic fixture
 distance-summary extraction, marker/top-gap/reference dominance handling, and
 neighbour composition of a detached island shared across four samples. The fixture
 is synthetic; no fitted model or analysis object was involved.
+
+`reference-cluster-representation` was extended on 2026-11-20 with the
+missing-cluster branch: matched-scope label adequacy, query attrition, marker
+discordance and the `indistinct_in_scope`, `unresolved_reference_definition` and
+`state_altered` verdicts. All three R test files pass, including merged-in-scope,
+attrition-enriched and verdict-precedence fixtures. A real-data pilot used the
+shared 43,777-cell September reference in persistent session
+`scentinel-sep25-mar26-r5` (Slurm job 46520): CHOIR 0.3.0 split 6/8 in sample
+2197 and merged it in 2199, while 13/14 split in both; ClustAssess 1.2.0 gave
+high seed consistency for 6/8 (0.94-0.96) and 13/14 (0.89-0.95); marginal split
+conformal at alpha 0.1 covered 0.879/0.917 with 3.4-3.6-label sets and no empty
+sets. `scConform` was unavailable on Bioconductor 3.20, and scCAD was not run.
+The pilot establishes feasibility and the sample-dependent 6/8 boundary; it does
+not establish absence, novelty or a biological state. Activation was checked
+against missing, scattered and split-cluster prompts; integration-model,
+ancestry and generic-annotation prompts were rejected as neighbours.
 
 `ambient-rna-removal` passed synthetic R checks on 2026-11-17: provenance matching
 under reordered and subset cells/genes, unknown counts reported rather than

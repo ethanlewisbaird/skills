@@ -151,6 +151,75 @@ unknown <- predictions
 unknown$predicted_label[1] <- "L9"
 stopifnot(inherits(try(rr_composition(unknown, reference, "flp", "gal"), silent = TRUE), "try-error"))
 
+# Expected counts and matched-scope adequacy.
+expected <- rr_expected_counts(predictions, reference, "flp")
+e1 <- expected[expected$label == "L1" & expected$query_sample == "Qmatch", ]
+stopifnot(abs(e1$expected_n - 175) < 1e-8, e1$observed_n == 175,
+  abs(e1$obs_exp - 1) < 1e-8)
+e4 <- expected[expected$label == "L4" & expected$query_sample == "Qabsent", ]
+stopifnot(e4$observed_n == 0, e4$obs_exp == 0, e4$expected_n > 10)
+
+full_labels <- setNames(reference$label, reference$cell)
+matched <- setNames(reference$group == "flp", reference$cell)
+matched_cells <- names(full_labels)[matched]
+refit <- setNames(ifelse(full_labels[matched_cells] %in% c("L2", "L3"), "r23",
+  paste0("r_", full_labels[matched_cells])), matched_cells)
+scope <- rr_scope_adequacy(full_labels, matched, refit)
+stopifnot(scope$status[scope$label == "L1"] == "distinct",
+  scope$status[scope$label == "L2"] == "merged_with_L3",
+  scope$status[scope$label == "L3"] == "merged_with_L2",
+  scope$status[scope$label == "L5"] == "limited",
+  abs(sum(scope$matched_fraction) - 1) < 1e-8,
+  abs(scope$matched_fraction[scope$label == "L1"] - 350 / 960) < 1e-8)
+
+# Attrition: excluded L2 cells score higher than retained L2 cells.
+score_tab <- rr_signature_scores(counts, markers)
+excluded <- head(predictions$cell[predictions$predicted_label == "L2" &
+  predictions$sample == "Qmatch"], 30)
+score_tab$score[score_tab$label == "L2" & score_tab$cell %in% excluded] <-
+  score_tab$score[score_tab$label == "L2" & score_tab$cell %in% excluded] + 1
+attrition <- rr_attrition_check(score_tab,
+  retained = setdiff(predictions$cell, excluded))
+stopifnot(attrition$status[attrition$label == "L2"] == "enriched",
+  attrition$status[attrition$label == "L1"] == "not_enriched")
+
+# Marker discordance: one L1 gene detected in reference but absent in query.
+counts_disc <- counts
+g1 <- markers$gene[markers$label == "L1"][1]
+counts_disc[g1, predictions$cell[predictions$predicted_label == "L1"]] <- 0
+reference_detection <- data.frame(label = markers$label, gene = markers$gene,
+  detection = 0.8, stringsAsFactors = FALSE)
+discordance <- rr_marker_discordance(counts_disc, predictions, markers,
+  reference_detection)
+stopifnot(discordance$status[discordance$label == "L1"] == "discordant",
+  discordance$status[discordance$label == "L2"] == "concordant")
+
+definition <- c(L1 = "consistent", L2 = "consistent", L3 = "consistent",
+  L4 = "weak", L5 = "consistent")
+split_all <- rr_reference_label_split(predictions, clusters)
+repr2 <- rr_representation_table(predictions, reference, "flp", "gal",
+  markers = markers, counts = counts_disc, cluster = clusters, rules = rules,
+  expected = expected, scope = scope, attrition = attrition,
+  definition = definition, discordance = discordance, split = split_all)
+verdict2 <- function(label, sample) repr2$verdict[repr2$label == label & repr2$sample == sample]
+stopifnot(verdict2("L1", "Qmatch") == "state_altered",
+  verdict2("L2", "Qmatch") == "indistinct_in_scope",
+  verdict2("L3", "Qmatch") == "indistinct_in_scope",
+  verdict2("L4", "Qabsent") == "unresolved_reference_definition")
+
+attrition2 <- attrition
+attrition2$status[attrition2$label == "L4"] <- "enriched"
+definition2 <- c(L1 = "consistent", L2 = "consistent", L3 = "consistent",
+  L4 = "consistent", L5 = "consistent")
+repr3 <- rr_representation_table(predictions, reference, "flp", "gal",
+  markers = markers, counts = counts, cluster = clusters, rules = rules,
+  expected = expected, scope = scope, attrition = attrition2,
+  definition = definition2, split = split_all)
+verdict3 <- function(label, sample) repr3$verdict[repr3$label == label & repr3$sample == sample]
+stopifnot(verdict3("L4", "Qabsent") == "unresolved_attrition")
+
+cat("PASS: expected counts, matched-scope merge status and attrition gate\n")
+cat("PASS: marker discordance and verdict precedence (state, scope, definition, attrition)\n")
 cat("PASS: design accounting, composition distance, marker concordance, crosstab purity and verdicts\n")
 cat("PASS: query-cluster status, merge and not-explained flags; reference-label split status\n")
 cat("PASS: duplicate cells, shuffled reference order and unknown labels checked\n")

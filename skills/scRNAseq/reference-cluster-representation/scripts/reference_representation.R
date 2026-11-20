@@ -211,8 +211,10 @@ rr_representation_table <- function(predictions, reference, matched_group,
                                     label = "label", ref_group = "group",
                                     query_sample = "sample",
                                     prediction_label = "predicted_label",
-                                    validation = NULL,
-                                    rules = list()) {
+                                    validation = NULL, expected = NULL,
+                                    scope = NULL, attrition = NULL,
+                                    definition = NULL, discordance = NULL,
+                                    split = NULL, rules = list()) {
   defaults <- list(min_cells = 10L, min_reference_cells = 20L,
     min_median_score = 0.5, score_floor = 0.5,
     min_marker_fraction = 0.5, min_marker_delta = 0.1,
@@ -284,18 +286,75 @@ rr_representation_table <- function(predictions, reference, matched_group,
   }
   out$validation <- if (is.null(validation)) NA_character_ else
     unname(validation[out$label])
-  out$verdict <- mapply(function(lb, qn, rn, score, frac, diff, val) {
+  out$expected_n <- NA_real_
+  out$obs_exp <- NA_real_
+  out$scope_status <- NA_character_
+  out$scope_partner <- NA_character_
+  out$scope_recall <- NA_real_
+  out$scope_purity <- NA_real_
+  out$attrition_status <- NA_character_
+  out$attrition_delta <- NA_real_
+  out$definition_status <- NA_character_
+  out$n_discordant_markers <- NA_integer_
+  out$discordant_genes <- NA_character_
+  out$split_status <- NA_character_
+  out$n_material_clusters <- NA_integer_
+  out$max_cluster_fraction <- NA_real_
+  if (!is.null(expected)) {
+    i <- match(paste(out$label, out$query_sample, sep = "\r"),
+      paste(expected$label, expected$query_sample, sep = "\r"))
+    out$expected_n <- expected$expected_n[i]
+    out$obs_exp <- expected$obs_exp[i]
+  }
+  if (!is.null(scope)) {
+    i <- match(out$label, as.character(scope$label))
+    out$scope_status <- scope$status[i]
+    out$scope_partner <- scope$partner_label[i]
+    out$scope_recall <- scope$recall[i]
+    out$scope_purity <- scope$purity[i]
+  }
+  if (!is.null(attrition)) {
+    i <- match(out$label, as.character(attrition$label))
+    out$attrition_status <- attrition$status[i]
+    out$attrition_delta <- attrition$delta[i]
+  }
+  if (!is.null(definition)) {
+    out$definition_status <- unname(definition[as.character(out$label)])
+  }
+  if (!is.null(discordance)) {
+    i <- match(out$label, as.character(discordance$label))
+    out$n_discordant_markers <- discordance$n_discordant[i]
+    out$discordant_genes <- discordance$discordant_genes[i]
+  }
+  if (!is.null(split)) {
+    i <- match(out$label, as.character(split$label))
+    out$split_status <- split$split_status[i]
+    out$n_material_clusters <- split$n_material_clusters[i]
+    out$max_cluster_fraction <- split$max_cluster_fraction[i]
+  }
+  out$verdict <- mapply(function(lb, qn, rn, score, frac, diff, val,
+                                 sc, def, att, ndisc) {
     if (!is.na(rn) && rn < rules$min_reference_cells) return("limited_reference")
     if (!is.na(val) && identical(as.character(val), "fail")) return("unresolved_validation")
-    if (qn == 0) return("not_detected")
-    if (qn < rules$min_cells) return("unresolved_low_confidence")
+    if (!is.na(sc) && grepl("^merged_with_", sc)) return("indistinct_in_scope")
+    if (!is.na(def) && identical(as.character(def), "weak")) return("unresolved_reference_definition")
+    if (qn == 0) {
+      if (!is.na(att) && identical(as.character(att), "enriched")) return("unresolved_attrition")
+      return("not_detected")
+    }
+    if (qn < rules$min_cells) {
+      if (!is.na(att) && identical(as.character(att), "enriched")) return("unresolved_attrition")
+      return("unresolved_low_confidence")
+    }
     if (is.na(score) || score < rules$min_median_score) return("unresolved_low_confidence")
+    if (!is.na(ndisc) && ndisc > 0) return("state_altered")
     if (!is.na(frac) && frac < rules$min_marker_fraction) return("unresolved_low_confidence")
     if (abs(diff) >= rules$shift_pp) return("composition_shifted")
     "supported"
   }, out$label, out$query_n, out$reference_n_matched, out$median_top_score,
     out$fraction_markers_enriched, out$difference_pp, out$validation,
-    USE.NAMES = FALSE)
+    out$scope_status, out$definition_status, out$attrition_status,
+    out$n_discordant_markers, USE.NAMES = FALSE)
   attr(out, "rules") <- rules
   out
 }
@@ -461,6 +520,184 @@ rr_query_cluster_status <- function(predictions, cluster, markers = NULL, counts
   }))
   rownames(out) <- NULL
   attr(out, "rules") <- rules
+  out
+}
+
+rr_signature_scores <- function(counts, markers, label = "label", gene = "gene") {
+  rr_require_columns(markers, c(label, gene), "markers")
+  if (!inherits(counts, "matrix") && !inherits(counts, "Matrix")) stop("counts must be a matrix.")
+  out <- do.call(rbind, lapply(rr_sort_labels(markers[[label]]), function(lb) {
+    genes <- intersect(unique(as.character(markers[[gene]][as.character(markers[[label]]) == lb])),
+      rownames(counts))
+    if (!length(genes)) return(NULL)
+    data.frame(cell = colnames(counts), label = lb,
+      score = as.numeric(Matrix::colMeans(counts[genes, , drop = FALSE])),
+      n_genes = length(genes), stringsAsFactors = FALSE)
+  }))
+  if (is.null(out)) stop("No marker genes matched the count matrix.")
+  rownames(out) <- NULL
+  out
+}
+
+rr_expected_counts <- function(predictions, reference, matched_group,
+                               label = "label", ref_group = "group",
+                               query_sample = "sample",
+                               prediction_label = "predicted_label") {
+  rr_require_columns(predictions, c(query_sample, prediction_label), "predictions")
+  rr_require_columns(reference, c(label, ref_group), "reference")
+  labels <- rr_sort_labels(reference[[label]])
+  samples <- rr_sort_labels(predictions[[query_sample]])
+  ref_n <- table(factor(reference[[label]], levels = labels))
+  matched_n <- table(factor(reference[[label]][reference[[ref_group]] == matched_group],
+    levels = labels))
+  if (sum(matched_n) == 0) stop("No reference cells in matched_group.")
+  matched_fraction <- as.numeric(matched_n) / sum(matched_n)
+  out <- do.call(rbind, lapply(samples, function(s) {
+    ix <- predictions[[query_sample]] == s
+    n <- sum(ix)
+    observed <- table(factor(predictions[[prediction_label]][ix], levels = labels))
+    data.frame(query_sample = s, label = labels,
+      reference_n = as.integer(ref_n),
+      reference_n_matched = as.integer(matched_n),
+      reference_fraction = matched_fraction,
+      query_cells = n,
+      expected_n = matched_fraction * n,
+      observed_n = as.integer(observed),
+      obs_exp = ifelse(matched_fraction > 0,
+        as.numeric(observed) / (matched_fraction * n), NA_real_),
+      stringsAsFactors = FALSE)
+  }))
+  rownames(out) <- NULL
+  out
+}
+
+rr_scope_adequacy <- function(full_labels, matched, refit_labels,
+                              min_purity = 0.7, min_recall = 0.7,
+                              min_reference_cells = 20L) {
+  if (is.null(names(full_labels))) stop("full_labels must be named by cell.")
+  if (is.logical(matched)) {
+    if (length(matched) != length(full_labels)) stop("matched must align with full_labels.")
+    matched_cells <- names(full_labels)[matched]
+  } else {
+    matched_cells <- intersect(as.character(matched), names(full_labels))
+  }
+  if (!length(matched_cells)) stop("No matched reference cells.")
+  if (is.null(names(refit_labels))) stop("refit_labels must be named by cell.")
+  refit <- refit_labels[intersect(names(refit_labels), matched_cells)]
+  if (!length(refit)) stop("No refit labels for the matched cells.")
+  labels <- rr_sort_labels(full_labels)
+  out <- do.call(rbind, lapply(labels, function(lb) {
+    cells <- matched_cells[as.character(full_labels[matched_cells]) == lb]
+    n_matched <- length(cells)
+    n_full <- sum(as.character(full_labels) == lb)
+    if (!n_matched) {
+      return(data.frame(label = lb, n_full = n_full, n_matched = 0L,
+        matched_fraction = 0, recall = NA_real_, purity = NA_real_,
+        best_refit_cluster = NA_character_, partner_label = NA_character_,
+        partner_fraction = NA_real_, status = "limited",
+        reason = "no matched cells", stringsAsFactors = FALSE))
+    }
+    tab <- table(factor(refit[intersect(names(refit), cells)]))
+    best <- names(tab)[which.max(tab)]
+    recall <- as.numeric(max(tab)) / n_matched
+    members <- names(refit)[refit == best]
+    member_labels <- as.character(full_labels[members])
+    purity <- mean(member_labels == lb)
+    other <- table(factor(member_labels[member_labels != lb]))
+    partner <- if (length(other)) names(other)[which.max(other)] else NA_character_
+    partner_fraction <- if (length(other)) as.numeric(max(other)) / length(members) else 0
+    if (!is.na(purity) && purity >= min_purity && recall >= min_recall) {
+      status <- "distinct"; reason <- "recovered as its own refit cluster"
+    } else if (!is.na(purity) && purity < min_purity && recall >= min_recall) {
+      status <- paste0("merged_with_", partner)
+      reason <- paste("shares its refit cluster with", partner)
+    } else if (!is.na(purity) && purity >= min_purity && recall < min_recall) {
+      status <- "fragmented"; reason <- "split across refit clusters"
+    } else {
+      status <- "unstable"; reason <- "split and mixed"
+    }
+    if (n_matched < min_reference_cells) {
+      status <- "limited"; reason <- "fewer matched cells than min_reference_cells"
+    }
+    data.frame(label = lb, n_full = n_full, n_matched = n_matched,
+      matched_fraction = n_matched / length(matched_cells),
+      recall = recall, purity = purity, best_refit_cluster = best,
+      partner_label = partner, partner_fraction = partner_fraction,
+      status = status, reason = reason, stringsAsFactors = FALSE)
+  }))
+  rownames(out) <- NULL
+  attr(out, "rules") <- list(min_purity = min_purity, min_recall = min_recall,
+    min_reference_cells = min_reference_cells)
+  out
+}
+
+rr_attrition_check <- function(scores, retained, label = "label",
+                               score_col = "score", min_delta = 0.1) {
+  rr_require_columns(scores, c("cell", label, score_col), "scores")
+  if (is.logical(retained)) {
+    if (is.null(names(retained))) stop("retained must be named by cell.")
+    retained_cells <- names(retained)[retained]
+  } else {
+    retained_cells <- as.character(retained)
+  }
+  scores$retained <- scores$cell %in% retained_cells
+  out <- do.call(rbind, lapply(rr_sort_labels(scores[[label]]), function(lb) {
+    d <- scores[scores[[label]] == lb, , drop = FALSE]
+    r <- d[[score_col]][d$retained]
+    e <- d[[score_col]][!d$retained]
+    if (!length(r) || !length(e)) {
+      return(data.frame(label = lb, n_retained = length(r), n_excluded = length(e),
+        median_retained = if (length(r)) stats::median(r) else NA_real_,
+        median_excluded = if (length(e)) stats::median(e) else NA_real_,
+        delta = NA_real_, status = "not_assessed",
+        reason = "no retained or excluded cells", stringsAsFactors = FALSE))
+    }
+    delta <- stats::median(e) - stats::median(r)
+    data.frame(label = lb, n_retained = length(r), n_excluded = length(e),
+      median_retained = stats::median(r), median_excluded = stats::median(e),
+      delta = delta,
+      status = if (delta >= min_delta) "enriched" else "not_enriched",
+      reason = if (delta >= min_delta)
+        "excluded cells score higher than retained" else
+        "excluded cells do not score higher than retained",
+      stringsAsFactors = FALSE)
+  }))
+  rownames(out) <- NULL
+  attr(out, "rules") <- list(min_delta = min_delta)
+  out
+}
+
+rr_marker_discordance <- function(counts, predictions, markers, reference_detection,
+                                  label = "label", gene = "gene",
+                                  prediction_label = "predicted_label",
+                                  ref_min = 0.5, query_max = 0.1) {
+  rr_require_columns(predictions, c("cell", prediction_label), "predictions")
+  rr_require_columns(markers, c(label, gene), "markers")
+  rr_require_columns(reference_detection, c(label, gene, "detection"), "reference_detection")
+  if (!all(predictions$cell %in% colnames(counts))) stop("counts is missing prediction cells.")
+  out <- do.call(rbind, lapply(rr_sort_labels(markers[[label]]), function(lb) {
+    genes <- intersect(unique(as.character(markers[[gene]][as.character(markers[[label]]) == lb])),
+      rownames(counts))
+    cells <- predictions$cell[predictions[[prediction_label]] == lb]
+    ref <- reference_detection[as.character(reference_detection[[label]]) == lb, , drop = FALSE]
+    ref <- ref[match(genes, as.character(ref[[gene]])), , drop = FALSE]
+    ok <- !is.na(ref$detection)
+    if (!length(genes) || !any(ok) || !length(cells)) {
+      return(data.frame(label = lb, n_markers = length(genes), n_assessed = sum(ok),
+        n_discordant = NA_integer_, discordant_genes = NA_character_,
+        status = "not_assessed", stringsAsFactors = FALSE))
+    }
+    genes <- genes[ok]; ref_det <- ref$detection[ok]
+    query_det <- as.numeric(Matrix::rowMeans(counts[genes, cells, drop = FALSE] > 0))
+    hit <- ref_det >= ref_min & query_det <= query_max
+    data.frame(label = lb, n_markers = length(genes), n_assessed = length(genes),
+      n_discordant = sum(hit),
+      discordant_genes = if (any(hit)) paste(genes[hit], collapse = ";") else "",
+      status = if (any(hit)) "discordant" else "concordant",
+      stringsAsFactors = FALSE)
+  }))
+  rownames(out) <- NULL
+  attr(out, "rules") <- list(ref_min = ref_min, query_max = query_max)
   out
 }
 
