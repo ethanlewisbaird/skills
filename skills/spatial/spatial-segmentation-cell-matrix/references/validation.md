@@ -62,10 +62,12 @@ run was on the GPU host `ws-gcm-lab`, RTX 4500 Ada.
 Marker coherence: full-res Cellpose median max cosine 0.565 (91.8% above the
 gene-permutation null), 0.5 µm cpm1 0.594 (94.1%), Proseg 0.486 (83.4%).
 
-BIDCell and ComSeg were observed to fail on configuration (BIDCell whole-image
-OOM; ComSeg tile kills), but their corrected runs were not complete when this
-record was written. Treat those branches as observed failure plus a proposed fix,
-not as validated success.
+BIDCell and ComSeg were observed to fail on configuration. BIDCell's whole-image
+OOM is fixed by forcing patches, and its corrected run was still in progress at
+the time of writing. ComSeg's smaller-tile pilot (1 mm², 250 µm, 20 GB, 1800 s)
+timed out on 2 of 16 tiles and produced one tile result before the 2 h Slurm
+limit (job 46677); it is not viable at this density. Treat both as observed
+failure plus a proposed fix, not as validated success.
 
 ## What the validation does not establish
 

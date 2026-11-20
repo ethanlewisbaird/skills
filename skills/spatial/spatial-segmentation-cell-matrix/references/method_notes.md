@@ -14,7 +14,7 @@ target and parameters are Ethan's decisions.
 | Baysor v3 | whole cell | 116,739 cells, 51.3 M assigned, median 97 tx/cell | plausible |
 | Baysor v1 | whole cell | 37,294 cells, mean 1,372 tx/cell; giant merged regions | rejected |
 | BIDCell | whole cell | 1 µm/px run found 2,687 nuclei; bundle `bidcell_v3` was DeepCell nuclei (96.6% of centroids within 1 µm) | configuration pending |
-| ComSeg | whole cell | 2,489 cells, 9 tx/cell; tile workers killed at 10 GB/900 s | fix pending validation |
+| ComSeg | whole cell | 2,489 cells from the original run; 250 µm/20 GB/30 min pilot: 2/16 tiles timed out, 1/16 produced | not viable at this density without a smaller-tile pilot |
 | Bering v4 | whole cell | 2,284,223 cells, median 12 tx/cell, convex-hull area ~1 µm²; image-free from scratch | rejected |
 | DeepCell Mesmer | nucleus | 116,362 cells at 1 µm/px; nuclear-only (membrane channel zero) | plausible as nuclear |
 | Mediar | cell | 66 cells; human breast model | out of domain |
@@ -88,10 +88,11 @@ before accepting.
 
 `methods/comseg/run_pipeline.py` tiles the ROI (default 500 µm, 50 µm overlap).
 The original run killed tile workers at 10 GB RSS or 900 s; the 2,489-cell result
-was the survivor set. The configurable `--max-rss-gb` and `--tile-timeout` now
-allow 250 µm tiles with 20 GB/1800 s. Validate on a 1 mm² pilot before the full
-ROI. Centroids can be reconstructed from transcript means when the Xenium
-boundary table is gone.
+was the survivor set. A 1 mm² pilot with 250 µm tiles, 20 GB RSS and 1800 s per
+tile still timed out on 2 of 16 tiles and produced one tile result before the 2 h
+Slurm limit (job 46677). ComSeg is not viable at this transcript density with
+these settings. A 100 µm pilot on a much smaller region is the remaining test;
+otherwise retire it.
 
 ## DeepCell Mesmer
 
