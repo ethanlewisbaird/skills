@@ -24,6 +24,10 @@ that has it. The evaluate script needs pandas and pyarrow.
 reported PASS on 2026-11-20: 1,503 words, 12 sections, 9 completion criteria,
 5 reference pointers, 0 errors, 0 warnings.
 
+Installed with `./sync_skills.py install`; both `~/.agents/skills` and
+`~/.config/opencode/skills` report `linked`, and the checker passes from the
+installed path. Initial release commit `a3712c3` in `/data/ebaird/skills`.
+
 ## Activation prompts
 
 Should trigger:
