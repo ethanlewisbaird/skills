@@ -1,121 +1,197 @@
 ---
 name: scientific-report-writing
-description: Write or revise audience-facing scientific analysis reports from existing results. Use for restructuring the scientific story or selecting evidence for a report; analysis execution and technical provenance records are separate workflows.
+description: Draft or revise a paper-style scientific report from existing analysis results, with a short summary, claim-led Results, reproducible Methods and explicit Limitations maintained as analysis.md. Use when turning an analysis directory into a paper-like account, restructuring a narrative into Results and Methods, or checking that claims, figures, units and methods agree; manuscript submission, literature review and technical run records are separate workflows.
 license: MIT
 ---
 
 # Scientific report writing
 
-Turn existing analysis results into a coherent answer to the research question.
-These defaults suit concise reader-facing reports. Explicit audience and format
-requests take precedence, including requests for methods or author credits.
+Produce a paper-style report from an existing analysis: a short summary, claim-led
+Results, reproducible Methods and explicit Limitations, maintained as `analysis.md`.
+The report is the scientific account a reader can judge; the README and run records
+remain the technical provenance. Writing the report never authorizes a rerun, a
+changed parameter or a new claim, and an unresolved analysis question goes back to
+Ethan instead of into the prose.
 
 ## Establish the report contract
 
-Read the existing report, maintained generator, accepted-result documentation and
-relevant tables before editing. Identify the question, comparisons, supported
-conclusions and unresolved issues. Preserve the user's accepted figures and
-sections when the requested change is narrower than a full rewrite. Distinguish
-an editorial request from authorization to rerun or alter the analysis.
+Read the existing report or generator, accepted-result documentation, README, run
+records and the tables or figures the report will use. Identify the research
+question, the comparisons that answer it, the supported conclusions and the
+unresolved issues. Distinguish an editorial request from authorization to rerun an
+analysis or alter an accepted parameter.
 
-Use the existing question-level report and its generator. Preserve technical
-history in the project's existing records; removing a plot from the narrative
-does not reject its experiment or authorize deleting its results.
+Use the existing question-level report directory and its generator when one exists.
+A child analysis report updates its parent with the purpose, findings, evidence,
+decision, implications and limits; a link alone is insufficient. Do not create a
+second summary document, handoff note or validation report.
 
-Default to a maximum of 3,000 words and eight figures or tables combined for the
-whole maintained report. Count narrative, captions and table text toward the word
-limit; exclude references. Count each independently interpreted plot panel as a
-separate display, including panels within a composite figure. These are ceilings,
-not targets. Integrate new results by replacing or condensing older material
-within the same budget. For a narrowly scoped edit to an existing oversized
-report, flag the excess rather than silently rewriting unrelated sections.
-Preserve essential evidence and uncertainty; ask for an exception if they cannot
-fit. Explicit user-specified limits take precedence.
+Set the ceiling before drafting. Defaults are 6,000 words and 10 figures or tables
+combined for the whole report, counted across narrative, headings, captions and
+table text; references are excluded. These are ceilings, not targets, and explicit
+user limits take precedence. A paper-like report is governed by its claims, not by a
+paragraph quota.
 
-## Build the scientific story
+Completion: a written contract naming the question, reader, accepted inputs, report
+sections, ceiling, sibling reports and what is editorial versus analytical.
 
-Lead with the question and the current evidence-based answer. Order the body by
-the reasoning a reader needs: a fair comparison, relevant evidence, interpretation
-and what remains unsettled. Let each section answer a scientific question or
-state a finding. Group related evidence together instead of repeating successive
-workflow stages or ending every new experiment with another complete recap.
+## Write the summary and title
 
-For each main claim, identify its supporting result, the uncertainty that limits
-it and plausible alternative explanations supported by the study context.
-Distinguish evidence that discriminates between explanations from evidence that
-is merely consistent with them. Match the strength of the conclusion to the
-design and results; keep unresolved explanations visible without inventing
-speculation or requiring additional analysis for every editorial task.
+Make the title name the question or the finding at the highest level the evidence
+supports. Prefer a concrete scientific noun over a workflow or software name, and
+keep it under about 20 words.
 
-When extending a report, integrate new evidence where it changes the argument.
-Revisit earlier claims, captions and the overall answer so the report expresses
-the current scientific position consistently. Explain meaningful changes in
-interpretation and retain the reason for superseded decisions in existing
-records. Update the parent narrative when a child report changes the broader
-conclusion; a link alone does not convey that change.
+Write one summary paragraph of 150–250 words. State the question, the data and
+approach in one or two sentences, the one to three findings that carry the answer
+with their direction, magnitude and comparison, and what the evidence does not
+establish. The summary compresses the argument; it is not a list of every result.
 
-Use study, condition or population names rather than people's names. Default to
-a title, short introduction and continuous narrative, without author credits,
-summary cards, heading navigation or dashboard decorations.
+Completion: the summary states the problem, the approach, the main findings with
+numbers and comparisons, and the bound, in one paragraph.
 
-Retain the scientific context needed to read the evidence: which samples are
-compared, the measured quantity and denominator, what labels mean, and uncertainty
-that changes the conclusion. Keep commands, input paths, package versions, run
-IDs, software parameter inventories and reproducibility appendices in the
-existing technical records unless the reader explicitly needs them. Readers
-should not need to navigate technical source lists to understand the findings.
+## Write Results as claims
 
-## Select evidence that earns its space
+Use one subsection per claim and make the heading state the finding, not the
+procedure. Order subsections by what each establishes for the next, not by workflow
+chronology or figure order.
 
-Choose the figures or small tables that resolve the question; keep parameter
-sweeps and historical alternatives in the technical record unless they change
-the interpretation. Multiple views can be useful when they answer distinct
-questions, such as reference identities versus newly defined groups. Explain
-separate numbering systems and preserve comparable coordinates/scales.
+Each subsection runs four moves: why the comparison is needed; what was compared,
+with the analysed unit and n; the observation with direction, magnitude and
+uncertainty; and what the observation establishes. A reader who knows the biology
+should be able to follow the first and last sentence of every subsection; technical
+detail belongs in the middle.
 
-Use captions to identify the comparison, measured quantity and denominator,
-experimental unit and sample counts when available, and the main supported
-takeaway. Explain encodings or panel labels needed to read the figure and any
-interpretation limit material to that takeaway. Distinguish biological replicate
-counts from numbers of cells or technical observations; flag missing information
-instead of guessing. Keep captions focused on the figure's contribution rather
-than repeating the surrounding discussion.
-Keep plot styling consistent with applicable project rules and plotting skills.
-A display revision preserves the underlying summaries and transformations unless
-a scientific change is explicitly justified and recorded.
+Cite each figure or table where its claim is made and in number order. Report the
+comparison, not the panel sequence: a composite figure supports one claim, and its
+panels are named only where they carry distinct evidence. Keep results the argument
+needs even when they are null, negative or disagree with another metric; state what
+each metric captures when they diverge.
 
-Separate observations, hypotheses and conclusions. Similarity is not identity;
-a missing visual group is not evidence of biological absence. Assess sample
-independence before describing condition effects. Unexpected cell losses or
-processing differences warrant investigation rather than an assumption that
-filtering was excessive. An editorial change must not hide uncertainty material
-to the remaining biological claims or silently alter accepted data to improve
-the story.
+Keep observation and interpretation distinct. A bounded interpretive sentence is
+allowed where the inference is not obvious; mechanism, literature context and
+speculation are not. Do not narrate attempts, implementation checks or what was
+verified; those belong in the technical record. Avoid procedural openers such as
+"We next investigated" as a repeating pattern.
 
-## Finish the maintained result
+Completion: every Results subsection names a claim, its evidence, its unit and n,
+its uncertainty and what it establishes; every figure and table is cited once in
+number order and no citation lacks a display.
 
-Verify numerical statements against the retained results, check figure/label
-agreement, and confirm that requested removals stay absent on rerender. Update
-links from project documentation when technical sections move out of the report.
-Include validation findings that affect scientific confidence in the narrative,
-alongside the claims they qualify: for example, sample alignment, exclusions,
-confounding or sensitivity to analysis choices. State what was checked, what the
-result supports and any remaining limitation. Keep commands, software versions,
-execution logs and routine artifact checks in the existing technical records.
+## Write Methods for a sceptical reader
 
-For rendered HTML, run [scripts/check_report.py](scripts/check_report.py) after
-editing the maintained generator. Read [references/html_checks.md](references/html_checks.md)
-for panel/reference annotations, commands and check coverage. Confirm panel
-counts by inspecting the figures; a missing annotation requires review rather
-than assuming one panel. Incorporate the result into the existing validation
-record and correct failures within the authorized scope. Use limit overrides
-only for an explicit user-specified limit or agreed exception. For other report
-formats, check equivalent counts and assets with their native tools.
+Write the Methods so another analyst can judge whether the results are valid and
+repeat the analysis. Order the subsections as the work was designed: data and
+samples; processing and quality control; statistical analysis; software and
+reproducibility. Add a methods subsection only where a distinct procedure needs its
+own description.
 
-Deliver the updated generator and rendered report. Inspect selected figures and
-check any newly created ones. The mechanical checker does not verify scientific
-claims, image readability or browser layout; retain the numerical and visual
-checks above. State the scope of visual review accurately when browser rendering
-is unavailable, and report any agreed size exception. Completion means the report
-matches the agreed presentation and scientific evidence, with reproducibility
-still available in its appropriate project location.
+State the unit of replication and the n for every group, the inclusion and exclusion
+rules, and the analysis choices that affect interpretation with their reason. Name
+the test, the effect size and interval, the multiplicity family, and the software and
+version for each analysis. Define every term and label used in Results. Where a
+choice was selected after looking at the data, say so.
+
+Keep commands, input paths, Slurm job IDs and parameter inventories in the README and
+run records; cite the record instead of copying it. Do not put results, interpretation
+or a defence of a choice in Methods. A sensitivity analysis that supports a claim
+belongs with the claim or in the technical record, not in Methods.
+
+Completion: every Results subsection has a corresponding Methods subsection, and
+every parameter, unit, test and version checks against the retained record.
+
+## Bound the claims in Limitations
+
+Write one to three paragraphs. State only the limits that change how a result is
+read: design limits such as confounding, one biological pool or missing replication;
+measurement limits such as an unvalidated classifier or an ambient estimate; and
+unresolved analysis questions.
+
+State each limit once, name the claim it bounds and the direction of the uncertainty.
+Do not itemize self-criticism, repeat caveats already stated in Results, or end on a
+promise. Do not introduce a new result or a new explanation here.
+
+Completion: each material limit names the claim it bounds, and no limit is repeated
+from Results.
+
+## Format the Markdown report
+
+Maintain `analysis.md` at the analysis root with one H1 title and the H2 sections
+`Summary`, `Results`, `Limitations` and `Methods`, in that order. Keep figures in the
+existing `figs/` directory and link them relatively; never embed base64 images or
+HTML wrappers.
+
+Place each image on its own line, then a blank line and a caption paragraph beginning
+`**Figure N.**`. Number figures sequentially, cite them in Results, and put the
+comparison, unit, n and takeaway in the caption. Place a table caption beginning
+`**Table N.**` immediately above a GitHub-flavoured pipe table. Use `$...$` for
+inline mathematics and `$$...$$` for blocks.
+
+Read the result with the VS Code Markdown preview (`Ctrl+Shift+V`, or `Ctrl+K V`
+beside the source); relative images, tables and mathematics render without an
+extension. Resolve the format details and the export command in
+[references/markdown_report.md](references/markdown_report.md).
+
+Completion: the report renders with its images and tables, every local link resolves,
+and no HTML, CSS or data URI remains.
+
+## Check the evidence and finish
+
+Verify every numerical statement against the retained table, script output or run
+record; check units, denominators, sample counts and figure/label agreement.
+Re-render after a requested removal and confirm it stays absent. Put validation
+findings that affect scientific confidence beside the claim they qualify, and keep
+routine artifact checks in the technical record.
+
+Run the bundled checker on the maintained file:
+
+```bash
+python /path/to/scientific-report-writing/scripts/check_report.py analysis.md --json
+```
+
+The checker covers section presence and order, word and display ceilings, figure and
+table captions and numbering, figure citations, local targets, placeholders and HTML
+leakage. It does not verify scientific claims, image readability or preview layout.
+Inspect selected figures and the rendered preview, and record the checker result in
+the existing run record rather than a new file. Read
+[references/section_contracts.md](references/section_contracts.md) when a section's
+contract is unclear.
+
+Completion: the checker passes, the numerical and visual checks are recorded, and
+README links point to the accepted report.
+
+## Hard gate: write only what the record supports
+
+Every number, parameter, version, method statement and citation traces to a retained
+table, script or run record. A missing fact is marked unresolved and reported to
+Ethan; it is never filled from memory, plausibility or another dataset. A report edit
+never reruns an analysis, changes an accepted parameter or creates a new result. When
+a discrepancy could be either a report error or an analysis problem, stop and present
+the evidence; Ethan chooses the remedy.
+
+## Decision request
+
+1. Which claims and figures are accepted for the report, and whether an unresolved
+   question is reported as a limit or investigated before the claim is written.
+   Investigation pauses the affected subsection.
+2. Whether a numerical discrepancy is a report error to correct or an analysis
+   problem that needs a new authorized stage.
+3. Whether an existing `analysis.html` report is replaced by `analysis.md` now or
+   after the next substantive revision.
+
+## Validation
+
+Run the checker's fixture suite when the checker or its conventions change:
+
+```bash
+python /path/to/scientific-report-writing/scripts/test_check_report.py
+```
+
+The record of fixtures, activation prompts and real-report checks is
+[references/validation.md](references/validation.md). A passing suite covers the
+mechanical contract only; scientific claims, numerical agreement and preview
+layout remain manual checks.
+
+Related skills: figure styling is **single-cell-plot-style**; statistical design and
+inference belong to **single-cell-differential-expression**, **scrna-integration** and
+the analysis skill that produced the result; technical provenance stays in the
+project README and run records.

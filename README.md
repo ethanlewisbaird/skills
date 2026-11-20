@@ -17,7 +17,7 @@ Reusable agent skills for scientifically rigorous, productive bioinformatics wor
 | [ambient-rna-removal](skills/scRNAseq/ambient-rna-removal/SKILL.md) | Per-capture SoupX and CellBender estimation, visible rho gates, cell-call ownership, and verification that corrected counts reached the accepted object. |
 | [orthologue-coverage](skills/orthologue-coverage/SKILL.md) | Cross-species signature feasibility: stable-ID resolution, reciprocal score-best versus broader mapping, paralogue ambiguity and assayed/expressed coverage. Includes a metadata-only audit helper. |
 | [samap-alignment](skills/samap-alignment/SKILL.md) | SAMap cross-species scRNA-seq: input and identifier contracts, homology-graph build or reuse, per-species SAM fits, joint scoring, reference-composition sensitivities and claim checks. |
-| [scientific-report-writing](skills/scientific-report-writing/SKILL.md) | Reader-facing scientific narratives organized around research questions and selected evidence, with technical provenance maintained separately. |
+| [scientific-report-writing](skills/scientific-report-writing/SKILL.md) | Paper-style report from existing results: summary, claim-led Results, reproducible Methods and Limitations in `analysis.md`, viewed in VS Code, with technical provenance maintained separately. |
 | [bioinformatics-skill-authoring](skills/bioinformatics-skill-authoring/SKILL.md) | Turn a completed analysis into a validated skill: scope and genre, evidence/decision boundary, SKILL.md grammar, synthetic validation, README indexing and installation. Includes a read-only structural checker. |
 | [cluster-lineage-tracing](skills/scRNAseq/cluster-lineage-tracing/SKILL.md) | Cluster ancestry: question classification, partition audit, direction-bearing evidence, size-matched flow, six-control falsification and claim-level wording. Includes R audit helpers and synthetic tests. |
 
@@ -39,22 +39,19 @@ The mentor defaults to **Balanced**: autonomous routine execution, concise expla
 
 ## Install
 
-`scientific-report-writing` supports report drafting, narrative restructuring and
-evidence selection from existing analyses. Its default is a continuous scientific
-story with study-oriented headings, without personal credits or technical
-appendices. Explicit audience requirements take precedence. It updates the
-maintained generator and keeps scientific uncertainty visible while preserving
-the detailed methods and execution history in existing technical records. Main
-claims are tied to supporting evidence and alternative explanations; new results
-are integrated into the current argument. Captions identify the comparison,
-experimental unit and takeaway, and validation findings that affect scientific
-confidence remain in the narrative.
+`scientific-report-writing` produces a paper-style report from existing analyses:
+a short summary, claim-led Results, reproducible Methods and explicit Limitations,
+maintained as `analysis.md`. It preserves the question, the comparisons and the
+uncertainty, keeps commands and run IDs in the technical record, and updates the
+maintained generator when one exists. Reports render directly in the VS Code
+Markdown preview with relative figures, tables and mathematics.
 
-For rendered HTML, its bundled standard-library checker verifies word/display
-budgets, figure captions and alternative text, local targets and HTML fragments,
-and unfinished template placeholders. Panel counts are explicit declarations
-verified by inspecting the figures; unannotated figures fail rather than default
-to one panel. See the skill's [HTML check guidance](skills/scientific-report-writing/references/html_checks.md).
+The bundled standard-library checker verifies one title, the four required sections
+and their order, word and display ceilings, sequential figure and table captions,
+in-text citations, local image and link targets, unresolved placeholders and
+leftover HTML or base64 images. It reports per-section word counts and never
+verifies scientific claims or preview layout. See the skill's
+[Markdown format guidance](skills/scientific-report-writing/references/markdown_report.md).
 
 Clone this repository to a location you control, then install the **whole skill folder**, including its references and scripts, into your agent's discovery directory. The examples below assume the clone is at `$HOME/skills`; choose a different clone location if that directory already exists.
 
@@ -178,17 +175,17 @@ Run the isolated helper tests on Linux:
 python skills/bioinformatics-socratic-mentor/scripts/test_learning_record.py
 ```
 
-`scientific-report-writing` passed fourteen synthetic checker tests on 2026-11-12,
-including word/display boundaries, overrides, reference exclusions, composite
-counts, missing annotations/captions/alt text, local files and fragments,
-placeholder detection and read-only CLI exit/JSON behavior. A read-only check of
-the retained TCGA report passed at 1,492 words and two tables. This count excludes
-head metadata; the earlier conservative report count included its HTML title.
-The existing integration report correctly returned an incomplete display count
-for its missing figure annotation; this skill extension did not edit reports.
+`scientific-report-writing` passed fourteen synthetic checker tests on 2026-11-20,
+covering required sections and order, word and display boundaries and overrides,
+reference and code exclusions, figure and table captions and numbering, figure and
+table citations, citation order, local images and links, anchors, external scope,
+HTML and base64 leakage, placeholders and read-only CLI JSON/exit behaviour.
+Real-report evidence is recorded in the skill's
+[validation record](skills/scientific-report-writing/references/validation.md).
 Run `python skills/scientific-report-writing/scripts/test_check_report.py` to
 repeat the portable tests. The checker neither decodes raster images nor verifies
-scientific claims or browser layout; those remain separate checks.
+scientific claims, numerical agreement or preview layout; those remain separate
+checks.
 
 `bioinformatics-skill-authoring` passed fourteen synthetic checker tests on
 2026-11-19: frontmatter and name/directory rules, description heuristics, dead
