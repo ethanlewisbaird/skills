@@ -13,7 +13,7 @@ target and parameters are Ethan's decisions.
 | Segger | whole cell | 163,591 cells, 68% capture; transcript assignment not preserved in the bundle | plausible; cannot be scored on capture |
 | Baysor v3 | whole cell | 116,739 cells, 51.3 M assigned, median 97 tx/cell | plausible |
 | Baysor v1 | whole cell | 37,294 cells, mean 1,372 tx/cell; giant merged regions | rejected |
-| BIDCell | whole cell | 1 µm/px run found 2,687 nuclei; bundle `bidcell_v3` was DeepCell nuclei (96.6% of centroids within 1 µm) | configuration pending |
+| BIDCell | whole cell | 0.5 µm: preprocessing and 8,000-step training completed; full-ROI prediction interrupted after 184/112,158 patches by a host reboot | not viable at full ROI on 60 GB; pilot-scale only |
 | ComSeg | whole cell | 2,489 cells from the original run; 250 µm/20 GB/30 min pilot: 2/16 tiles timed out, 1/16 produced | not viable at this density without a smaller-tile pilot |
 | Bering v4 | whole cell | 2,284,223 cells, median 12 tx/cell, convex-hull area ~1 µm²; image-free from scratch | rejected |
 | DeepCell Mesmer | nucleus | 116,362 cells at 1 µm/px; nuclear-only (membrane channel zero) | plausible as nuclear |
@@ -63,6 +63,10 @@ Pipeline: `methods/bidcell/run_pipeline.py`; config in `assets/bidcell_config_te
   matrices must contain every one of those gene columns. Add zero columns for
   controls or filter them before preprocessing; otherwise preannotation stops
   with a KeyError after the expensive steps have completed.
+- At 0.5 µm/px the ROI generates 112,158 patches. Full-ROI prediction did not
+  complete on a 60 GB host (it was interrupted after 184 patches by a host
+  reboot). Test a 1 mm² crop or a coarser image before attempting the full
+  section; keep the trained checkpoint.
 - A combined reference must keep atlas labels separate (normal atlas vs tumour
   clusters); do not pool a tumour-only dataset with a whole-body atlas.
 

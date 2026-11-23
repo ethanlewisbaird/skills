@@ -62,12 +62,15 @@ run was on the GPU host `ws-gcm-lab`, RTX 4500 Ada.
 Marker coherence: full-res Cellpose median max cosine 0.565 (91.8% above the
 gene-permutation null), 0.5 µm cpm1 0.594 (94.1%), Proseg 0.486 (83.4%).
 
-BIDCell and ComSeg were observed to fail on configuration. BIDCell's whole-image
-OOM is fixed by forcing patches, and its corrected run was still in progress at
-the time of writing. ComSeg's smaller-tile pilot (1 mm², 250 µm, 20 GB, 1800 s)
-timed out on 2 of 16 tiles and produced one tile result before the 2 h Slurm
-limit (job 46677); it is not viable at this density. Treat both as observed
-failure plus a proposed fix, not as validated success.
+BIDCell was observed to fail on configuration. Its whole-image OOM is fixed by
+forcing patches, and a 3,061-cell stratified reference plus `ct_idx`/`cell_type`
+metadata allowed preannotation and 8,000-step training to complete. Full-ROI
+prediction at 0.5 µm/px was then interrupted by a host reboot after 184 of
+112,158 patches; it is not viable at that scale on a 60 GB host. No BIDCell matrix
+was scored. ComSeg's smaller-tile pilot (1 mm², 250 µm, 20 GB, 1800 s) timed out
+on 2 of 16 tiles and produced one tile result before the 2 h Slurm limit (job
+46677); it is not viable at this density. Treat both as observed failure plus a
+proposed fix, not as validated success.
 
 ## What the validation does not establish
 
