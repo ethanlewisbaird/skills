@@ -24,6 +24,13 @@ Reusable agent skills for scientifically rigorous, productive bioinformatics wor
 | [grill-analysis](skills/workflow/grill-analysis/SKILL.md) | Relentless design interview in numbered rounds: methodological decisions separated from operational ones, facts looked up rather than asked, and each decision recorded with the alternatives it beat. |
 | [to-analysis-plan](skills/workflow/to-analysis-plan/SKILL.md) | Synthesise a settled design into a frozen `logs/plan.md`: every unsettled method stays blocked with options and a recommendation, and each figure names a falsifying outcome. |
 | [writing-for-agents](skills/workflow/writing-for-agents/SKILL.md) | Fork of the upstream guide to writing documents agents consume: context pointers, information hierarchy, completion criteria and pruning. |
+| [implement-plan](skills/workflow/implement-plan/SKILL.md) | Execute a frozen plan on the persistent worker: plan and object gates, dependency order, checkpoint reuse, validation-first checks, a run record with session and job, then the narrative update. |
+| [analysis-retro](skills/workflow/analysis-retro/SKILL.md) | Retro on a session: read transcript, run records and Git history, then propose severity-ordered edits, preferring a deterministic check over a prose rule. |
+| [wayfinder](skills/workflow/wayfinder/SKILL.md) | Map an effort too large for one session as a shared decision map: destination, frontier, fog of war, out of scope, one ticket per session. |
+| [research](skills/workflow/research/SKILL.md) | Delegate one question to a fresh-context agent: primary sources at the installed version, one cited note, linked from the decision it informs. |
+| [scientific-debugging](skills/workflow/scientific-debugging/SKILL.md) | Silent numerical defects: a red-capable control or invariant first, minimise, ranked falsifiable hypotheses, one variable at a time, regression check at a real seam. |
+| [pilot-probe](skills/workflow/pilot-probe/SKILL.md) | Throwaway probe for one design question: subset run, synthetic fixture or rough plot, kept off the accepted object, decision kept and artefact deleted. |
+| [to-questionnaire](skills/workflow/to-questionnaire/SKILL.md) | Missing metadata turned into a questionnaire for the experimentalist or facility, with the data checked first and answer stubs. |
 
 The scRNA-seq collection is under `skills/scRNAseq/`. Install the complete
 `seurat-qc-clustering` subfolder using the discovery paths below. This skill requires R/Seurat,
@@ -31,11 +38,14 @@ Slurm, and the companion persistent-analysis workflow.
 
 The spatial collection is under `skills/spatial/`.
 
-The agent workflow collection is under `skills/workflow/`: design grilling, plan
-recording, and the vendored `writing-for-agents` fork. These are invoked
-deliberately and read or write project records only; none loads a research
-object. `grill-analysis` hands a settled design to `to-analysis-plan`, which
-hands a frozen plan to the execution stage.
+The agent workflow collection is under `skills/workflow/`. The chain is
+`grill-analysis` → `to-analysis-plan` → `implement-plan` →
+`scientific-report-writing`, with `wayfinder` above it for an effort too large for
+one plan. `research`, `pilot-probe` and `to-questionnaire` supply facts or
+evidence to an open decision; `scientific-debugging` handles a silent defect;
+`analysis-retro` improves the environment afterwards. All are invoked
+deliberately and read or write project records only. None loads a research object
+except through `implement-plan`, which gates on `persistent-analysis`.
 
 Port decisions, recorded 2026-11-23: the workflow skills live here under
 upstream leading words (`grill`, `wayfinder`, `retro`), each fork keeps upstream
@@ -45,31 +55,23 @@ report time; a cross-question effort will be mapped in a project-root
 `wayfinder.md`, with the cross-project map tree under `SCRNAseq/analysis/` when
 that skill is built.
 
-**2026-11-23 — workflow pilot.** `grill-analysis` (1,097 words) and
-`to-analysis-plan` (814 words) pass the structural checker with no warnings;
-`writing-for-agents` passes with one accepted warning, because upstream states
-completion conditions inline instead of labelling them per step. Both new skills
-were cold-read against three triggering prompts and three near-misses, and
-audited read-only against `SCRNAseq/analysis/SCENTINELmay26-reanalysis`. The
-audit rewrote two fact-lookup pointers (per-question `logs/`, and the checkpoint
-path wherever a project keeps it) and moved the plan template to
-`assets/plan_template.md`, because fenced headings were being counted as body
-sections. The plan is written to `logs/plan.md` rather than `analysis.md`,
-because the report checker requires non-empty Summary, Results, Limitations and
-Methods. The audit does not establish that either skill improves a design in
-use: no live grilling round or executed plan has yet run through them.
-
-`single-cell-plot-style` is a personal style skill. Install its whole folder using
-the same discovery directories. For a standing Codex default, add to your global
-`~/.codex/AGENTS.md`: “For single-cell feature plots, module-score maps, and
-expression dotplots, use `single-cell-plot-style` unless Ethan requests otherwise.”
-Source its `scripts/single_cell_plot_style.R` from the resolved skill directory.
-The helper uses ggplot2, scales, and colorRamps without modifying global themes or
-analysis objects. Feature limits remain analysis-specific; compared genotype
-panels share limits for each feature. The 0–2.5 range applies to expression
-dotplots, not enrichment results or module-score maps.
-
-The mentor defaults to **Balanced**: autonomous routine execution, concise explanations, and occasional focused questions at major milestones. Other modes are Intensive learning, Assessment first, Autonomous research, and Review session. Say **“Mentoring off for this session”** to disable teaching and learning-record use. Scientific validity warnings remain active.
+**2026-11-23 — workflow set (Tiers 1–2).** Ten workflow skills: nine new or
+forked plus the vendored `writing-for-agents`. All pass the structural checker;
+`writing-for-agents` carries one accepted warning because upstream states
+completion conditions inline rather than labelling them per step. Each skill was
+cold-read against three triggering prompts and three near-misses, and audited
+read-only against a real project or record: `SCENTINELmay26-reanalysis` for the
+plan, run-record and plan-location checks; `2024gal_2026_int` (20 sub-questions)
+for the map shape; the project's existing `*_run.json` schema; and the documented
+`k`-normalisation defect for the debugging class. The audits changed the
+artefacts: two fact-lookup pointers were rewritten for per-question `logs/`, the
+plan template moved into `assets/`, the plan moved to `logs/plan.md` because the
+report checker requires non-empty Summary, Results, Limitations and Methods, the
+run-record table gained `question`, `approval` and `status`, and
+`writing-for-agents` was vendored to replace an unmanaged install. What this does
+not establish: no grilling round, plan execution, map, probe, questionnaire or
+debug loop has been run through the set, so activation remains a cold-read
+judgement and the workflow rules are unvalidated in use.
 
 ## Install
 
