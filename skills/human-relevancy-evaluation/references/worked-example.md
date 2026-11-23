@@ -41,6 +41,7 @@ comparators were dataset-specific and went through Ethan's decision protocol.
 | SAMap state tallies | Progenitor to normal neural 11/12 settings; metabolic to breast 12/12; stem-like to breast 9/12 (glioma 2, medulloblastoma 1) |
 | Calibration | Bulk: 1,000 gene and block permutations; SAMap: 1,000 label permutations and 100 split-halves; series-level BRCA−GBM z = 3.2–3.9, BRCA−LGG z = 7.4–7.9, GBM−LGG z = 7.4–9.3, BRCA−TGCT z = −6.9 to −7.9 |
 | Annotation transfer | 3,632 HPO terms in 25 branches; 31 TCGA signatures; 10 model programmes; glioma rank 1–14 of 31 against a block-null median of 7–9 and 95th percentile 21–23; empirical p = 0.066–0.759 |
+| Coexpression conservation (provisional) | Fly connectivity: Beck Cycling 0.840, NPC2 0.782, NPC1 0.767; MES1/MES2/AC/OPC 0.523–0.575; SCD family 0.260 versus degree 0.327. Human glioma/Neftel networks were circular (0.971–0.997). Normal neural: AC/OPC/NPC2 0.954–0.957. Breast malignant: MES1/MES2 0.889–0.897 but NPC1/OPC 0.527–0.576 |
 | Measurement audit | 300 genes from 1,650 eligible; final exonic-coverage quintile 16.8–24.2%; last/first ratio 1.00–1.96; the Neftel CSV matched three byte-identical archives for all lists; four Beck columns matched published Table 2b exactly |
 
 ## Failures that became the gotchas
@@ -68,6 +69,9 @@ comparators were dataset-specific and went through Ethan's decision protocol.
 - Normal fly cells showed the same glioma affinity without tumours, and single-cell
   role was completely confounded with source study; both bound the disease-specific
   reading of the SAMap weights.
+- The first coexpression network used the same human glioma cells that defined the
+  programs, producing near-perfect AUROCs. Normal-neural and breast-malignant
+  networks were needed to show that the fly pattern was context-dependent.
 - Local Neftel archives were byte-identical copies of one source, and the workbook
   was smaller than the PMC listing; this verifies transcription, not pristine
   publication provenance.

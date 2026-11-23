@@ -19,6 +19,7 @@ Choose one row before choosing a method. The row fixes what the result can be re
 | Conserved measurement | [program scoring](references/methods/conserved-program-scoring.md) | the signature retains human variation when projected | the model has the disease |
 | Disease specificity | [disease specificity](references/methods/disease-specificity.md) | human disease association relative to other diseases | model or normal-tissue specificity |
 | Family correspondence | [family abundance and coexpression](references/methods/family-abundance-and-coexpression.md) | family-level pattern | gene-level functional equivalence |
+| Coexpression conservation | [coexpression conservation](references/methods/coexpression-conservation.md) | module co-variation in independent contexts | disease-specific activation or functional equivalence |
 | State correspondence | [single-cell state mapping](references/methods/single-cell-state-mapping.md) | state-level transcriptional correspondence | lineage or malignant-program conservation |
 | Annotation overlap | [annotation transfer](references/methods/annotation-transfer.md) | over-representation against a conserved background | tumour-versus-normal effect or independent validation |
 | Functional counterpart | independent functional evidence | candidate functional correspondence | anything from expression alone |
@@ -112,13 +113,13 @@ Completion: the new module, table row, worked pattern, README entry and validati
 
 ## Gotchas
 
-- A numeric orthologue support score is not a confidence rank; carrying one cutoff into a new analysis needs a new decision.
-- A many-to-many projection is a common-axis average, not gene-specific correspondence. Several model genes can share one human profile.
-- One model gene contributes once per signature; one family contributes once per background. Expanded families can change a marker's meaning.
-- Rank correlation is relative. Centring across model samples or human cohorts changes the question, and a human-only benchmark does not calibrate cross-species ranks.
-- A TCGA project is not normal tissue. Human disease association does not establish tumour specificity or a disease mechanism.
+- A numeric orthologue support score is not a confidence rank; a new analysis reopens it.
+- A many-to-many projection is a common-axis average, not gene-specific correspondence; several model genes can share one human profile.
+- One model gene contributes once per signature; one family once per background. Expanded families can change a marker's meaning.
+- Rank correlation is relative; centring across model samples or cohorts changes the question. A human-only benchmark does not calibrate cross-species ranks.
+- A TCGA project is not normal tissue; human disease association does not establish tumour specificity or mechanism.
 - Panels selected on all patients and evaluated on reused test patients are internally assessed, not validated.
-- A family-level match is not gene-level equivalence; a dominant copy can carry most of the family's RNA while its peers do not co-vary.
+- A family-level match is not gene-level equivalence; a dominant copy can carry most family RNA while peers do not co-vary.
 - Single-cell role is often confounded with source study. Permuting labels cannot separate disease from study, and reference composition can change the winner. Normal model cells can show the same disease affinity without tumours; balanced sampling estimates representation, not abundance.
 - Library chemistry, signature provenance and shared human representations bound every score; local copies of one archive are one source, and annotation transfer is not independent validation.
 - Expression evidence alone does not identify a functional counterpart. Freeze any proposed proxy before evaluating the target disease.

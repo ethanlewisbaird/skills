@@ -17,7 +17,7 @@ Reusable agent skills for scientifically rigorous, productive bioinformatics wor
 | [ambient-rna-removal](skills/scRNAseq/ambient-rna-removal/SKILL.md) | Per-capture SoupX and CellBender estimation, visible rho gates, cell-call ownership, and verification that corrected counts reached the accepted object. |
 | [spatial-segmentation-cell-matrix](skills/spatial/spatial-segmentation-cell-matrix/SKILL.md) | Spatial transcriptomics segmentation and cell/region × gene matrix generation: platform audit, pixel-scale gate, method triage including segmentation-free, assignment preservation, Xenium Explorer bundle addition without duplication, and capture/boundary/marker-coherence evaluation. |
 | [orthologue-coverage](skills/orthologue-coverage/SKILL.md) | Cross-species signature feasibility: stable-ID resolution, reciprocal score-best versus broader mapping, paralogue ambiguity and assayed/expressed coverage. Includes a metadata-only audit helper. |
-| [human-relevancy-evaluation](skills/human-relevancy-evaluation/SKILL.md) | Human relevancy of a non-human disease model: claim ladder, bulk pan-disease resemblance, conserved signature and family scoring, disease specificity, SAMap state mapping, annotation transfer, calibration nulls and measurement audits. |
+| [human-relevancy-evaluation](skills/human-relevancy-evaluation/SKILL.md) | Human relevancy of a non-human disease model: claim ladder, bulk pan-disease resemblance, conserved signature, family and coexpression scoring, disease specificity, SAMap state mapping, annotation transfer, calibration nulls and measurement audits. |
 | [scientific-report-writing](skills/scientific-report-writing/SKILL.md) | Paper-style report from existing results: summary, claim-led Results, reproducible Methods and Limitations in `analysis.md`, viewed in VS Code, with technical provenance maintained separately. |
 | [bioinformatics-skill-authoring](skills/bioinformatics-skill-authoring/SKILL.md) | Turn a completed analysis into a validated skill: scope and genre, evidence/decision boundary, SKILL.md grammar, synthetic validation, README indexing and installation. Includes a read-only structural checker. |
 | [cluster-lineage-tracing](skills/scRNAseq/cluster-lineage-tracing/SKILL.md) | Cluster ancestry: question classification, partition audit, direction-bearing evidence, size-matched flow, six-control falsification and claim-level wording. Includes R audit helpers and synthetic tests. |
@@ -145,10 +145,13 @@ calibration and annotation transfer), and the SAMap module retains every observe
 gotcha: categorical-obs loss, shared-interpreter name collisions, the pandas 3
 positional-index bug, padded-graph versus initial-match metadata, and UMAP
 initialisation fallback. The documented graph-reuse path reproduced 338,910 stored
-homology edges without BLAST. The skill is documentation-only and adds no analysis
-code. Its structural checker passed, its local links and eleven reference pointers
-resolved, activation prompts were recorded, and key quoted numbers were checked
-against retained analysis records; the checker does not judge scientific validity.
+homology edges without BLAST. A coexpression-conservation module was added on
+2026-11-23 from a provisional fly-versus-human pilot; its independent human
+network and cross-species partner statistic remain decisions. The skill is
+documentation-only and adds no analysis code. Its structural checker passed, its
+local links and twelve reference pointers resolved, activation prompts were
+recorded, and key quoted numbers were checked against retained analysis records;
+the checker does not judge scientific validity.
 
 `single-cell-plot-style` passed skill validation and synthetic R checks on
 2026-11-05 (Slurm job 40501; R 4.4.2, ggplot2 4.0.2, scales 1.4.0,

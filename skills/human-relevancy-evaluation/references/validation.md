@@ -1,5 +1,30 @@
 # Development validation
 
+## 2026-11-23
+
+Added `references/methods/coexpression-conservation.md` from a provisional
+CoCoCoNet-style pilot in the same analysis. The pilot loaded cell-level fly
+tumour, human glioma, normal-neural, breast-malignant and Neftel objects in
+persistent session `tcga-human-relevancy-py3` (Slurm job 46824; task
+`01795426222362122974-2dbc3e08d28e4515bebbe8a2a5c87554`). Flying tumour
+connectivity was strongest for Beck Cycling (AUROC 0.840), Neftel NPC2 (0.782),
+NPC1 (0.767), Beck NSC-like (0.707) and Beck Neuron-like (0.705); MES1/MES2/AC/OPC
+were near degree-only, and the seven-gene SCD family was below degree-only. The
+human glioma and Neftel networks are circular because the programs are
+human-derived; normal-neural and breast-malignant networks gave context-dependent
+coherence. The pilot does not establish cross-species partner conservation or
+disease-specific activation.
+
+Functional test after the module addition: `python3
+/home/ebaird/.config/opencode/skills/bioinformatics-skill-authoring/scripts/check_skill.py
+skills/human-relevancy-evaluation`. Pass at 1,600 words, 12 sections, 12
+reference pointers, 0 errors and 0 warnings.
+
+Known limits of the new module: the independent human glioma network and the
+cross-species partner-conservation statistic are still decisions; the pilot used
+state-balanced cells, not full datasets; the human glioma/Neftel networks are
+sensitivity-only.
+
 ## 2026-11-20
 
 Converted from the completed fly neuroblast tumour versus human glioma analysis at
@@ -79,7 +104,7 @@ Activation prompts, read cold against the description:
   “Integrate these two human scRNA-seq batches.”; “Audit orthologue coverage for
   this signature.”
 
-The description names the non-human-model/human-disease product, the six method
+The description names the non-human-model/human-disease product, the method
 branches and the `Use when` cases. The near-misses belong to
 `seurat-qc-clustering`, `scrna-integration` and `orthologue-coverage`; the
 description returns orthologue-only and within-human work to them.
