@@ -43,11 +43,17 @@ Pipeline: `methods/cellpose/run_pipeline.py`, `segment.py`, `to_xenium.py`.
 
 Pipeline: `methods/bidcell/run_pipeline.py`; config in `assets/bidcell_config_template.yaml`.
 
-- `fp_ref` is single-cell rows: 424 gene columns plus `sc_labels` (integer),
-  `sc_names` and a dataset column. The 421-gene averaged signature matrix is not a
-  valid reference.
+- `fp_ref` is single-cell rows: gene columns plus `ct_idx` (integer),
+  `cell_type` (name) and a third metadata column such as `dataset`. Preannotation
+  reads the last three columns positionally; training looks up `ct_idx` and
+  `cell_type` by name. The averaged signature matrix is not a valid reference.
 - Marker CSVs are label × gene matrices (top/bottom deciles; remove genes shared
   by more than a third of labels).
+- Preannotation computes a full Spearman correlation matrix between reference
+  cells and each query chunk. A 64k-cell reference is O((64k + chunk)^2) and
+  exhausts RAM; use a stratified ~3k reference with at least 20 cells per label.
+  With 3,061 reference cells, six workers on 76,580 query cells used about 12 GB
+  in total.
 - At 0.5 µm/px the ROI DAPI is 13,340 × 19,134. BIDCell's default patch
   thresholds (24,000 × 32,000) are larger than the image, so it processed the
   whole 255 MP image and was killed. Set `nuclei.max_height` and `max_width` below
@@ -57,10 +63,6 @@ Pipeline: `methods/bidcell/run_pipeline.py`; config in `assets/bidcell_config_te
   matrices must contain every one of those gene columns. Add zero columns for
   controls or filter them before preprocessing; otherwise preannotation stops
   with a KeyError after the expensive steps have completed.
-- Preannotation spawns `cpus` workers and holds a copy of the reference and
-  expression matrix per worker. Six workers on a 76,580 × 480 matrix reached
-  59/60 GB RAM on the GPU host. Use two workers on a 60 GB machine, or a larger
-  node; the preprocessing outputs survive a preannotation restart.
 - A combined reference must keep atlas labels separate (normal atlas vs tumour
   clusters); do not pool a tumour-only dataset with a whole-body atlas.
 
