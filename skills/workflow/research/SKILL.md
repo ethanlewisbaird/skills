@@ -57,11 +57,11 @@ Completion: the note exists at the reported path and every claim is cited.
 
 ## Link it from the decision
 
-A research note that nothing points at will be lost. Link it from the decision row
-it informed, in `logs/plan.md` or the map's ticket. The link is the reason the note
-exists.
+A research note that nothing points at will be lost. Link it from the decision
+entry it informed in `logs/decisions.md`, or the effort's decisions file when the
+work is mapped. The link is the reason the note exists.
 
-Completion: the decision row carries the note's path.
+Completion: the decision entry carries the note's path.
 
 ## Hand over
 

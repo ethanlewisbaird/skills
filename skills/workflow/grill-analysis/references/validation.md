@@ -57,3 +57,25 @@ The dry run establishes that the fact-lookup pointers resolve and that the
 record's gap is real. It did not run a live grilling round, so round size,
 question ordering and whether the recommendations are useful to Ethan remain
 unvalidated in use.
+
+## 2026-11-23 — revision: one decision record
+
+A retro on the set found the same rule restated in five skills, with three
+answers: decisions into `analysis.md`, into `logs/` "or `analysis.md` when it
+exists", and into the plan's table. `analysis.md` cannot hold them, because the
+report checker requires non-empty Results.
+
+The rule now has one home, the project-record table in **grill-analysis**:
+decisions go to the question's `logs/decisions.md`, append-only, one entry per
+decision with status, class, chosen value, rejected options and what it blocks.
+The plan references the record and its approval fixes which entries count; every
+other skill appends to or links from an entry. The plan's Decisions table was
+removed from `assets/plan_template.md` so the two cannot drift.
+
+Re-run after the change: `check_skill.py` passes with no errors; word counts are
+recorded in the README. Still unvalidated: no decision has yet been written,
+superseded or read by a later skill, so the entry format and the append-only rule
+are untested in use.
+
+This skill now owns the project-record table and the decision entry format.
+Sections went from 8 to 10 (1,097 to 1,367 words), still under the ceilings.

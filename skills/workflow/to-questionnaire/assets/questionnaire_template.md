@@ -3,7 +3,7 @@
 **Purpose:** the decision this questionnaire unblocks, in one line.
 
 **From:** <sender>, **To:** <recipient>, **How the answers will be used:** <the
-decision row they land in>
+decision entry they land in>
 
 ## Context
 

@@ -15,7 +15,7 @@ accepted edits committed. A prose report about the session is not the product.
 Read the session itself, not a summary of it:
 
 - the transcript, if it is available on this machine;
-- the run records in the question's `logs/`;
+- the run records and the decision record in the question's `logs/`;
 - `git log` and the diff for the session's commits;
 - `analysis.md`, and the plan at `logs/plan.md` if one exists;
 - the skills and `AGENTS.md` lines the session actually used.

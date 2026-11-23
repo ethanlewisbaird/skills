@@ -24,7 +24,7 @@ both are answerable now:
    genotype assignment, whether a sample was re-used.
 
 Completion: the recipient and the required facts are both written down, and each
-fact is tied to the decision row it unblocks.
+fact is tied to the decision entry it unblocks.
 
 ## Look in the data first
 
@@ -60,14 +60,14 @@ asks for a method choice.
 ## Record it
 
 Write to `logs/questionnaire_<slug>.md` in the question directory and report the
-path. Link it from the blocked decision row in `logs/plan.md` or the wayfinder
-ticket, so the wait is visible and the answer has a home.
+path. Link it from the blocked entry in `logs/decisions.md`, so the wait is
+visible and the answer has a home.
 
-When the reply arrives, record the answer in the decision row and delete the
+When the reply arrives, record the answer in the decision entry and delete the
 questionnaire from the active set. A returned questionnaire is a source, so cite it
 the way **research** cites a note.
 
-Completion: the file exists, the decision row links it, and the answer's destination
+Completion: the file exists, the decision entry links it, and the answer's destination
 is named.
 
 ## Hand over

@@ -66,7 +66,8 @@ Finding facts is the agent's work. Decide nothing, ask nothing, until the
 project has been read:
 
 - `README.md` and `analysis.md` for the question, the accepted object and the
-  decisions already recorded;
+  report already written;
+- `logs/decisions.md` for the decisions already made and what each blocked;
 - the `logs/` of the question directory for the last run record: session name,
   Slurm job, commit, seed;
 - the accepted object's checkpoint path and date, wherever the project keeps it;
@@ -118,21 +119,55 @@ and answered, or recorded as a known limit.
 
 ## Record each decision as it lands
 
-Write the decision down when it is made, not at the end of the session, into the
-project's `analysis.md` (use the `logs/` run record when the decision belongs to
-execution). One table, one row per decision:
+Write the decision down when it is made, not at the end of the session, in the
+question directory's `logs/decisions.md`. That file is the single decision
+record; it exists from the first answered question.
 
-| Decision | Chosen | Rejected, and why | Blocks |
-| --- | --- | --- | --- |
-| Resolution for the accepted partition | 0.6 | 0.4 merged two marker-separated groups; 0.8 split one | clustering, all downstream contrasts |
+One entry per decision:
+
+```
+## D7 — Resolution for the accepted partition
+Date: 2026-11-23
+Status: chosen
+Class: method
+Chosen: 0.6
+Rejected, and why: 0.4 merged two marker-separated groups; 0.8 split one
+Blocks: clustering, all downstream contrasts
+```
 
 Record the rejected options with the observation that rejected them. That is the
-row a later reader needs, and the row that stops the question being reopened.
+line a later reader needs, and the line that stops the question being reopened.
 Record the claim at the strength the evidence supports, not the strength the
 design hoped for.
 
-Completion: every answered question has a row, each row names what it blocks,
-and the table is in the project record.
+A decision that changes is a new entry that supersedes the old one. An earlier
+entry is never edited, so the history of the design survives the change of mind.
+
+Completion: every answered question has an entry, each entry names what it
+blocks, and `logs/decisions.md` holds it.
+
+## The project record
+
+One artifact per job, and one location per artifact. Every workflow skill writes
+here; none keeps a second copy.
+
+| Artifact | Location | Written by | Lifecycle |
+| --- | --- | --- | --- |
+| Map, when an effort spans sessions | `wayfinder.md` at the project root, or `wayfinder/<effort>/map.md` at the analysis root | **wayfinder** | an index; links decisions, never holds them |
+| Decision record | `logs/decisions.md` | this skill, and any skill that resolves a decision | append-only; superseded entries kept |
+| Analysis plan | `logs/plan.md` | **to-analysis-plan** | frozen at the approval date |
+| Run record | `logs/*_run.json` and the stage logs | **implement-plan** | one per substantive run |
+| Research note | `logs/research_<slug>.md` | **research** | cited, and linked from a decision entry |
+| Questionnaire | `logs/questionnaire_<slug>.md` | **to-questionnaire** | deleted once the answer is recorded |
+| Probe | a `probe_<question>_<date>` checkpoint | **pilot-probe** | artefacts deleted; the decision kept |
+| Report | `analysis.md` | **scientific-report-writing** | its required sections only, and only once results exist |
+
+`analysis.md` is the report. It carries no live decision table and no plan: a
+report with empty Results fails its contract, so pre-report records live in
+`logs/`, and Methods summarises the decisions that stood at the report's date.
+
+Completion: a record is written to the location in this table, and no artifact
+appears twice.
 
 ## Stop at an empty frontier
 

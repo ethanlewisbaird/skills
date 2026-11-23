@@ -15,11 +15,11 @@ is a stop rather than an improvisation.
 
 Check three things against the project, not against memory:
 
-- the plan status is `approved` and no decision row is `blocked`;
+- the plan status is `approved` and no entry in `logs/decisions.md` is `blocked`;
 - the object path, version and date match the plan's provenance;
 - the code commit matches the plan's baseline.
 
-A blocked row, a newer object or a changed input reopens the decision. Stop and
+A blocked entry, a newer object or a changed input reopens the decision. Stop and
 return to **grill-analysis**; a stale plan is not a licence to proceed.
 
 Completion: the three checks are stated, or the stage is stopped with its reason.
@@ -96,9 +96,10 @@ Completion: every field is filled or its exemption stated.
 
 ## Update the narrative and commit
 
-Carry the plan's decisions table into `analysis.md` Methods, add the results the
-stages produced, and update Limitations where a stage revealed one. Link the
-figures; producing the report is **scientific-report-writing**.
+Summarise the chosen entries from `logs/decisions.md` in `analysis.md` Methods —
+the parameters, comparators and models that stood at the report's date — add the
+results the stages produced, and update Limitations where a stage revealed one.
+Link the figures; producing the report is **scientific-report-writing**.
 
 Commit code, plan and run record. Objects, large data and rendered output stay
 out of Git. The message states the stage and the lesson.
@@ -109,7 +110,7 @@ Completion: the narrative reflects the run, and the commit is made.
 
 Figures and claims go to **scientific-report-writing**. An inferential claim goes
 to `statistical_reviewer` before it is written as a conclusion. A deviation, a
-blocked row or a contradicted decision goes back to **grill-analysis**.
+blocked entry or a contradicted decision goes back to **grill-analysis**.
 
 Completion: the next skill is named, or the stage is closed with its result.
 

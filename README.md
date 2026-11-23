@@ -21,8 +21,8 @@ Reusable agent skills for scientifically rigorous, productive bioinformatics wor
 | [scientific-report-writing](skills/scientific-report-writing/SKILL.md) | Paper-style report from existing results: summary, claim-led Results, reproducible Methods and Limitations in `analysis.md`, viewed in VS Code, with technical provenance maintained separately. |
 | [bioinformatics-skill-authoring](skills/bioinformatics-skill-authoring/SKILL.md) | Turn a completed analysis into a validated skill: scope and genre, evidence/decision boundary, SKILL.md grammar, synthetic validation, README indexing and installation. Includes a read-only structural checker. |
 | [cluster-lineage-tracing](skills/scRNAseq/cluster-lineage-tracing/SKILL.md) | Cluster ancestry: question classification, partition audit, direction-bearing evidence, size-matched flow, six-control falsification and claim-level wording. Includes R audit helpers and synthetic tests. |
-| [grill-analysis](skills/workflow/grill-analysis/SKILL.md) | Relentless design interview in numbered rounds: methodological decisions separated from operational ones, facts looked up rather than asked, and each decision recorded with the alternatives it beat. |
-| [to-analysis-plan](skills/workflow/to-analysis-plan/SKILL.md) | Synthesise a settled design into a frozen `logs/plan.md`: every unsettled method stays blocked with options and a recommendation, and each figure names a falsifying outcome. |
+| [grill-analysis](skills/workflow/grill-analysis/SKILL.md) | Relentless design interview in numbered rounds: methodological decisions separated from operational ones, facts looked up rather than asked, and each decision appended to `logs/decisions.md` with the alternatives it beat. Owns the project-record layout. |
+| [to-analysis-plan](skills/workflow/to-analysis-plan/SKILL.md) | Synthesise a settled design into a frozen `logs/plan.md`; decisions stay in `logs/decisions.md`, where an unresolved method is blocked with options and a recommendation, and each figure names a falsifying outcome. |
 | [writing-for-agents](skills/workflow/writing-for-agents/SKILL.md) | Fork of the upstream guide to writing documents agents consume: context pointers, information hierarchy, completion criteria and pruning. |
 | [implement-plan](skills/workflow/implement-plan/SKILL.md) | Execute a frozen plan on the persistent worker: plan and object gates, dependency order, checkpoint reuse, validation-first checks, a run record with session and job, then the narrative update. |
 | [analysis-retro](skills/workflow/analysis-retro/SKILL.md) | Retro on a session: read transcript, run records and Git history, then propose severity-ordered edits, preferring a deterministic check over a prose rule. |
@@ -45,13 +45,15 @@ one plan. `research`, `pilot-probe` and `to-questionnaire` supply facts or
 evidence to an open decision; `scientific-debugging` handles a silent defect;
 `analysis-retro` improves the environment afterwards. All are invoked
 deliberately and read or write project records only. None loads a research object
-except through `implement-plan`, which gates on `persistent-analysis`.
+except through `implement-plan`, which gates on `persistent-analysis`. Every
+stage writes into one project record rather than its own file: the layout and the
+decision entry format are in `grill-analysis`.
 
 Port decisions, recorded 2026-11-23: the workflow skills live here under
 upstream leading words (`grill`, `wayfinder`, `retro`), each fork keeps upstream
 structure and adds a one-line MIT attribution; a plan is written to
-`logs/plan.md` and its decisions table is carried into `analysis.md` Methods at
-report time; a cross-question effort will be mapped in a project-root
+`logs/plan.md`, decisions are appended to `logs/decisions.md`, and Methods
+summarises them at report time; a cross-question effort will be mapped in a project-root
 `wayfinder.md`, with the cross-project map tree under `SCRNAseq/analysis/` when
 that skill is built.
 
@@ -68,7 +70,9 @@ artefacts: two fact-lookup pointers were rewritten for per-question `logs/`, the
 plan template moved into `assets/`, the plan moved to `logs/plan.md` because the
 report checker requires non-empty Summary, Results, Limitations and Methods, the
 run-record table gained `question`, `approval` and `status`, and
-`writing-for-agents` was vendored to replace an unmanaged install. What this does
+`writing-for-agents` was vendored to replace an unmanaged install. A later retro
+removed the duplicated record rule: decisions now live only in `logs/decisions.md`,
+which `grill-analysis` owns, and `analysis.md` stays a report. What this does
 not establish: no grilling round, plan execution, map, probe, questionnaire or
 debug loop has been run through the set, so activation remains a cold-read
 judgement and the workflow rules are unvalidated in use.

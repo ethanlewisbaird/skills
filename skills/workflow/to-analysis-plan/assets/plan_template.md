@@ -17,10 +17,10 @@ Commit: <code commit the plan was written against>
 
 ## Comparators and contrasts
 
-## Decisions
+## Decision record
 
-| Decision | Status | Chosen | Rejected, and why | Blocks |
-| --- | --- | --- | --- | --- |
+- Record: `logs/decisions.md`
+- Approved through: D<n>
 
 ## Validation design
 

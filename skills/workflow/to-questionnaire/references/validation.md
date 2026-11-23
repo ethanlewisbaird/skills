@@ -6,7 +6,7 @@
 
 Light fork of upstream `to-questionnaire`. Kept: interview only the send, the
 discovery-questionnaire structure, answer stubs, most-important-first. Added: the
-data-first check, the `logs/` location, the link from the blocked decision row and
+data-first check, the `logs/` location, the link from the blocked decision entry and
 the rule that the recipient supplies facts rather than method choices.
 
 ### Scope
@@ -47,3 +47,25 @@ composition would have been the failure the data-first step prevents.
 No questionnaire was sent, so recipient framing, length and answer quality are
 untested. The claim that one pass is usually enough is inherited from upstream and
 unverified here.
+
+## 2026-11-23 — revision: one decision record
+
+A retro on the set found the same rule restated in five skills, with three
+answers: decisions into `analysis.md`, into `logs/` "or `analysis.md` when it
+exists", and into the plan's table. `analysis.md` cannot hold them, because the
+report checker requires non-empty Results.
+
+The rule now has one home, the project-record table in **grill-analysis**:
+decisions go to the question's `logs/decisions.md`, append-only, one entry per
+decision with status, class, chosen value, rejected options and what it blocks.
+The plan references the record and its approval fixes which entries count; every
+other skill appends to or links from an entry. The plan's Decisions table was
+removed from `assets/plan_template.md` so the two cannot drift.
+
+Re-run after the change: `check_skill.py` passes with no errors; word counts are
+recorded in the README. Still unvalidated: no decision has yet been written,
+superseded or read by a later skill, so the entry format and the append-only rule
+are untested in use.
+
+The questionnaire is linked from the blocked entry it unblocks, and the answer is
+recorded in that entry.

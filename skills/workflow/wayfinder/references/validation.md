@@ -44,3 +44,26 @@ The dry run confirms the effort shape and that the map's sections can be
 populated from what a project already records. No live map has been charted, so
 ticket sizing, the one-decision-per-session rule and the fog/ticket boundary are
 unvalidated in use.
+
+## 2026-11-23 — revision: one decision record
+
+A retro on the set found the same rule restated in five skills, with three
+answers: decisions into `analysis.md`, into `logs/` "or `analysis.md` when it
+exists", and into the plan's table. `analysis.md` cannot hold them, because the
+report checker requires non-empty Results.
+
+The rule now has one home, the project-record table in **grill-analysis**:
+decisions go to the question's `logs/decisions.md`, append-only, one entry per
+decision with status, class, chosen value, rejected options and what it blocks.
+The plan references the record and its approval fixes which entries count; every
+other skill appends to or links from an entry. The plan's Decisions table was
+removed from `assets/plan_template.md` so the two cannot drift.
+
+Re-run after the change: `check_skill.py` passes with no errors; word counts are
+recorded in the README. Still unvalidated: no decision has yet been written,
+superseded or read by a later skill, so the entry format and the append-only rule
+are untested in use.
+
+The parenthetical that allowed a resolved decision into `analysis.md` is gone.
+A project effort appends to `logs/decisions.md`; a cross-project effort appends
+to `decisions.md` beside its map, in the same format.

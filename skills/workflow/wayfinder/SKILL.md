@@ -94,11 +94,12 @@ Completion: each out-of-scope line names what was excluded and why.
 
 ## Where the map lives
 
-- **One project, several questions**: `wayfinder.md` at the project root. A
-  resolved decision is written into that project's `logs/` (or `analysis.md` when
-  it already exists), and the map links it.
+- **One project, several questions**: `wayfinder.md` at the project root. The
+  resolved decision is appended to that question's `logs/decisions.md`, and the
+  map links it.
 - **Cross-project effort**: `SCRNAseq/analysis/wayfinder/<effort>/map.md`, with
-  resolved decisions in `decisions/` beside it.
+  the resolved decisions appended to `decisions.md` beside the map, in the same
+  entry format.
 
 The map is not a second report. It never carries results, figures or a narrative.
 

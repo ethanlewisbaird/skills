@@ -62,8 +62,7 @@ Completion: the probe runs from one command, and it prints the state it produced
 
 ## Record what it settled
 
-Write the verdict into the decision row it informs, in `logs/plan.md` or the
-wayfinder ticket:
+Write the verdict into the decision entry it informs in `logs/decisions.md`:
 
 | Field | Content |
 | --- | --- |
@@ -75,14 +74,14 @@ wayfinder ticket:
 A probe that settles nothing is also a result: record it so the question is not
 re-probed.
 
-Completion: the decision row carries the verdict, the observation and the limit.
+Completion: the decision entry carries the verdict, the observation and the limit.
 
 ## Delete the artefact
 
 Delete the probe's objects and figures once the decision is recorded. Keep the
 script only when it encodes the decision more precisely than prose (a rule, a
 parameter set, a filter), and then name it `probe_` and point at it from the
-decision row. Never list a probe artefact as an accepted output.
+decision entry. Never list a probe artefact as an accepted output.
 
 Completion: the artefacts are gone or named as probes, and nothing in the project's
 accepted outputs references them.
