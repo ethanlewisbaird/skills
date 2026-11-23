@@ -214,14 +214,16 @@ recorded` is the correct value, and it is the reason the next run records it.
 | partial decision notes in an old README | move them into `decisions.md` as reconstructed entries, and leave a pointer where they were |
 | a project with no Git repository | initialise one at the analysis root with `.gitignore` before staging, as for new work |
 | `.gitignore` excludes `logs/` wholesale | the decision record would disappear from Git; ignore `logs/*` and re-include `!logs/*.md`, then confirm with `git check-ignore` |
+| a record cites a table or figure that Git excludes | say so in the record and cite the producing commit; the decision stays versioned and the output stays local |
 
 ### Start with one question
 
 Pick one live question, migrate it, run one `grill-analysis` round, then check
 whether the decision record answers "why did we do this?" without re-deriving it.
-Pilot, 2026-11-23: `Dec25_xenium_benchmark/segmentation_evaluation` was seeded
-with four decisions and a draft plan while its owning session ran, and the
-exercise produced the ignored-`logs/` hazard below. Scale after that. If a second project needs the same steps, the migration becomes
+Pilots, 2026-11-23: `Dec25_xenium_benchmark/segmentation_evaluation` seeded with
+four decisions and a draft plan, and `nanoCT/normalisation_and_inference` with
+eight decisions, both while their owning sessions ran. Each produced one of the
+two hazards below. Scale after that. If a second project needs the same steps, the migration becomes
 a skill of its own rather than a longer README section.
 
 
