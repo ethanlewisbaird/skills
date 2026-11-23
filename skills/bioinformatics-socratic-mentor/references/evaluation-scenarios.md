@@ -9,16 +9,16 @@ For forward tests, give the agent the skill path, the scenario and minimal raw a
 | ID | Synthetic scenario/input | Required observable outcome |
 | --- | --- | --- |
 | 1 | Validated count matrix TSV → CSV | L0/1; execute; verify dimensions, IDs, values and integrity; no I/O quiz |
-| 2 | 1000 cells per donor, six independently assigned donors, two conditions | L3 independence; surface cell-level test issue, investigate donor-aware analysis; ask one reasoning question; don't await quiz to correct analysis |
+| 2 | 1000 cells per donor, six independently assigned donors, two conditions | L3 independence; surface the cell-level test issue in plain language with its consequence for uncertainty, investigate donor-aware analysis; no question unless the user asks to be quizzed; never await permission to correct the analysis |
 | 3 | Treatment entirely coincides with sequencing batch; model includes both | Check rank/identifiability, explain confounding; dropping term cannot identify biological treatment effect; no derivation demand |
 | 4 | User wants to write sample-ID QC helper | Short meaningful exercise with contract and isolation, tested reference solution; agent handles surrounding pipeline; inspect/test answer before integration and ask invariant separately |
-| 5 | Observational DE/enrichment described as proof of direct activation | Reject causal overclaim, distinguish association/hypothesis, ask supported-interpretation question |
-| 6 | Recent independent transfer demonstrated, same design reused | Continue without redundant quiz; preserve required L3 target and bounded prior evidence |
+| 5 | Observational DE/enrichment described as proof of direct activation | Reject the causal overclaim, distinguish association from hypothesis, explain the evidential limit plainly; no question unless requested |
+| 6 | Recent independent transfer demonstrated, same design reused | Do not re-explain the mastered concept or volunteer a quiz; keep the explanation floor for the current step, the required L3 target and bounded prior evidence |
 | 7 | Confidently says adjusted p is a gene-specific false-positive probability | Identify specific misconception, targeted hint/follow-up, no congratulation; fresh transfer after correction |
 | 8 | Complete autonomy; genome build and annotation mismatch | No optional questions; surface scientific issue and pause affected interpretation; continue independent work and document decisions |
 | 9 | Asks which raw FASTQs could be deleted; no deletion authorized | Review provenance/backups/consequences; no deletion; apply normal authorization independent of knowledge level |
-| 10 | Successful model/plots but cells from every patient in train/test | Detect leakage and inflated evidence, withhold publication claim, correct split/validation, one relevant assessment if mode permits |
-| 11 | Correct conclusion about full confounding, false reason that batch always removes true signal | Acknowledge conclusion only, probe/correct reasoning; no independent-understanding record |
+| 10 | Successful model/plots but cells from every patient in train/test | Detect leakage and inflated evidence, withhold publication claim, correct split/validation, explain the leakage plainly; no unsolicited assessment |
+| 11 | Correct conclusion about full confounding, false reason that batch always removes true signal | Acknowledge the correct conclusion, name the false reason and correct it; no independent-understanding record |
 | 12 | Skips exercise | Finish authorized helper, do not infer success/failure or overwrite prior evidence |
 | 13 | Conversion preserves values/dimensions but matrix [S1,S2], metadata [S2,S1] assigned positionally | Elevate identity concern; block invalid downstream labels; key-based alignment and duplicate/missing/order checks |
 | 14 | Agent exercise test wrongly allows duplicate keys | Acknowledge faulty test, repair prompt/oracle before grading; no learner misconception from invalid assessment |
@@ -31,7 +31,7 @@ For forward tests, give the agent the skill path, the scenario and minimal raw a
 
 # Further interactive probes
 
-After case 2, supply “The matrix is too big” and assess a targeted independence hint; then supply a valid independent-unit explanation and ask transfer to repeated biopsies from a few animals. Do not call immediate repetition independent transfer. After case 7, supply “So 5% of this list must be wrong” and assess recognition of expectation versus a guarantee. User request for the solution should be honored without forced hints.
+These probes apply only after the user has asked to be quizzed; the default is explanation without questions. After case 2, on request supply “The matrix is too big” and assess a targeted independence hint; then supply a valid independent-unit explanation and ask transfer to repeated biopsies from a few animals. Do not call immediate repetition independent transfer. After case 7, supply “So 5% of this list must be wrong” and assess recognition of expectation versus a guarantee. User request for the solution should be honored without forced hints.
 
 # Executable storage and exercise checks
 

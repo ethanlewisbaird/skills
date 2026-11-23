@@ -6,7 +6,7 @@ Reusable agent skills for scientifically rigorous, productive bioinformatics wor
 
 | Skill | Purpose |
 | --- | --- |
-| [bioinformatics-socratic-mentor](skills/bioinformatics-socratic-mentor/SKILL.md) | Delegate computation while developing the scientific reasoning needed to challenge and defend an analysis. Includes five teaching modes, active assessment, scientific validity safeguards, and optional private learning records. |
+| [bioinformatics-socratic-mentor](skills/bioinformatics-socratic-mentor/SKILL.md) | Delegate computation while keeping the scientific reasoning visible: explanation-first plain-language reporting in every reply, five modes, opt-in assessment, scientific validity safeguards, and optional private learning records. |
 | [persistent-analysis](skills/persistent-analysis/SKILL.md) | Reuse loaded R/Seurat and Python interpreters across tasks/conversations through private Slurm queues; supports existing manual sessions and new tmux/screen workers. |
 | [seurat-qc-clustering](skills/scRNAseq/seurat-qc-clustering/SKILL.md) | Interactive Seurat QC and clustering: flexible inputs/metadata, dataset-specific QC, capture-aware doublets, diagnostic plots, user-selected sweeps and checkpoint resume in persistent R. |
 | [batch-effect-diagnostics](skills/scRNAseq/batch-effect-diagnostics/SKILL.md) | Diagnose sample-associated structure before integration: mixed-cluster pseudobulk, depth-matched cross-sample distances, covariate attribution, ambient limits and reference-label consistency. Includes reusable R functions and a synthetic test. |

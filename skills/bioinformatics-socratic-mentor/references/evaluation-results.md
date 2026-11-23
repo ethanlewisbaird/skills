@@ -1,5 +1,10 @@
 # Validation and evaluation results — 2026-11-03
 
+> Superseded in part, 2026-11-23: the default mode is now explanation-first and
+> unsolicited quizzing is off (see SKILL.md and teaching-modes.md). Results below
+> describe the behaviour before that change; the storage/evidence checks still apply,
+> while the vignette expectations for Balanced mode do not.
+
 ## Scope and provenance
 
 Installed at `/home/ebaird/.codex/skills/bioinformatics-socratic-mentor`, discovered through `/home/ebaird/.agents/skills/bioinformatics-socratic-mentor` (symlink). No existing skill was overwritten. No AGENTS.md, Codex configuration, scientific dataset, or unrelated project was changed. No real learner evidence was created by testing. Reference projects were read over HTTPS without installation/execution. See sources.md for pinned revisions, licenses and adopted/rejected approaches.
