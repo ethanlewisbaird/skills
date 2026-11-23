@@ -200,6 +200,7 @@ recorded` is the correct value, and it is the reason the next run records it.
 - no seed, session or job was invented;
 - `check_report.py` still passes on any `analysis.md` touched;
 - `git status` is clean and objects are ignored, before the first staging;
+- `git check-ignore` reports `logs/decisions.md` as trackable, not ignored;
 - one commit per project, message `Adopt workflow records for <question>`.
 
 ### Hazards
@@ -212,12 +213,15 @@ recorded` is the correct value, and it is the reason the next run records it.
 | the only provenance is a notebook | cite the notebook and its date; do not transcribe it as if it were contemporaneous |
 | partial decision notes in an old README | move them into `decisions.md` as reconstructed entries, and leave a pointer where they were |
 | a project with no Git repository | initialise one at the analysis root with `.gitignore` before staging, as for new work |
+| `.gitignore` excludes `logs/` wholesale | the decision record would disappear from Git; ignore `logs/*` and re-include `!logs/*.md`, then confirm with `git check-ignore` |
 
 ### Start with one question
 
 Pick one live question, migrate it, run one `grill-analysis` round, then check
 whether the decision record answers "why did we do this?" without re-deriving it.
-Scale after that. If a second project needs the same steps, the migration becomes
+Pilot, 2026-11-23: `Dec25_xenium_benchmark/segmentation_evaluation` was seeded
+with four decisions and a draft plan while its owning session ran, and the
+exercise produced the ignored-`logs/` hazard below. Scale after that. If a second project needs the same steps, the migration becomes
 a skill of its own rather than a longer README section.
 
 
