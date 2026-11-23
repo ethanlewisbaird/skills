@@ -57,6 +57,10 @@ Pipeline: `methods/bidcell/run_pipeline.py`; config in `assets/bidcell_config_te
   matrices must contain every one of those gene columns. Add zero columns for
   controls or filter them before preprocessing; otherwise preannotation stops
   with a KeyError after the expensive steps have completed.
+- Preannotation spawns `cpus` workers and holds a copy of the reference and
+  expression matrix per worker. Six workers on a 76,580 × 480 matrix reached
+  59/60 GB RAM on the GPU host. Use two workers on a 60 GB machine, or a larger
+  node; the preprocessing outputs survive a preannotation restart.
 - A combined reference must keep atlas labels separate (normal atlas vs tumour
   clusters); do not pool a tumour-only dataset with a whole-body atlas.
 
