@@ -37,6 +37,11 @@ effort's record and shrinks to one line under Decisions so far: a gist and a
 link. Refer to a ticket by its name, never by a bare number; a wall of `D4, D5,
 D6` is illegible.
 
+A ticket resolves into a decision entry with the next `D` number, and the index
+names it by the ticket title. Decisions migrated into the project before the map
+keep their existing numbers and sit in the same list, so the index has one
+numbering scheme rather than two.
+
 Template: [`assets/wayfinder_map.md`](assets/wayfinder_map.md). The map's
 sections are Destination, Notes, Decisions so far, Frontier, Not yet specified
 and Out of scope.

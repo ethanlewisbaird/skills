@@ -12,7 +12,8 @@ whether execution is carried inside the map>
 
 ## Decisions so far
 
-<!-- one line per resolved ticket: gist, then the link to the record that holds it -->
+<!-- one line per resolved ticket: gist, then the link to the decision entry that
+holds it. Decisions migrated before the map keep their existing numbers here. -->
 
 - D1 <ticket title>: <one-line gist> → `<path to the decision record>`
 

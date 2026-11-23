@@ -67,3 +67,15 @@ are untested in use.
 The parenthetical that allowed a resolved decision into `analysis.md` is gone.
 A project effort appends to `logs/decisions.md`; a cross-project effort appends
 to `decisions.md` beside its map, in the same format.
+
+## 2026-11-23 — revision: one numbering scheme
+
+Charting the TCGA effort exposed a wrinkle: the map's index listed twelve
+migrated decisions (D1–D12) beside eight tickets (T1–T8), which reads as two
+numbering systems. The rule now says a ticket resolves into the next `D` entry and
+the index names it by ticket title, while decisions migrated before the map keep
+their numbers in the same list. The asset's comment carries the same instruction.
+
+Re-run after the change: `check_skill.py` passes with no errors. Still
+unvalidated: no ticket has yet been resolved into a `D` entry, so the transition
+from `T` to `D` is untested in use.

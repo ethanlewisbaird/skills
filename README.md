@@ -31,6 +31,7 @@ Reusable agent skills for scientifically rigorous, productive bioinformatics wor
 | [scientific-debugging](skills/workflow/scientific-debugging/SKILL.md) | Silent numerical defects: a red-capable control or invariant first, minimise, ranked falsifiable hypotheses, one variable at a time, regression check at a real seam. |
 | [pilot-probe](skills/workflow/pilot-probe/SKILL.md) | Throwaway probe for one design question: subset run, synthetic fixture or rough plot, kept off the accepted object, decision kept and artefact deleted. |
 | [to-questionnaire](skills/workflow/to-questionnaire/SKILL.md) | Missing metadata turned into a questionnaire for the experimentalist or facility, with the data checked first and answer stubs. |
+| [migrate-project](skills/workflow/migrate-project/SKILL.md) | Adopt the workflow's records in an existing project: classify it, seed the decision record from contemporaneous sources, and check that Git tracks it. |
 
 The scRNA-seq collection is under `skills/scRNAseq/`. Install the complete
 `seurat-qc-clustering` subfolder using the discovery paths below. This skill requires R/Seurat,
@@ -77,6 +78,14 @@ not establish: no grilling round, plan execution, map, probe, questionnaire or
 debug loop has been run through the set, so activation remains a cold-read
 judgement and the workflow rules are unvalidated in use.
 
+**2026-11-23 — migration and map revision.** `migrate-project` (1,236 words) passes
+the structural checker with no warnings, extracted from the three migrations above.
+`wayfinder` gained a numbering rule after the TCGA chart: a ticket resolves into
+the next `D` entry and the index names it by ticket title, so migrated decisions
+and resolved tickets share one scheme. Neither is used end to end yet: no ticket
+has been resolved into a `D` entry, and only the live-question branch of the
+migration classification has been exercised.
+
 ## Using the workflow
 
 The workflow turns a question into a recorded decision, a frozen plan, a run with
@@ -100,6 +109,7 @@ skill disagree, the skill is authoritative and this page is the bug.
 | A method's behaviour needs checking against its source | `research` |
 | A choice cannot be settled on paper | `pilot-probe` |
 | A session cost too much, or an error escaped | `analysis-retro` |
+| An existing project needs decision and run records | `migrate-project` |
 
 ### The chain
 
@@ -146,86 +156,15 @@ operational choice and proceeds; it never presents one as settled policy.
 
 ## Migrating existing projects
 
-### Migrate forward, not backward
+Use **migrate-project**. It classifies each project, seeds `logs/decisions.md` from
+what the record already proves, and checks that Git actually tracks the result.
+Three projects were migrated this way on 2026-11-23; the worked examples and the
+two `.gitignore` failures are in the skill.
 
-Do not retro-fit records onto a finished analysis, and do not reorganise a project
-nobody is working on. Migration applies at the next question boundary. Classify
-each project first:
-
-| State | Test | Action |
-| --- | --- | --- |
-| Live question | analysis or a decision is still in progress | migrate the question (below) |
-| Completed and reported | `analysis.md` is written and results are settled | leave it; adopt the workflow at the next question |
-| Completed, unreported | results exist, no report | write the report when it matters, then leave it |
-| Dormant | no active work | leave it; do not migrate or tidy |
-
-### Inventory the project first, read-only
-
-For each candidate: is it a Git repository, and does one already cover it from a
-parent? Is there `README.md`, `analysis.md`, `logs/`, a run record, an accepted
-object, a labbook or notebook, and a `.gitignore` that covers objects? Record the
-answers; do not change anything yet.
-
-Existing work that does not follow these standards is assumed meaningful, so the
-plan for each project is proposed to Ethan before anything moves.
-
-### Minimum viable adoption for a live question
-
-| File | Create it? | Content |
-| --- | --- | --- |
-| `logs/decisions.md` | yes, seeded | only decisions the existing record proves, each marked `reconstructed` with its source and the reconstruction date |
-| `logs/plan.md` | only if the question is not yet run | what remains, with a `blocked` entry for anything unresolved |
-| `logs/legacy_runs.md` | yes, once | past runs cited from scripts, headers, labbook dates and sessionInfo, plus what is unrecoverable |
-| `wayfinder.md` | only if more than one session of decisions remains | destination and frontier; see `wayfinder` |
-| `analysis.md` | no | leave it alone; it is a report and is never converted into a plan |
-
-A reconstructed entry is honest about being late:
-
-```
-## D3 — Integration anchors
-Date: 2026-11-23
-Status: chosen (reconstructed)
-Source: analysis.md Methods, "Joint embedding and clustering"; commit e2d6eac
-Chosen: RPCA against the two flp samples, dims 1:30, k.anchor=5, seed 1448145
-Rejected, and why: not recorded at the time
-Blocks: clustering, all downstream contrasts
-```
-
-Never invent a seed, session name or Slurm job to fill a gap. `Seed: not
-recorded` is the correct value, and it is the reason the next run records it.
-
-### Validate the migration, then commit
-
-- every reconstructed entry names a source that exists;
-- no seed, session or job was invented;
-- `check_report.py` still passes on any `analysis.md` touched;
-- `git status` is clean and objects are ignored, before the first staging;
-- `git check-ignore` reports `logs/decisions.md` as trackable, not ignored;
-- one commit per project, message `Adopt workflow records for <question>`.
-
-### Hazards
-
-| Hazard | Check |
-| --- | --- |
-| large objects already tracked | add them to `.gitignore` before staging, and do not rewrite history to remove them without asking |
-| several questions in one directory | migrate the question, not the parent directory |
-| one accepted object shared by several questions | record it once in the owning question and reference it from the others |
-| the only provenance is a notebook | cite the notebook and its date; do not transcribe it as if it were contemporaneous |
-| partial decision notes in an old README | move them into `decisions.md` as reconstructed entries, and leave a pointer where they were |
-| a project with no Git repository | initialise one at the analysis root with `.gitignore` before staging, as for new work |
-| `.gitignore` excludes `logs/` wholesale | the decision record would disappear from Git; ignore `logs/*` and re-include `!logs/*.md`, then confirm with `git check-ignore` |
-| a record cites a table or figure that Git excludes | say so in the record and cite the producing commit; the decision stays versioned and the output stays local |
-
-### Start with one question
-
-Pick one live question, migrate it, run one `grill-analysis` round, then check
-whether the decision record answers "why did we do this?" without re-deriving it.
-Pilots, 2026-11-23: `Dec25_xenium_benchmark/segmentation_evaluation` seeded with
-four decisions and a draft plan, and `nanoCT/normalisation_and_inference` with
-eight decisions, both while their owning sessions ran. Each produced one of the
-two hazards below. Scale after that. If a second project needs the same steps, the migration becomes
-a skill of its own rather than a longer README section.
-
+The rule worth remembering without loading it: migrate forward, not backward.
+Finished and dormant analyses are left alone, a reconstructed entry carries its
+source and the date it was written, and a missing seed, session or job stays
+missing.
 
 ## Install
 
