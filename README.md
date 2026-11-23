@@ -21,12 +21,43 @@ Reusable agent skills for scientifically rigorous, productive bioinformatics wor
 | [scientific-report-writing](skills/scientific-report-writing/SKILL.md) | Paper-style report from existing results: summary, claim-led Results, reproducible Methods and Limitations in `analysis.md`, viewed in VS Code, with technical provenance maintained separately. |
 | [bioinformatics-skill-authoring](skills/bioinformatics-skill-authoring/SKILL.md) | Turn a completed analysis into a validated skill: scope and genre, evidence/decision boundary, SKILL.md grammar, synthetic validation, README indexing and installation. Includes a read-only structural checker. |
 | [cluster-lineage-tracing](skills/scRNAseq/cluster-lineage-tracing/SKILL.md) | Cluster ancestry: question classification, partition audit, direction-bearing evidence, size-matched flow, six-control falsification and claim-level wording. Includes R audit helpers and synthetic tests. |
+| [grill-analysis](skills/workflow/grill-analysis/SKILL.md) | Relentless design interview in numbered rounds: methodological decisions separated from operational ones, facts looked up rather than asked, and each decision recorded with the alternatives it beat. |
+| [to-analysis-plan](skills/workflow/to-analysis-plan/SKILL.md) | Synthesise a settled design into a frozen `logs/plan.md`: every unsettled method stays blocked with options and a recommendation, and each figure names a falsifying outcome. |
+| [writing-for-agents](skills/workflow/writing-for-agents/SKILL.md) | Fork of the upstream guide to writing documents agents consume: context pointers, information hierarchy, completion criteria and pruning. |
 
 The scRNA-seq collection is under `skills/scRNAseq/`. Install the complete
 `seurat-qc-clustering` subfolder using the discovery paths below. This skill requires R/Seurat,
 Slurm, and the companion persistent-analysis workflow.
 
 The spatial collection is under `skills/spatial/`.
+
+The agent workflow collection is under `skills/workflow/`: design grilling, plan
+recording, and the vendored `writing-for-agents` fork. These are invoked
+deliberately and read or write project records only; none loads a research
+object. `grill-analysis` hands a settled design to `to-analysis-plan`, which
+hands a frozen plan to the execution stage.
+
+Port decisions, recorded 2026-11-23: the workflow skills live here under
+upstream leading words (`grill`, `wayfinder`, `retro`), each fork keeps upstream
+structure and adds a one-line MIT attribution; a plan is written to
+`logs/plan.md` and its decisions table is carried into `analysis.md` Methods at
+report time; a cross-question effort will be mapped in a project-root
+`wayfinder.md`, with the cross-project map tree under `SCRNAseq/analysis/` when
+that skill is built.
+
+**2026-11-23 — workflow pilot.** `grill-analysis` (1,097 words) and
+`to-analysis-plan` (814 words) pass the structural checker with no warnings;
+`writing-for-agents` passes with one accepted warning, because upstream states
+completion conditions inline instead of labelling them per step. Both new skills
+were cold-read against three triggering prompts and three near-misses, and
+audited read-only against `SCRNAseq/analysis/SCENTINELmay26-reanalysis`. The
+audit rewrote two fact-lookup pointers (per-question `logs/`, and the checkpoint
+path wherever a project keeps it) and moved the plan template to
+`assets/plan_template.md`, because fenced headings were being counted as body
+sections. The plan is written to `logs/plan.md` rather than `analysis.md`,
+because the report checker requires non-empty Summary, Results, Limitations and
+Methods. The audit does not establish that either skill improves a design in
+use: no live grilling round or executed plan has yet run through them.
 
 `single-cell-plot-style` is a personal style skill. Install its whole folder using
 the same discovery directories. For a standing Codex default, add to your global
