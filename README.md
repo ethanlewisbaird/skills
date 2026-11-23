@@ -77,6 +77,150 @@ not establish: no grilling round, plan execution, map, probe, questionnaire or
 debug loop has been run through the set, so activation remains a cold-read
 judgement and the workflow rules are unvalidated in use.
 
+## Using the workflow
+
+The workflow turns a question into a recorded decision, a frozen plan, a run with
+provenance, and a report, in that order. Each stage is a skill, and any stage can
+be entered on its own without losing what earlier ones recorded. Name a skill in
+the request ("use grill-analysis on the May boundary"); the descriptions also
+match on task wording, but naming is the reliable route. Where this page and a
+skill disagree, the skill is authoritative and this page is the bug.
+
+### Where to start
+
+| Situation | Skill |
+| --- | --- |
+| A question's design is open, or several choices are entangled | `grill-analysis` |
+| The design is settled and needs writing down | `to-analysis-plan` |
+| A frozen plan needs running | `implement-plan` |
+| Results exist and need a paper-style account | `scientific-report-writing` |
+| An effort spans sessions and the next step is unclear | `wayfinder` |
+| A count, sign, cluster membership or marker is wrong | `scientific-debugging` |
+| A fact is missing and only a collaborator has it | `to-questionnaire` |
+| A method's behaviour needs checking against its source | `research` |
+| A choice cannot be settled on paper | `pilot-probe` |
+| A session cost too much, or an error escaped | `analysis-retro` |
+
+### The chain
+
+```
+wayfinder  ──►  effort too large for one session, mapped as decisions
+   │
+   ▼
+grill-analysis ──► to-analysis-plan ──► implement-plan ──► scientific-report-writing
+      ▲                   ▲                    │
+      └── research, pilot-probe, to-questionnaire ┘
+
+scientific-debugging  on demand, when a result is wrong
+analysis-retro        after any stage, changes the environment not the result
+```
+
+### One question end to end
+
+| Step | Ask for | What appears | Stop if |
+| --- | --- | --- | --- |
+| 1 | `grill-analysis` on the question | `logs/decisions.md`, one entry per decision, each with the options it beat | an entry is `blocked` and Ethan has not answered it |
+| 2 | `to-analysis-plan` | `logs/plan.md`, frozen at approval and pointing at the decision record | a blocked entry remains, or the object or commit has moved |
+| 3 | `implement-plan` | run records in `logs/`, new checkpoints, Methods updated in `analysis.md` | a named check fails, or the plan and the object disagree |
+| 4 | `scientific-report-writing` | the `analysis.md` report | a claim has no validation, or an inferential claim has not passed `statistical_reviewer` |
+
+Steps 1 and 2 can collapse into one session, and step 3 can run over several. The
+records are the handover, not the conversation: a later session reads `logs/` and
+continues without re-deriving the design.
+
+### Who decides what
+
+Methodological choices are Ethan's, every time: normalisation, QC cut-offs,
+doublet rate, covariate regression, feature, PC and resolution selection, the
+accepted partition, the DE model and comparators, mapping policy, and the design
+of any validation supporting a claim. Operational choices are the agent's: file
+layout, names, scheduler flags, rendering, record format. The agent states an
+operational choice and proceeds; it never presents one as settled policy.
+
+### Two stop signs
+
+1. **A `blocked` entry.** Every stage that entry blocks pauses. Independent work
+   continues, labelled provisional.
+2. **A value the record does not hold.** It is looked up or asked for. It is never
+   inherited as "as before", a package default or an earlier dataset's setting.
+
+## Migrating existing projects
+
+### Migrate forward, not backward
+
+Do not retro-fit records onto a finished analysis, and do not reorganise a project
+nobody is working on. Migration applies at the next question boundary. Classify
+each project first:
+
+| State | Test | Action |
+| --- | --- | --- |
+| Live question | analysis or a decision is still in progress | migrate the question (below) |
+| Completed and reported | `analysis.md` is written and results are settled | leave it; adopt the workflow at the next question |
+| Completed, unreported | results exist, no report | write the report when it matters, then leave it |
+| Dormant | no active work | leave it; do not migrate or tidy |
+
+### Inventory the project first, read-only
+
+For each candidate: is it a Git repository, and does one already cover it from a
+parent? Is there `README.md`, `analysis.md`, `logs/`, a run record, an accepted
+object, a labbook or notebook, and a `.gitignore` that covers objects? Record the
+answers; do not change anything yet.
+
+Existing work that does not follow these standards is assumed meaningful, so the
+plan for each project is proposed to Ethan before anything moves.
+
+### Minimum viable adoption for a live question
+
+| File | Create it? | Content |
+| --- | --- | --- |
+| `logs/decisions.md` | yes, seeded | only decisions the existing record proves, each marked `reconstructed` with its source and the reconstruction date |
+| `logs/plan.md` | only if the question is not yet run | what remains, with a `blocked` entry for anything unresolved |
+| `logs/legacy_runs.md` | yes, once | past runs cited from scripts, headers, labbook dates and sessionInfo, plus what is unrecoverable |
+| `wayfinder.md` | only if more than one session of decisions remains | destination and frontier; see `wayfinder` |
+| `analysis.md` | no | leave it alone; it is a report and is never converted into a plan |
+
+A reconstructed entry is honest about being late:
+
+```
+## D3 — Integration anchors
+Date: 2026-11-23
+Status: chosen (reconstructed)
+Source: analysis.md Methods, "Joint embedding and clustering"; commit e2d6eac
+Chosen: RPCA against the two flp samples, dims 1:30, k.anchor=5, seed 1448145
+Rejected, and why: not recorded at the time
+Blocks: clustering, all downstream contrasts
+```
+
+Never invent a seed, session name or Slurm job to fill a gap. `Seed: not
+recorded` is the correct value, and it is the reason the next run records it.
+
+### Validate the migration, then commit
+
+- every reconstructed entry names a source that exists;
+- no seed, session or job was invented;
+- `check_report.py` still passes on any `analysis.md` touched;
+- `git status` is clean and objects are ignored, before the first staging;
+- one commit per project, message `Adopt workflow records for <question>`.
+
+### Hazards
+
+| Hazard | Check |
+| --- | --- |
+| large objects already tracked | add them to `.gitignore` before staging, and do not rewrite history to remove them without asking |
+| several questions in one directory | migrate the question, not the parent directory |
+| one accepted object shared by several questions | record it once in the owning question and reference it from the others |
+| the only provenance is a notebook | cite the notebook and its date; do not transcribe it as if it were contemporaneous |
+| partial decision notes in an old README | move them into `decisions.md` as reconstructed entries, and leave a pointer where they were |
+| a project with no Git repository | initialise one at the analysis root with `.gitignore` before staging, as for new work |
+
+### Start with one question
+
+Pick one live question, migrate it, run one `grill-analysis` round, then check
+whether the decision record answers "why did we do this?" without re-deriving it.
+Scale after that. If a second project needs the same steps, the migration becomes
+a skill of its own rather than a longer README section.
+
+
 ## Install
 
 `scientific-report-writing` produces a paper-style report from existing analyses:
