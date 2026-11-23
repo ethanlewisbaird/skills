@@ -13,7 +13,7 @@ target and parameters are Ethan's decisions.
 | Segger | whole cell | 163,591 cells, 68% capture; transcript assignment not preserved in the bundle | plausible; cannot be scored on capture |
 | Baysor v3 | whole cell | 116,739 cells, 51.3 M assigned, median 97 tx/cell | plausible |
 | Baysor v1 | whole cell | 37,294 cells, mean 1,372 tx/cell; giant merged regions | rejected |
-| BIDCell | whole cell | 0.5 µm: preprocessing and 8,000-step training completed; full-ROI prediction interrupted after 184/112,158 patches by a host reboot | not viable at full ROI on 60 GB; pilot-scale only |
+| BIDCell | whole cell | 1 mm² pilot works: 5,450 cells, 44.4% capture, median purity/recall 0.891/0.991; full-ROI prediction interrupted after 184/112,158 patches | pilot-scale; full ROI not viable on 60 GB |
 | ComSeg | whole cell | 2,489 cells from the original run; 250 µm/20 GB/30 min pilot: 2/16 tiles timed out, 1/16 produced | not viable at this density without a smaller-tile pilot |
 | Bering v4 | whole cell | 2,284,223 cells, median 12 tx/cell, convex-hull area ~1 µm²; image-free from scratch | rejected |
 | DeepCell Mesmer | nucleus | 116,362 cells at 1 µm/px; nuclear-only (membrane channel zero) | plausible as nuclear |
@@ -67,6 +67,14 @@ Pipeline: `methods/bidcell/run_pipeline.py`; config in `assets/bidcell_config_te
   complete on a 60 GB host (it was interrupted after 184 patches by a host
   reboot). Test a 1 mm² crop or a coarser image before attempting the full
   section; keep the trained checkpoint.
+- Training stops when the patch dataloader is exhausted (1,320 steps on the
+  1 mm² pilot), so `testing_params.test_step` must name an existing checkpoint
+  (1000), not the requested 4000. The pilot produced 5,450 cells and 2.14 M
+  assigned transcripts; capture 44.4%, median purity/recall 0.891/0.991, and
+  marker coherence 0.653 (97.1% above the null). The pilot region differs from
+  the full ROI, so its marker coherence is not directly comparable to the
+  full-ROI methods. The transcript map can be one pixel larger than the DAPI;
+  pad the DAPI (2002 for a 2000-pixel crop) rather than changing coordinates.
 - A combined reference must keep atlas labels separate (normal atlas vs tumour
   clusters); do not pool a tumour-only dataset with a whole-body atlas.
 
