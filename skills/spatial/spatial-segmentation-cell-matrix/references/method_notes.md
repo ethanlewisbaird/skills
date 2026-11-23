@@ -52,6 +52,11 @@ Pipeline: `methods/bidcell/run_pipeline.py`; config in `assets/bidcell_config_te
   thresholds (24,000 × 32,000) are larger than the image, so it processed the
   whole 255 MP image and was killed. Set `nuclei.max_height` and `max_width` below
   the image dimensions (6000 → 12 patches).
+- The nuclei expression matrix includes every feature in the transcript table,
+  including `UnassignedCodeword_*` columns. The reference and both marker
+  matrices must contain every one of those gene columns. Add zero columns for
+  controls or filter them before preprocessing; otherwise preannotation stops
+  with a KeyError after the expensive steps have completed.
 - A combined reference must keep atlas labels separate (normal atlas vs tumour
   clusters); do not pool a tumour-only dataset with a whole-body atlas.
 
