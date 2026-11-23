@@ -78,7 +78,7 @@ not establish: no grilling round, plan execution, map, probe, questionnaire or
 debug loop has been run through the set, so activation remains a cold-read
 judgement and the workflow rules are unvalidated in use.
 
-**2026-11-23 — migration and map revision.** `migrate-project` (1,236 words) passes
+**2026-11-23 — migration and map revision.** `migrate-project` (1,261 words) passes
 the structural checker with no warnings, extracted from the three migrations above.
 `wayfinder` gained a numbering rule after the TCGA chart: a ticket resolves into
 the next `D` entry and the index names it by ticket title, so migrated decisions

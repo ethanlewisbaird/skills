@@ -12,7 +12,7 @@ persistent-analysis gate. No Slurm allocation was used.
 
 ```
 python3 skills/bioinformatics-skill-authoring/scripts/check_skill.py skills/workflow/migrate-project
-PASS migrate-project: 1236 words, 10 sections, 9 completion criteria, 2 reference pointers, 0 errors, 0 warnings
+PASS migrate-project: 1261 words, 10 sections, 9 completion criteria, 2 reference pointers, 0 errors, 0 warnings
 ```
 
 ### Activation cold read
@@ -38,7 +38,9 @@ proposes rather than performs) and reporting. Not host-measured.
 The workflow was written from three completed migrations, each with its commit:
 `Dec25 segmentation evaluation` (`d230ab2`), `nanoCT normalisation and inference`
 (`99f73d1`) and `TCGA fly tumour vs human glioma` (`9cdb76d`, `ba9fb0c`,
-`038b8b7`). Details are in [the worked examples](worked_examples.md).
+`038b8b7`). Two more followed the release: `SCENTINELsep25_mar26_int` (`6351266`)
+and `SCENTINELmay26-reanalysis` (`acfc126`). Details are in
+[the worked examples](worked_examples.md).
 
 Two rules come from failures rather than imagination:
 
@@ -46,15 +48,19 @@ Two rules come from failures rather than imagination:
 - the `logs/*` replacement that un-ignored six nested log directories, and the
   anchored patterns that fixed it.
 
-The reconstruction rule was exercised on contemporaneous records in all three
+The reconstruction rule was exercised on contemporaneous records in all five
 projects. One blocked item (the calibration nulls) was correctly carried as
 `blocked` rather than accepted.
 
+The two later migrations added one hazard and one branch: `SCENTINELmay26-reanalysis`
+forbids a root `logs/` directory, so its record sits at the root; and
+`SCENTINELsep24` was classified dormant and left untouched, exercising that branch
+for the first time.
+
 ### Limits
 
-Only live questions were migrated. The completed-and-reported, completed-
-unreported and dormant branches are reasoned, not exercised, and a project whose
-records exist only in a notebook was not tested. No project without Git was
-migrated. The skill's classification therefore has one validated branch out of
-four, and nothing here establishes that a migrated record improves a later
-session.
+Live questions and one dormant project have been classified. The
+completed-and-reported and completed-unreported branches are still reasoned, not
+exercised, and a project whose records exist only in a notebook was not tested.
+No project without Git was migrated. Nothing here establishes that a migrated
+record improves a later session.

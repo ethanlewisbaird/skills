@@ -159,6 +159,7 @@ Completion: the commit exists and its file list matches the plan.
 | no Git repository | initialise one at the analysis root, with `.gitignore`, before staging |
 | a session is running in the project | add files only; do not move or rewrite what it is editing |
 | a sub-project already keeps a decision table in its README | leave it until the work is accepted, and point at it |
+| the project forbids a root `logs/` directory | put the record at the project root as `decisions.md` and state why in its header |
 
 Completion: each hazard encountered is avoided or recorded in the commit message
 or validation record.
