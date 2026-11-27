@@ -6,17 +6,21 @@ for all methods in a table.
 
 ## Denominator and capture
 
-The denominator is ROI gene transcripts passing the platform's quality filter. On
-the Dec25 Xenium ROI that was 52,410,648 gene transcripts at QV ≥ 20; the full
-experiment had 134,117,059. Using the full-experiment denominator made Proseg look
-like 38% capture when its own log reported 51,333,436 / 51,857,260 = 99%.
+Two denominators answer different questions and must be labelled. On the Dec25
+Xenium ROI there were 52,410,648 gene transcripts at QV ≥ 20, of which 38,614,722
+were assigned to a Xenium default cell; the full experiment had 134,117,059.
 
 ```text
-capture = matched assigned transcripts / ROI QV-passing gene transcripts
+capture_of_roi_tx               = matched assigned transcripts / all ROI QV-passing gene transcripts
+capture_of_reference_assigned   = matched assigned transcripts / reference-assigned transcripts
 ```
 
-Report the absolute numbers beside the fraction. State the ROI area used for
-density; a whole-slide bounding box is not the tissue area.
+Use `capture_of_roi_tx` when asking how much of the detectable transcriptome the
+method captured; use `capture_of_reference_assigned` when comparing boundary
+agreement with the platform default. Report both absolute numbers and the
+denominator name beside every fraction. Never mix the two in one ranking.
+`evaluate_assignments.py` reports both. State the ROI area used for density; a
+whole-slide bounding box is not the tissue area.
 
 ## Boundary agreement
 
@@ -36,9 +40,11 @@ Split fraction: method cells with purity < 0.9. Merge fraction: reference cells
 with recall < 0.9. These are descriptive cutoffs, not tests.
 
 A nucleus-only method and a whole-cell reference are different targets. On the
-Dec25 run, full-resolution Cellpose had median purity/recall 0.947/0.945 but 86.5%
-capture; Proseg captured ~99% and had median purity 0.568 against the nuclear
-default. Neither number is an accuracy, and the two are not interchangeable.
+Dec25 run, full-resolution Cellpose had median purity/recall 0.947/0.945 and
+captured 86.5% of reference-assigned transcripts (63.8% of all ROI QV ≥ 20 gene
+transcripts); Proseg captured 99% of its own input and had median purity 0.568
+against the nuclear default. Neither number is an accuracy, and the two are not
+interchangeable.
 
 ## Marker coherence
 

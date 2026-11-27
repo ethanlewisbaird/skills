@@ -53,14 +53,18 @@ numbers. The evaluation ran in persistent session `spatial-dec25-segeval-py2`
 (Slurm job 46671; the earlier session was 46669). The full-resolution Cellpose
 run was on the GPU host `ws-gcm-lab`, RTX 4500 Ada.
 
-| Method | Cells | Capture | Median purity | Median recall |
-| --- | ---: | ---: | ---: | ---: |
-| Cellpose cpsam, full-res tiled | 151,251 | 86.5% | 0.947 | 0.945 |
-| Cellpose cpsam, 0.5 µm, cellprob -1.0 | 99,697 | 78.6% | 0.918 | 0.941 |
-| Proseg | 130,980 | ~99% of its input | 0.568 | 0.617 |
+| Method | Cells | ROI capture | Reference-assigned capture | Median purity | Median recall |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Cellpose cpsam, full-res tiled | 151,251 | 41.3% | 56.1% | 0.947 | 0.945 |
+| Cellpose cpsam, 0.5 µm, cellprob -1.0 | 99,697 | 37.2% | 50.5% | 0.918 | 0.941 |
+| Proseg | 130,980 | 73.6% | 99.9% | 0.568 | 0.617 |
+| Segger, nearest-centroid dedup | 163,591 | 64.1% | 87.0% | 0.769 | 0.766 |
 
-Marker coherence: full-res Cellpose median max cosine 0.565 (91.8% above the
-gene-permutation null), 0.5 µm cpm1 0.594 (94.1%), Proseg 0.486 (83.4%).
+Marker coherence (standardized 421-gene matrices): full-res Cellpose median max
+cosine 0.563 (90.5% above the null), Proseg 0.485 (83.3%), Segger 0.563 (92.3%),
+BIDCell pilot 0.653 (97.1%). The earlier 86.5% / 78.6% "capture" values were
+`method_assigned_tx / reference_assigned`, i.e. assignment volume, not matched
+capture; they are retained here only as a correction record.
 
 BIDCell was observed to fail on configuration. Its whole-image OOM is fixed by
 forcing patches, and a 3,061-cell stratified reference plus `ct_idx`/`cell_type`

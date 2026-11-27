@@ -4,7 +4,9 @@
 The reference and method tables must have unique transcript_id values and a
 cell_id column. Unassigned values are "", UNASSIGNED, "0" or null. The script
 joins on transcript_id, builds a sparse contingency by cell pair, and writes one
-row of metrics. It does not compute marker coherence.
+row of metrics. It reports capture against two denominators: all reference rows
+(`capture_of_roi_tx`) and rows assigned to a reference cell
+(`capture_of_reference_assigned`). It does not compute marker coherence.
 
 Usage:
   python evaluate_assignments.py --reference ref.parquet --method method.parquet \
@@ -70,7 +72,6 @@ def metrics(reference: pd.DataFrame, method: pd.DataFrame) -> dict:
             "matched_tx": 0,
             "n_method_cells": 0,
             "n_reference_cells": int(ref["xcell"].nunique()),
-            "capture_of_reference": 0.0,
             "purity_weighted": np.nan,
             "recall_weighted": np.nan,
             "purity_median": np.nan,
@@ -107,7 +108,9 @@ def main() -> None:
     p.add_argument("--notes", default="")
     args = p.parse_args()
 
-    ref = clean(read_cells(args.reference), "reference")
+    ref_raw = read_cells(args.reference)
+    ref_total = int(len(ref_raw))
+    ref = clean(ref_raw, "reference")
     met = clean(read_cells(args.method), "method")
     ref_assigned = int(len(ref))
     met_assigned = int(len(met))
@@ -115,9 +118,13 @@ def main() -> None:
 
     row = {
         "method": args.method_name,
+        "roi_total_tx": ref_total,
         "reference_assigned_tx": ref_assigned,
         "method_assigned_tx": met_assigned,
-        "capture_of_reference": float(m["matched_tx"] / ref_assigned)
+        "capture_of_roi_tx": float(m["matched_tx"] / ref_total)
+        if ref_total
+        else np.nan,
+        "capture_of_reference_assigned": float(m["matched_tx"] / ref_assigned)
         if ref_assigned
         else np.nan,
         "method_assigned_vs_reference": float(met_assigned / ref_assigned)

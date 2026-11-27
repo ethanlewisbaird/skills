@@ -68,7 +68,8 @@ def main() -> None:
         row = pd.read_csv(out).iloc[0]
         assert row["purity_weighted"] == 1.0
         assert row["recall_weighted"] == 1.0
-        assert row["capture_of_reference"] == 1.0
+        assert row["capture_of_reference_assigned"] == 1.0
+        assert row["capture_of_roi_tx"] == 1.0
         assert row["frac_method_cells_split"] == 0.0
 
         merged = pd.DataFrame(
@@ -95,7 +96,7 @@ def main() -> None:
         partial = perfect.iloc[:5].copy()
         proc, out = run(ref, partial, "partial", tmp)
         row = pd.read_csv(out).iloc[0]
-        assert row["capture_of_reference"] == 0.5
+        assert row["capture_of_reference_assigned"] == 0.5
         assert row["matched_tx"] == 5
 
         duplicate = pd.concat([perfect, perfect.iloc[[0]]], ignore_index=True)

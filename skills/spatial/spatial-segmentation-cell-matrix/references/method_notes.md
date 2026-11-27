@@ -8,12 +8,12 @@ target and parameters are Ethan's decisions.
 
 | Method | Target | Observed result | Status |
 | --- | --- | --- | --- |
-| Cellpose cpsam | nucleus | 1 µm/px: 5,024 cells; 0.5 µm/px d=30: 73,256; 0.5 cpm1: 99,697; full-res tiled: 151,251 cells, 86.5% capture, 0.947/0.945 median purity/recall | validated |
-| Proseg | whole cell | 130,980 cells, 51.3 M assigned, 99% of its input; 0.57 purity vs the nuclear default | plausible; target mismatch |
-| Segger | whole cell | 163,591 cells, 68% capture; transcript assignment not preserved in the bundle | plausible; cannot be scored on capture |
-| Baysor v3 | whole cell | 116,739 cells, 51.3 M assigned, median 97 tx/cell | plausible |
+| Cellpose cpsam | nucleus | 1 µm/px: 5,024 cells; 0.5 µm/px d=30: 73,256; 0.5 cpm1: 99,697; full-res tiled: 151,251 cells, 56.1% of reference-assigned (41.3% of ROI QV≥20), 0.947/0.945 median purity/recall, marker coherence 0.563 | validated nucleus |
+| Proseg | whole cell | 130,980 cells, 51.3 M assigned, 99.9% of reference-assigned (73.6% of ROI QV≥20), 0.568/0.617 median purity/recall, marker coherence 0.485 | plausible; high capture, lower purity |
+| Segger | whole cell | 163,591 cells, 52.3 M unique after dedup, 87.0% of reference-assigned (64.1% of ROI QV≥20), 0.769/0.766 median purity/recall, marker coherence 0.563; raw CSV has 12.5 M duplicate rows from overlapping tiles | strong whole-cell candidate; rerun core-only |
+| Baysor v3 | whole cell | 116,739 cells, 51.3 M assigned, median 97 tx/cell; transcript assignment not preserved | plausible; cannot be scored on capture |
 | Baysor v1 | whole cell | 37,294 cells, mean 1,372 tx/cell; giant merged regions | rejected |
-| BIDCell | whole cell | 1 mm² pilot works: 5,450 cells, 44.4% capture, median purity/recall 0.891/0.991; full-ROI prediction interrupted after 184/112,158 patches | pilot-scale; full ROI not viable on 60 GB |
+| BIDCell | whole cell | 1 mm² pilot works: 5,450 cells, 44.4% of pilot reference-assigned (39.5% of pilot ROI QV≥20), median purity/recall 0.891/0.991, marker coherence 0.653; full-ROI prediction interrupted after 184/112,158 patches | pilot-scale; full ROI not viable on 60 GB |
 | ComSeg | whole cell | 2,489 cells from the original run; 250 µm/20 GB/30 min pilot: 2/16 tiles timed out, 1/16 produced | not viable at this density without a smaller-tile pilot |
 | Bering v4 | whole cell | 2,284,223 cells, median 12 tx/cell, convex-hull area ~1 µm²; image-free from scratch | rejected |
 | DeepCell Mesmer | nucleus | 116,362 cells at 1 µm/px; nuclear-only (membrane channel zero) | plausible as nuclear |
@@ -21,6 +21,27 @@ target and parameters are Ethan's decisions.
 | CellOType | cell | 1,717 cells; TissueNet human model; XR OOM | out of domain |
 | points2regions | region | region mask, not cells | segmentation-free |
 | SSAM | region | density regions, not cells | segmentation-free |
+
+## Dec25 standardized comparison
+
+Capture is reported twice: `capture_of_roi_tx` is matched transcripts divided by
+all 52,410,648 ROI QV≥20 gene transcripts; `capture_of_reference_assigned` is
+matched transcripts divided by the 38,614,722 transcripts assigned to a Xenium
+default cell. The earlier run record used `method_assigned_tx / reference_assigned`
+as "capture", which is assignment volume, not matched capture. Do not compare
+that number with capture.
+
+| Method | Target | Cells | ROI capture | Reference-assigned capture | Purity (w/med) | Recall (w/med) | Marker coherence |
+| --- | --- | ---: | ---: | ---: | --- | --- | ---: |
+| Cellpose full-res tiled | nucleus | 151,251 | 41.3% | 56.1% | 0.874 / 0.947 | 0.863 / 0.945 | 0.563 |
+| Cellpose 0.5 µm cpm1 | nucleus | 99,697 | 37.2% | 50.5% | 0.787 / 0.918 | 0.886 / 0.941 | — |
+| Cellpose 0.5 µm d30 | nucleus | 73,256 | 24.3% | 33.0% | 0.844 / 0.938 | 0.926 / 0.969 | — |
+| Proseg | whole cell | 130,980 | 73.6% | 99.9% | 0.565 / 0.568 | 0.659 / 0.617 | 0.485 |
+| Segger (dedup) | whole cell | 163,591 | 64.1% | 87.0% | 0.750 / 0.769 | 0.755 / 0.766 | 0.563 |
+| BIDCell pilot | whole cell | 5,450 | 39.5%* | 44.4%* | 0.783 / 0.891 | 0.938 / 0.991 | 0.653* |
+
+\* Pilot-region denominator (3,686,912 ROI transcripts; 3,284,509 assigned), not
+the full ROI.
 
 ## Cellpose
 
@@ -33,9 +54,12 @@ Pipeline: `methods/cellpose/run_pipeline.py`, `segment.py`, `to_xenium.py`.
   `diameter=30`, keep the core and offset labels. The Dec25 mask had 188,508
   labels; 37,323 were ≤2 px and were dropped by contour extraction, leaving
   151,251 cells.
-- At 0.5 µm/px, `cellprob=-1.0`, `flow=0.7`, `diameter=30` gave 99,697 cells and
-  78.6% capture; `cellprob=0.0` gave 73,256 and 49.3%. The sweep saturated near
-  100 k; lower thresholds merged rather than recovered nuclei.
+- At 0.5 µm/px, `cellprob=-1.0`, `flow=0.7`, `diameter=30` gave 99,697 cells,
+  50.5% reference-assigned capture (37.2% ROI capture); `cellprob=0.0` gave
+  73,256 and 33.0% (24.3%). The sweep saturated near 100 k; lower thresholds
+  merged rather than recovered nuclei. The full-res tiled run captured 56.1% of
+  reference-assigned transcripts (41.3% of ROI QV≥20), not the 86.5% assignment
+  volume reported in the first run record.
 - Cellpose on DAPI is a nucleus segmenter. Do not call the output whole cells
   without an expansion step.
 
@@ -82,15 +106,24 @@ Pipeline: `methods/bidcell/run_pipeline.py`; config in `assets/bidcell_config_te
 
 `methods/proseg/run_pipeline.py` runs `proseg --xenium` with 1000/500/100 samples.
 On the Dec25 ROI it read 51.86 M transcripts and assigned 51.33 M; 130,980 cells
-with ≥5 transcripts. It is a whole-cell method; comparing it with a nucleus-derived
-default gives low purity by construction.
+with ≥5 transcripts. It captured 99.9% of reference-assigned transcripts (73.6%
+of ROI QV≥20), with median purity/recall 0.568/0.617 and marker coherence 0.485.
+It is a whole-cell method; comparing it with a nucleus-derived default gives low
+purity by construction.
 
 ## Segger
 
 `methods/segger/run_pipeline.py` trains a GNN on graph tiles (100 epochs, 1 device).
-The Dec25 run produced 163,591 cells and 68% capture. Keep the
-`predict/.../transcripts_df.parquet` and the converted assignment; a bundle alone
-does not preserve enough to rescore capture.
+The Dec25 run produced 163,591 cells. The converted assignment had 58.67 M rows
+but only 52.28 M unique transcript IDs: 6.12 M transcripts were written to more
+than one cell because the graph tiles overlap. Deduplicate by keeping the candidate
+cell whose centroid is closest to the transcript (or, better, rerun and keep only
+each tile's core). After nearest-centroid dedup there are 52.28 M unique
+transcripts, 163,591 cells, median 244 tx/cell, 87.0% reference-assigned capture
+(64.1% ROI capture), median purity/recall 0.769/0.766 and marker coherence 0.563.
+First-occurrence dedup gives similar capture but lower weighted purity (0.725 vs
+0.750). Keep the raw `transcripts_df.parquet` and the converted assignment; a
+bundle alone does not preserve enough to rescore capture.
 
 ## Baysor
 
