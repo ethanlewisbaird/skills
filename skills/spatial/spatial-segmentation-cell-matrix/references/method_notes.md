@@ -10,7 +10,7 @@ target and parameters are Ethan's decisions.
 | --- | --- | --- | --- |
 | Cellpose cpsam | nucleus | 1 µm/px: 5,024 cells; 0.5 µm/px d=30: 73,256; 0.5 cpm1: 99,697; full-res tiled: 151,251 cells, 56.1% of reference-assigned (41.3% of ROI QV≥20), 0.947/0.945 median purity/recall, marker coherence 0.563 | validated nucleus |
 | Proseg | whole cell | 130,980 cells, 51.3 M assigned, 99.9% of reference-assigned (73.6% of ROI QV≥20), 0.568/0.617 median purity/recall, marker coherence 0.485 | plausible; high capture, lower purity |
-| Segger | whole cell | 163,591 cells, 52.3 M unique after dedup, 87.0% of reference-assigned (64.1% of ROI QV≥20), 0.769/0.766 median purity/recall, marker coherence 0.563; raw CSV has 12.5 M duplicate rows from overlapping tiles | strong whole-cell candidate; rerun core-only |
+| Segger | whole cell | Core-only clean rerun: 163,169 cells, 82.5% reference-assigned (60.8% ROI), 0.748/0.774 purity, 0.758/0.773 recall, coherence 0.556; high-IoU cell pairs 7,257 → 1,772. Raw dedup: 163,591, 87.0% (64.1%), 0.750/0.769, 0.563 | strong; use the clean core-only result |
 | Baysor v3 | whole cell | Full ROI 116,739 cells, assignment not kept; 1 mm² rerun with Xenium prior at scale 5: 13,424 cells, 89.0% ROI capture, 99.9% reference-assigned, 0.813/0.914 purity, marker coherence 0.554; scales 10/15 under-segment | strong pilot; full ROI pending |
 | Baysor v1 | whole cell | 37,294 cells, mean 1,372 tx/cell; giant merged regions | rejected |
 | BIDCell | whole cell | 1 mm² pilot works: 5,450 cells, 44.4% of pilot reference-assigned (39.5% of pilot ROI QV≥20), median purity/recall 0.891/0.991, marker coherence 0.653; full-ROI prediction interrupted after 184/112,158 patches | pilot-scale; full ROI not viable on 60 GB |
@@ -114,16 +114,14 @@ purity by construction.
 ## Segger
 
 `methods/segger/run_pipeline.py` trains a GNN on graph tiles (100 epochs, 1 device).
-The Dec25 run produced 163,591 cells. The converted assignment had 58.67 M rows
-but only 52.28 M unique transcript IDs: 6.12 M transcripts were written to more
-than one cell because the graph tiles overlap. Deduplicate by keeping the candidate
-cell whose centroid is closest to the transcript (or, better, rerun and keep only
-each tile's core). After nearest-centroid dedup there are 52.28 M unique
-transcripts, 163,591 cells, median 244 tx/cell, 87.0% reference-assigned capture
-(64.1% ROI capture), median purity/recall 0.769/0.766 and marker coherence 0.563.
-First-occurrence dedup gives similar capture but lower weighted purity (0.725 vs
-0.750). Keep the raw `transcripts_df.parquet` and the converted assignment; a
-bundle alone does not preserve enough to rescore capture.
+The clean core-only rerun recovered the original default boundaries from the SMB
+share, rebuilt tiles from raw transcripts (`overlaps_nucleus`), reused the
+checkpoint, and kept only transcripts inside each tile's core box. It produced
+163,169 cells and 49.36 M assigned transcripts: 60.8% ROI capture, 82.5%
+reference-assigned capture, 0.748/0.774 purity, 0.758/0.773 recall and marker
+coherence 0.556. High-IoU cell pairs fell from 7,257 to 1,772; the residual pairs
+are likely cells split at core boundaries. The raw nearest-centroid repair remains
+as provenance; the core-only result is the valid boundary set.
 
 ## Baysor
 
