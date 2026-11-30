@@ -15,7 +15,7 @@ target and parameters are Ethan's decisions.
 | Baysor v1 | whole cell | 37,294 cells, mean 1,372 tx/cell; giant merged regions | rejected |
 | BIDCell | whole cell | 1 mm² pilot works: 5,450 cells, 44.4% of pilot reference-assigned (39.5% of pilot ROI QV≥20), median purity/recall 0.891/0.991, marker coherence 0.653; full-ROI prediction interrupted after 184/112,158 patches | pilot-scale; full ROI not viable on 60 GB |
 | ComSeg | whole cell | 2,489 cells from the original run; 250 µm/20 GB/30 min pilot: 2/16 tiles timed out, 1/16 produced | not viable at this density without a smaller-tile pilot |
-| Bering v4 | whole cell | 2,284,223 cells, median 12 tx/cell, convex-hull area ~1 µm²; image-free from scratch | rejected |
+| Bering v4 | whole cell | image-free 2.28 M cells (k=3; rejected); image-guided k=30 pilot: 13,579 cells, 87.0% ROI, 97.7% reference-assigned, 0.727/0.777 purity, 0.679/0.796 recall, coherence 0.600 | pilot-valid; full ROI not run |
 | DeepCell Mesmer | nucleus | 1 µm full ROI 116,362 cells; 0.5 µm 1 mm² pilot: 9,237 nuclei, 67.0% ROI capture, 75.2% reference-assigned, 0.710/0.836 purity, marker coherence 0.651 | plausible nuclear; full ROI at 0.5 not run |
 | Mediar | cell | 66 cells; human breast model | retired (out of domain) |
 | CellOType | cell | 1,717 cells; TissueNet human model; XR OOM | retired (out of domain) |
@@ -135,10 +135,14 @@ distribution, not only the cell count.
 ## Bering
 
 `methods/bering/run_pipeline.py` prepares Leiden classes and trains the graph
-model. The Dec25 v4 run passed `image=None`, trained from scratch with four
-windows per class and produced 2.28 M cells; its convex-hull polygons had a median
-area of 1 µm². Use the image/pretrained path and inspect cell count and geometry
-before accepting.
+model. The Dec25 v4 run passed `image=None` and used `k=3` edges (a memory
+workaround), producing 2.28 M cells and a rejected result. The image path now
+passes `--image`/`--channels`, uses `edge_image_repr='cnn_embedding'`, pads tile
+crops and preserves transcript IDs. `k=3` fragments the graph: 186,776 cells;
+`k=10` gives 42,952; `k=30` gives 13,579 against 13,073 Xenium cells, with
+0.727/0.777 purity, 0.679/0.796 recall and marker coherence 0.600. The default
+`num_edges` is 30. The full ROI was not run: at 52 M spots it would create roughly
+1.5 B edges, impractical on a 60 GB host.
 
 ## ComSeg
 
