@@ -17,8 +17,8 @@ target and parameters are Ethan's decisions.
 | ComSeg | whole cell | 2,489 cells from the original run; 250 µm/20 GB/30 min pilot: 2/16 tiles timed out, 1/16 produced | not viable at this density without a smaller-tile pilot |
 | Bering v4 | whole cell | 2,284,223 cells, median 12 tx/cell, convex-hull area ~1 µm²; image-free from scratch | rejected |
 | DeepCell Mesmer | nucleus | 116,362 cells at 1 µm/px; nuclear-only (membrane channel zero) | plausible as nuclear |
-| Mediar | cell | 66 cells; human breast model | out of domain |
-| CellOType | cell | 1,717 cells; TissueNet human model; XR OOM | out of domain |
+| Mediar | cell | 66 cells; human breast model | retired (out of domain) |
+| CellOType | cell | 1,717 cells; TissueNet human model; XR OOM | retired (out of domain) |
 | points2regions | region | region mask, not cells | segmentation-free |
 | SSAM | region | density regions, not cells | segmentation-free |
 
@@ -160,8 +160,8 @@ CPU-only; check the runtime before scheduling a full-resolution run.
 ## Mediar and CellOType
 
 Both are pretrained on human/mouse tissue and produced 66 and 1,717 cells on fly
-tissue. Do not treat the low counts as a parameter problem without a same-species
-model; retire them unless an appropriate model exists.
+tissue. **Retired on 2026-11-30 by Ethan.** Do not rerun them without a
+Drosophila model; the bundle copies remain as provenance only.
 
 ## Segmentation-free methods
 
