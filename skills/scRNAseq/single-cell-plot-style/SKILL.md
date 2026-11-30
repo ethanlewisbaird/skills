@@ -149,6 +149,13 @@ sample-count vector into a continuous scale, and do not reuse the feature palett
 - One palette per categorical variable, reused across every figure in the
   analysis, with the levels in a fixed documented order, so a cluster keeps its
   colour between panels, samples and report revisions.
+- When a categorical variable has five or more levels, or the default
+  yellow/orange levels are hard to separate, pass `palette = "high_contrast"` to
+  `sc_category_palette()` or `sc_category_style()`. It provides 12 curated
+  qualitative colours in a fixed order (blue, vermillion, green, reddish purple,
+  orange, sky blue, yellow, black, purple, brown, grey, magenta). Keep the same
+  palette and order for that variable across all figures; do not switch palettes
+  between panels. The default remains the reference `mycols` palette.
 - The reference maps colour by level order and never recycles; `sc_category_style()`
   does the same. With more levels than colours, paginate panels or group rare
   levels; recycling produces two clusters sharing a colour.
@@ -175,6 +182,9 @@ sc_dimplot_clusters(seu, group.by = "harmony_snn_res.0.8")
 
 # Composition barplot keeps the palette but the legend is appropriate here.
 p + sc_category_style(n = 20, aesthetic = "fill", name = "Cluster")
+
+# Five or more categories: high-contrast palette, fixed order.
+p + sc_category_style(n = 6, palette = "high_contrast", name = "Sample")
 ```
 
 ## Export and reproducibility
