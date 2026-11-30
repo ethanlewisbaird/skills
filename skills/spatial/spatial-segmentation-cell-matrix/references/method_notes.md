@@ -11,12 +11,12 @@ target and parameters are Ethan's decisions.
 | Cellpose cpsam | nucleus | 1 µm/px: 5,024 cells; 0.5 µm/px d=30: 73,256; 0.5 cpm1: 99,697; full-res tiled: 151,251 cells, 56.1% of reference-assigned (41.3% of ROI QV≥20), 0.947/0.945 median purity/recall, marker coherence 0.563 | validated nucleus |
 | Proseg | whole cell | 130,980 cells, 51.3 M assigned, 99.9% of reference-assigned (73.6% of ROI QV≥20), 0.568/0.617 median purity/recall, marker coherence 0.485 | plausible; high capture, lower purity |
 | Segger | whole cell | 163,591 cells, 52.3 M unique after dedup, 87.0% of reference-assigned (64.1% of ROI QV≥20), 0.769/0.766 median purity/recall, marker coherence 0.563; raw CSV has 12.5 M duplicate rows from overlapping tiles | strong whole-cell candidate; rerun core-only |
-| Baysor v3 | whole cell | 116,739 cells, 51.3 M assigned, median 97 tx/cell; transcript assignment not preserved | plausible; cannot be scored on capture |
+| Baysor v3 | whole cell | Full ROI 116,739 cells, assignment not kept; 1 mm² rerun with Xenium prior at scale 5: 13,424 cells, 89.0% ROI capture, 99.9% reference-assigned, 0.813/0.914 purity, marker coherence 0.554; scales 10/15 under-segment | strong pilot; full ROI pending |
 | Baysor v1 | whole cell | 37,294 cells, mean 1,372 tx/cell; giant merged regions | rejected |
 | BIDCell | whole cell | 1 mm² pilot works: 5,450 cells, 44.4% of pilot reference-assigned (39.5% of pilot ROI QV≥20), median purity/recall 0.891/0.991, marker coherence 0.653; full-ROI prediction interrupted after 184/112,158 patches | pilot-scale; full ROI not viable on 60 GB |
 | ComSeg | whole cell | 2,489 cells from the original run; 250 µm/20 GB/30 min pilot: 2/16 tiles timed out, 1/16 produced | not viable at this density without a smaller-tile pilot |
 | Bering v4 | whole cell | 2,284,223 cells, median 12 tx/cell, convex-hull area ~1 µm²; image-free from scratch | rejected |
-| DeepCell Mesmer | nucleus | 116,362 cells at 1 µm/px; nuclear-only (membrane channel zero) | plausible as nuclear |
+| DeepCell Mesmer | nucleus | 1 µm full ROI 116,362 cells; 0.5 µm 1 mm² pilot: 9,237 nuclei, 67.0% ROI capture, 75.2% reference-assigned, 0.710/0.836 purity, marker coherence 0.651 | plausible nuclear; full ROI at 0.5 not run |
 | Mediar | cell | 66 cells; human breast model | retired (out of domain) |
 | CellOType | cell | 1,717 cells; TissueNet human model; XR OOM | retired (out of domain) |
 | points2regions | region | region mask, not cells | segmentation-free |
@@ -153,9 +153,12 @@ otherwise retire it.
 ## DeepCell Mesmer
 
 `methods/deepcell/segment.py` passes DAPI as the nuclear channel and zeros as the
-membrane channel, so it returns nuclei. It takes `image_mpp`; at 1 µm/px it found
-116,362 nuclei. The Dec25 GPU box had TF 2.8 without `libcudnn.so.8`, so it was
-CPU-only; check the runtime before scheduling a full-resolution run.
+membrane channel, so it returns nuclei. It takes `image_mpp`; the pipeline now
+passes `--pixel-size` through to both Mesmer and the transcript lookup. At 1 µm/px
+the full ROI gave 116,362 nuclei; the 0.5 µm 1 mm² pilot gave 9,237 nuclei (67.0%
+ROI capture, 75.2% reference-assigned, 0.710/0.836 purity, marker coherence
+0.651). The Dec25 GPU box had TF 2.8 without `libcudnn.so.8`, so it was CPU-only;
+check the runtime before scheduling a full-resolution run.
 
 ## Mediar and CellOType
 
