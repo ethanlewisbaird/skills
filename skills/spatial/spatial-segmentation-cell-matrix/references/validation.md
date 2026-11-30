@@ -77,6 +77,17 @@ That is a pilot-region result, not a full-ROI matrix. ComSeg's smaller-tile pilo
 result before the 2 h Slurm limit (job 46677); it is not viable at this density.
 Treat both as observed failure plus a proposed fix, not as validated success.
 
+## Explorer polygon packaging (2026-11-30)
+
+The full-resolution Cellpose deliverable was checked against the mask: 151,251
+retained mask cells, 149,184 with at least one assigned transcript, 2,067 removed
+from the Explorer geojson. The corrected geojson had 149,184 features and md5
+`67bbb2473a6e6daf730385921e68901e`; the unfiltered 151,251-feature file was
+603,391,111 bytes. The filtered file was used for the Xenium Ranger import on
+node1 (Slurm job 47537). This validates the packaging check on real data; it does
+not establish that Xenium Ranger rejects the unfiltered file, because the earlier
+attempt failed during mask allocation before cell validation.
+
 ## What the validation does not establish
 
 The tests establish that the helper computes the documented metrics and rejects

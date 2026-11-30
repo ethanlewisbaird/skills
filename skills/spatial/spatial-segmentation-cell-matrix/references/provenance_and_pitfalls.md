@@ -57,6 +57,17 @@ The full-resolution Cellpose mask had 188,508 labels; 37,323 were ≤2 px and we
 dropped by contour extraction, leaving 151,251 cells. Report both numbers. A
 filter is acceptable; an unrecorded loss is not.
 
+## Explorer polygons from the mask
+
+The full-resolution Cellpose mask retained 151,251 cells, but only 149,184 had at
+least one assigned transcript. The first polygon file kept all 151,251; the
+deliverable removed the 2,067 empty labels. The corrected 149,184-feature geojson
+was 599,014,236 bytes (md5 `67bbb2473a6e6daf730385921e68901e`), 4.4 MB smaller
+than the 603,391,111-byte unfiltered file, and the shared features were
+byte-identical. Record the mask label count, the polygon feature count and the
+md5 together. A feature count that differs from the assigned-cell count is a
+packaging error, and a polygon file left in the workspace can be the stale one.
+
 ## Degenerate polygons
 
 Bering's convex-hull polygons had a median area of 1 µm² despite a 2.28 M cell

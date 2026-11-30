@@ -52,7 +52,7 @@ Completion: a transcript_id→cell_id table with a unique-key check, a mask or b
 
 ## Convert to boundaries, counts and the Explorer bundle
 
-Convert to the platform import format and build counts from the same assignment. For Xenium, `xeniumranger import-segmentation` accepts transcript assignments and viz polygons; keep the `experiment_<method>.xenium` pointer. Build the cell × gene matrix from assigned transcripts, not a stale bundle table, and write native import files plus an AnnData/CellxGene-ready matrix with spatial coordinates.
+Convert to the platform import format and build counts from the same assignment. Build the polygon file from cells with at least one assigned transcript, not from every mask label, and keep the mask label count and the polygon feature count as separate numbers. Record the feature count and the file md5; a polygon file rebuilt from the mask can silently reintroduce labels that no transcript supports. For Xenium, `xeniumranger import-segmentation` accepts transcript assignments and viz polygons; keep the `experiment_<method>.xenium` pointer. Build the cell × gene matrix from assigned transcripts, not a stale bundle table, and write native import files plus an AnnData/CellxGene-ready matrix with spatial coordinates.
 
 Add the method to an existing Xenium Explorer bundle; do not duplicate shared inputs. The bundle owns one `transcripts.zarr.zip`, `morphology_focus/`, `aux_outputs/` and `gene_panel.json`; a method contributes its directory and pointer. Use the bundle builder's add path and verify shared files are links, not copies. Check the shared transcript table's provenance before adding.
 
