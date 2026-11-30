@@ -41,7 +41,7 @@ comparators were dataset-specific and went through Ethan's decision protocol.
 | SAMap state tallies | Progenitor to normal neural 11/12 settings; metabolic to breast 12/12; stem-like to breast 9/12 (glioma 2, medulloblastoma 1) |
 | Calibration | Bulk: 1,000 gene and block permutations; SAMap: 1,000 label permutations and 100 split-halves; series-level BRCA−GBM z = 3.2–3.9, BRCA−LGG z = 7.4–7.9, GBM−LGG z = 7.4–9.3, BRCA−TGCT z = −6.9 to −7.9 |
 | Annotation transfer | 3,632 HPO terms in 25 branches; 31 TCGA signatures; 10 model programmes; glioma rank 1–14 of 31 against a block-null median of 7–9 and 95th percentile 21–23; empirical p = 0.066–0.759 |
-| Coexpression conservation (provisional) | Fly connectivity: Beck Cycling 0.840, NPC2 0.782, NPC1 0.767; MES1/MES2/AC/OPC 0.523–0.575; SCD family 0.260 versus degree 0.327. Human glioma/Neftel networks were circular (0.971–0.997). Normal neural: AC/OPC/NPC2 0.954–0.957. Breast malignant: MES1/MES2 0.889–0.897 but NPC1/OPC 0.527–0.576 |
+| Coexpression conservation | Reciprocal top-partner conservation in 8,705 fly tumour cells and 8,000 held-out human glioma cells (four 10x studies), k=10 with a 5/10/20/50 sweep. Beck cycling passed at 0.666 but was equally high in normal neural (0.608) and breast malignant (0.643) networks; no Neftel program passed (0.511–0.578 against matched-null p95 0.556–0.617). One-to-one mapping: MES2 0.680 against p95 0.691–0.698. |
 | Measurement audit | 300 genes from 1,650 eligible; final exonic-coverage quintile 16.8–24.2%; last/first ratio 1.00–1.96; the Neftel CSV matched three byte-identical archives for all lists; four Beck columns matched published Table 2b exactly |
 
 ## Failures that became the gotchas
@@ -83,8 +83,9 @@ comparators were dataset-specific and went through Ethan's decision protocol.
 
 The package supports measurable conserved programs, partial family-level abundance
 agreement, no preferential global glioma ranking under the tested representation,
-state-dependent single-cell correspondence that is not glioma-specific, and weak
-annotation specificity. It does not establish or refute a glioma-specific mechanism,
+state-dependent single-cell correspondence that is not glioma-specific, weak
+annotation specificity, and no partner-level coexpression conservation for the
+Neftel programs. It does not establish or refute a glioma-specific mechanism,
 and the bulk, single-cell and annotation results are not independent replicates.
 Detailed evidence and run records remain in the project `README.md`, `tables/`,
 `logs/` and the cited scripts.

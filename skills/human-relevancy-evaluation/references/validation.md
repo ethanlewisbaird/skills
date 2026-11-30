@@ -1,5 +1,26 @@
 # Development validation
 
+## 2026-11-30
+
+Completed the coexpression-conservation run in the same analysis
+(`/data/ebaird/RNA_and_ATAC/analysis/TCGA_analysis/`). The run used 8,705 fly
+tumour cells and 8,000 neoplastic 10x cells from four held-out GBmap studies
+(Couturier2020, Bhaduri2020, Wang2019, Wang2020; 2,000 each), with reciprocal
+top-partner conservation at k=10 and a k=5/10/20/50 sweep. Persistent session
+`tcga-human-relevancy-py4`, Slurm job 47532. No Neftel program passed the strict
+rule: means were 0.511–0.578 against matched-null p95 ranges of 0.556–0.617. The
+Beck cycling comparator passed at 0.666 but was equally high in normal neural and
+breast malignant networks, so it is not disease-specific. The one-to-one mapping
+sensitivity left every Neftel program unsupported. The claim check recomputed 26
+quoted values (all pass), and the report checker passed at 4,500 words and 6
+displays. Full provenance is in
+`glioma_programs/coexpression_conservation/logs/conservation_run.json` and
+`logs/plan.md`.
+
+This validates the method implementation and the claim-check pattern, not a
+biological conclusion. The negative result is conditional on the held-out study
+selection, the 2,000-cell-per-study sample and the DIOPT ≥6 mapping.
+
 ## 2026-11-23
 
 Added `references/methods/coexpression-conservation.md` from a provisional

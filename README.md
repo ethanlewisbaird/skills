@@ -271,13 +271,15 @@ calibration and annotation transfer), and the SAMap module retains every observe
 gotcha: categorical-obs loss, shared-interpreter name collisions, the pandas 3
 positional-index bug, padded-graph versus initial-match metadata, and UMAP
 initialisation fallback. The documented graph-reuse path reproduced 338,910 stored
-homology edges without BLAST. A coexpression-conservation module was added on
-2026-11-23 from a provisional fly-versus-human pilot; its independent human
-network and cross-species partner statistic remain decisions. The skill is
-documentation-only and adds no analysis code. Its structural checker passed, its
-local links and twelve reference pointers resolved, activation prompts were
-recorded, and key quoted numbers were checked against retained analysis records;
-the checker does not judge scientific validity.
+homology edges without BLAST. The coexpression-conservation module was exercised
+on 2026-11-30 with 8,000 held-out human glioma cells; no Neftel program passed the
+reciprocal partner-conservation rule, while the Beck cycling comparator passed but
+was equally coherent in normal and non-neural contexts. The run, claim check and
+figures are recorded in the analysis. The skill is documentation-only and adds no
+analysis code. Its structural checker passed, its local links and twelve reference
+pointers resolved, activation prompts were recorded, and key quoted numbers were
+checked against retained analysis records; the checker does not judge scientific
+validity.
 
 `single-cell-plot-style` passed skill validation and synthetic R checks on
 2026-11-05 (Slurm job 40501; R 4.4.2, ggplot2 4.0.2, scales 1.4.0,
@@ -322,14 +324,18 @@ counts not silently rounded into a match. Its SoupX driver and CellBender launch
 were syntax-checked only; neither was run on real data by these tests.
 
 `spatial-segmentation-cell-matrix` passed two synthetic helper tests and the
-structural checker on 2026-11-20. The evaluation helper covered perfect, merged,
-split and unmatched assignments, duplicate transcript IDs and a cells table
-without `transcript_counts`; the input audit covered a minimal Xenium directory
-and missing inputs. The Dec25 Xenium evidence recorded full-resolution tiled
-Cellpose at 151,251 cells, 86.5% capture and median purity/recall 0.947/0.945.
-The tests establish metric computation and input handling, not biological
-correctness, marker specificity, or CosMx/MERSCOPE support; BIDCell and ComSeg
-corrected runs were still pending.
+structural checker on 2026-11-20, and was revised on 2026-11-30 with the Explorer
+polygon check. The evaluation helper covered perfect, merged, split and unmatched
+assignments, duplicate transcript IDs and a cells table without
+`transcript_counts`; the input audit covered a minimal Xenium directory and
+missing inputs. The Dec25 Xenium evidence recorded full-resolution tiled Cellpose
+at 151,251 cells, 41.3% ROI capture (56.1% of Xenium-assigned transcripts) and
+median purity/recall 0.947/0.945. The Explorer deliverable filtered 151,251 mask
+labels to 149,184 polygons with assigned transcripts (md5 `67bbb247…`), and the
+filtered file is the one used for the import (Slurm job 47537). The tests
+establish metric computation, input handling and polygon packaging, not
+biological correctness, marker specificity, or CosMx/MERSCOPE support; BIDCell's
+1 mm² pilot completed (5,450 cells) and ComSeg was not viable at this density.
 
 Run the isolated helper tests on Linux:
 
