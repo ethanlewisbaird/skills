@@ -80,6 +80,21 @@ transcript mean with its stored centroid and requiring a median offset near zero
 the Explorer bundle is not affected because its polygons, cells and transcripts all
 come from one frame.
 
+## import-segmentation needs a full run, not a pointer bundle
+
+`xeniumranger import-segmentation --xenium-bundle` validates that the base
+directory contains `metrics_summary.csv`, `cells.zarr.zip`, `experiment.xenium`
+and `analysis_summary.html`. A consolidated pointer bundle has none of these and
+fails within seconds in XR_SETUP_INPUTS. Rebuild a scaffold: symlink the
+morphology, transcripts, focus images, aux outputs and gene panel from the shared
+bundle, copy the cell and analysis files from any finished import of the same
+section, and write an `experiment.xenium` plus a two-row `metrics_summary.csv`
+holding run identity only. The import computes the segmentation metrics and merges
+them over the base, so check the finished pointer reports the new method's cell
+count rather than the scaffold's. Xenium Ranger also renames imported cells to its
+own style; keep the emitted `cell_id_map.csv.gz` with the method so the bundle can
+be joined back to the assignment and matrix IDs.
+
 ## Standalone Explorer imports copy the shared payload
 
 `xeniumranger import-segmentation` writes a standalone `outs` with fresh copies of
