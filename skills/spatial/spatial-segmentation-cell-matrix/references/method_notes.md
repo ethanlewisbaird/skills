@@ -11,7 +11,7 @@ target and parameters are Ethan's decisions.
 | Cellpose cpsam | nucleus | 1 µm/px: 5,024 cells; 0.5 µm/px d=30: 73,256; 0.5 cpm1: 99,697; full-res tiled: 151,251 cells, 56.1% of reference-assigned (41.3% of ROI QV≥20), 0.947/0.945 median purity/recall, marker coherence 0.563 | validated nucleus |
 | Proseg | whole cell | 130,980 cells, 51.3 M assigned, 99.9% of reference-assigned (73.6% of ROI QV≥20), 0.568/0.617 median purity/recall, marker coherence 0.485 | plausible; high capture, lower purity |
 | Segger | whole cell | Core-only clean rerun: 163,169 cells, 82.5% reference-assigned (60.8% ROI), 0.748/0.774 purity, 0.758/0.773 recall, coherence 0.556; high-IoU cell pairs 7,257 → 1,772. Raw dedup: 163,591, 87.0% (64.1%), 0.750/0.769, 0.563 | strong; use the clean core-only result |
-| Baysor v3 | whole cell | Full ROI 116,739 cells, assignment not kept; 1 mm² rerun with Xenium prior at scale 5: 13,424 cells, 89.0% ROI capture, 99.9% reference-assigned, 0.813/0.914 purity, marker coherence 0.554; scales 10/15 under-segment | strong pilot; full ROI pending |
+| Baysor v3 | whole cell | Full ROI scale 5: 221,259 cells, 73.6% ROI, 99.9% reference-assigned, 0.836/0.917 purity, 0.855/0.884 recall, coherence 0.437; 1 mm² pilot: 13,424 cells, 89.0% ROI, 0.813/0.914, 0.554; scales 10/15 under-segment | full ROI over-segments; pilot more coherent |
 | Baysor v1 | whole cell | 37,294 cells, mean 1,372 tx/cell; giant merged regions | rejected |
 | BIDCell | whole cell | 1 mm² pilot works: 5,450 cells, 44.4% of pilot reference-assigned (39.5% of pilot ROI QV≥20), median purity/recall 0.891/0.991, marker coherence 0.653; full-ROI prediction interrupted after 184/112,158 patches | pilot-scale; full ROI not viable on 60 GB |
 | ComSeg | whole cell | 2,489 cells from the original run; 250 µm/20 GB/30 min pilot: 2/16 tiles timed out, 1/16 produced | not viable at this density without a smaller-tile pilot |
@@ -127,8 +127,13 @@ as provenance; the core-only result is the valid boundary set.
 
 `methods/baysor/run_pipeline.py` supports `--use-prior` and `--scale`. Version 1
 produced 37,294 cells with a mean of 1,372 transcripts per cell and a long merged
-tail; version 3 produced 116,739 cells, median 97. Check the per-cell count
-distribution, not only the cell count.
+tail; version 3 produced 116,739 cells, median 97. A 1 mm² pilot with the Xenium
+prior at scale 5 recovered 13,424 cells against 13,073 Xenium cells (89.0% ROI
+capture, 0.813/0.914 purity, marker coherence 0.554). The full ROI with the same
+setting gave 221,259 cells, 73.6% ROI capture, 0.836/0.917 purity and coherence
+0.437: it over-segments relative to the 164,487 Xenium cells and is less coherent
+than the pilot. Scales 10 and 15 under-segment. Preserve the transcript assignment
+on every run so capture and purity stay matched.
 
 ## Bering
 
