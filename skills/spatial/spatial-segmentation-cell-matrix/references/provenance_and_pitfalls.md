@@ -68,6 +68,17 @@ byte-identical. Record the mask label count, the polygon feature count and the
 md5 together. A feature count that differs from the assigned-cell count is a
 packaging error, and a polygon file left in the workspace can be the stale one.
 
+## Standalone Explorer imports copy the shared payload
+
+`xeniumranger import-segmentation` writes a standalone `outs` with fresh copies of
+morphology.ome.tif, transcripts.zarr.zip and morphology_focus, even when imported
+against a bundle. The Cellpose full-res and core-only Segger imports created 27 GB
+and 25 GB standalone copies beside a 35 GB shared benchmark bundle. Consolidating
+each method's cells zarr, feature zarr and analysis files into
+`benchmark_bundle/<method>/`, writing root pointers, and deleting the standalone
+directories reduced the footprint to the 35 GB shared payload plus 118 MB and
+79 MB method directories. Verify every pointer path resolves before deletion.
+
 ## Degenerate polygons
 
 Bering's convex-hull polygons had a median area of 1 µm² despite a 2.28 M cell

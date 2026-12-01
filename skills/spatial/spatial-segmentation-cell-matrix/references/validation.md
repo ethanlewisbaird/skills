@@ -89,6 +89,16 @@ node1 (Slurm job 47537); the import completed successfully with 149,184 cells an
 does not establish that Xenium Ranger rejects the unfiltered file, because the
 earlier attempt failed during mask allocation before cell validation.
 
+## Explorer bundle consolidation (2026-12-01)
+
+The Cellpose full-res and core-only Segger standalone imports were consolidated
+into `benchmark_bundle/cellpose_fullres/` and `benchmark_bundle/segger_clean/`,
+with root pointers `experiment_cellpose_fullres.xenium` and
+`experiment_segger_clean.xenium`. Every referenced morphology, transcript and
+method-zarr path existed after deletion of the 27 GB and 25 GB standalone copies;
+the shared bundle is 35 GB. This validates the packaging rule on real data; the
+consolidated pointers were not opened in Xenium Explorer here.
+
 ## What the validation does not establish
 
 The tests establish that the helper computes the documented metrics and rejects

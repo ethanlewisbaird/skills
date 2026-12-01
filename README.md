@@ -332,7 +332,11 @@ missing inputs. The Dec25 Xenium evidence recorded full-resolution tiled Cellpos
 at 151,251 cells, 41.3% ROI capture (56.1% of Xenium-assigned transcripts) and
 median purity/recall 0.947/0.945. The Explorer deliverable filtered 151,251 mask
 labels to 149,184 polygons with assigned transcripts (md5 `67bbb247…`), and the
-filtered file is the one used for the import (Slurm job 47537). The tests
+filtered file is the one used for the import (Slurm job 47537). A 2026-12-01
+revision added the shared-bundle consolidation rule after two standalone XR
+import copies (27 GB and 25 GB) were merged into the 35 GB benchmark bundle as
+method directories plus root pointers and deleted, freeing 52 GB; the pointers'
+referenced paths were verified but were not opened in Explorer. The tests
 establish metric computation, input handling and polygon packaging, not
 biological correctness, marker specificity, or CosMx/MERSCOPE support; BIDCell's
 1 mm² pilot completed (5,450 cells) and ComSeg was not viable at this density.
