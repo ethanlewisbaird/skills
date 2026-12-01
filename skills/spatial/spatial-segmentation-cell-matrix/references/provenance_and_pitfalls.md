@@ -68,6 +68,18 @@ byte-identical. Record the mask label count, the polygon feature count and the
 md5 together. A feature count that differs from the assigned-cell count is a
 packaging error, and a polygon file left in the workspace can be the stale one.
 
+## Method transcript tables are ROI-local, cells are section coordinates
+
+The Xenium converter shifts cell centroids and boundary vertices into whole-section
+coordinates but leaves the method's `transcripts.parquet` in ROI-local coordinates.
+Joining the two without adding the ROI origin from `subset_offsets.json` displaces
+every polygon by hundreds of microns, and because tissue fills the frame the
+resulting overlay still looks plausible. On the Dec25 section the offset was
+(695.85, 256.23) um. Verify any coordinate join by comparing each cell's
+transcript mean with its stored centroid and requiring a median offset near zero;
+the Explorer bundle is not affected because its polygons, cells and transcripts all
+come from one frame.
+
 ## Standalone Explorer imports copy the shared payload
 
 `xeniumranger import-segmentation` writes a standalone `outs` with fresh copies of

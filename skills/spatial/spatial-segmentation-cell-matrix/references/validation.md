@@ -99,6 +99,15 @@ method-zarr path existed after deletion of the 27 GB and 25 GB standalone copies
 the shared bundle is 35 GB. This validates the packaging rule on real data; the
 consolidated pointers were not opened in Xenium Explorer here.
 
+## Cell polygon shape (2026-12-01)
+
+Convex-hull polygons built from assigned transcripts are not improved by alpha
+shapes: on the clean Seeger result the alpha shape kept 95-99% of the hull area at
+3-8 um cutoffs, because in-cell transcript spacing is about 1 um. Shape audits
+should therefore test the assignment, not the polygon rule, and comparing the same
+window against an image-based method exposes overlap and cross-nucleus edges that a
+per-cell elongation summary does not.
+
 ## What the validation does not establish
 
 The tests establish that the helper computes the documented metrics and rejects
