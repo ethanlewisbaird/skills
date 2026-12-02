@@ -80,6 +80,15 @@ transcript mean with its stored centroid and requiring a median offset near zero
 the Explorer bundle is not affected because its polygons, cells and transcripts all
 come from one frame.
 
+## Worker-written bundles can be unreadable to Explorer
+
+An Explorer pointer written by a persistent worker inherits that process's umask:
+the Dec25 Baysor pointer came out mode 600 inside a 700 directory and Xenium
+Explorer reported "Could not read ... the file may lack access permissions", while
+the JSON itself was valid. Set the method directory to 775 and every shipped file
+to 664 after writing, and check the finished bundle with
+`find <bundle> ! -perm -o=r` before handing it over.
+
 ## import-segmentation needs a full run, not a pointer bundle
 
 `xeniumranger import-segmentation --xenium-bundle` validates that the base
