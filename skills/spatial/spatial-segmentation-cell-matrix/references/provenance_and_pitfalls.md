@@ -80,6 +80,19 @@ transcript mean with its stored centroid and requiring a median offset near zero
 the Explorer bundle is not affected because its polygons, cells and transcripts all
 come from one frame.
 
+## Importing nuclei needs a nucleus polygon set in the base bundle
+
+`xeniumranger import-segmentation --nuclei` reads the *base* bundle's
+`cells.zarr.zip` and selects the polygon set named `nucleus`; a method bundle
+written by an earlier cell import has only a `cell` set and fails in
+IMPORT_NUCLEAR_SEGMENTATION_DATASET with `ValueError: 'nucleus' is not in list`.
+Passing GeoJSON nuclei does not help, because the mask shape comes from the base.
+To show the platform's nuclei and default cells, assemble the bundle from the
+platform's own `cells.zarr.zip` (it carries `nucleus` and `cell` sets and the
+measured counts) instead of re-importing, which would recompute the counts. An
+import can only be used if the base zarr is first replaced with one that has both
+sets.
+
 ## Worker-written bundles can be unreadable to Explorer
 
 An Explorer pointer written by a persistent worker inherits that process's umask:
