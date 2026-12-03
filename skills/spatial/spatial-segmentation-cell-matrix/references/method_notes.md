@@ -164,8 +164,14 @@ membrane channel, so it returns nuclei. It takes `image_mpp`; the pipeline now
 passes `--pixel-size` through to both Mesmer and the transcript lookup. At 1 µm/px
 the full ROI gave 116,362 nuclei; the 0.5 µm 1 mm² pilot gave 9,237 nuclei (67.0%
 ROI capture, 75.2% reference-assigned, 0.710/0.836 purity, marker coherence
-0.651). The Dec25 GPU box had TF 2.8 without `libcudnn.so.8`, so it was CPU-only;
-check the runtime before scheduling a full-resolution run.
+0.651). Full ROI at the native 0.5 µm/px (Slurm 48099, 255 Mpx) gave 126,367
+nuclei, 60.3% ROI capture, 81.8% reference-assigned, 0.707/0.873 purity,
+0.851/0.940 recall and coherence 0.516 (null 0.309). Alignment matters: the
+transcript ROI origin sits ~4 px from the DAPI crop origin, and capture peaks at a
++3 px shift; measure it rather than assuming. On the Dec25 GPU box TF 2.8 saw no
+GPU until `cudnn=8.1.0` and `cudatoolkit=11.2` were installed in a cloned
+environment and `LD_LIBRARY_PATH="$CONDA_PREFIX/lib"` was exported — a stale
+`LD_LIBRARY_PATH` from another environment is enough to hide the libraries.
 
 ## Mediar and CellOType
 
