@@ -105,6 +105,14 @@ Pipeline: `methods/bidcell/run_pipeline.py`; config in `assets/bidcell_config_te
 ## Proseg
 
 `methods/proseg/run_pipeline.py` runs `proseg --xenium` with 1000/500/100 samples.
+Proseg is prior-based: it requires a transcript table carrying preliminary
+transcript-to-cell assignments and does not introduce new cells. The `--xenium`
+preset takes that prior from the `cell_id` column, so the output cell count equals
+the input (163,906 in, 163,906 polygons out); `--zarr-shape` only adds boundary
+geometry. Purity against the platform default therefore measures how far Proseg
+moved transcripts away from the prior it started from, not independent boundary
+accuracy, and the method cannot recover cells the prior missed. Treat its row as a
+refinement of the Xenium assignment, not a de novo segmentation.
 On the Dec25 ROI it read 51.86 M transcripts and assigned 51.33 M; 130,980 cells
 with ≥5 transcripts. It captured 99.9% of reference-assigned transcripts (73.6%
 of ROI QV≥20), with median purity/recall 0.568/0.617 and marker coherence 0.485.
