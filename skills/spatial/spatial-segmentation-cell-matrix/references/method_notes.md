@@ -16,7 +16,7 @@ target and parameters are Ethan's decisions.
 | BIDCell | whole cell | 1 mm² pilot works: 5,450 cells, 44.4% of pilot reference-assigned (39.5% of pilot ROI QV≥20), median purity/recall 0.891/0.991, marker coherence 0.653; full-ROI prediction interrupted after 184/112,158 patches | pilot-scale; full ROI not viable on 60 GB |
 | ComSeg | whole cell | 2,489 cells from the original run; 250 µm/20 GB/30 min pilot: 2/16 tiles timed out, 1/16 produced | not viable at this density without a smaller-tile pilot |
 | Bering v4 | whole cell | image-free 2.28 M cells (k=3; rejected); image-guided k=30 pilot: 13,579 cells, 87.0% ROI, 97.7% reference-assigned, 0.727/0.777 purity, 0.679/0.796 recall, coherence 0.600 | pilot-valid; full ROI not run |
-| DeepCell Mesmer | nucleus | 1 µm full ROI 116,362 cells; 0.5 µm 1 mm² pilot: 9,237 nuclei, 67.0% ROI capture, 75.2% reference-assigned, 0.710/0.836 purity, marker coherence 0.651 | plausible nuclear; full ROI at 0.5 not run |
+| DeepCell Mesmer | nucleus | 0.5 µm full ROI: 126,367 nuclei, 60.3% ROI capture, 81.8% reference-assigned, 0.707/0.873 purity, 0.851/0.940 recall, coherence 0.516 (null 0.309), Explorer bundle built; 1 µm full ROI 116,362; 0.5 µm 1 mm² pilot 9,237, 67.0%, 0.710/0.836, 0.651 | validated nuclear; use 0.5 µm |
 | Mediar | cell | 66 cells; human breast model | retired (out of domain) |
 | CellOType | cell | 1,717 cells; TissueNet human model; XR OOM | retired (out of domain) |
 | points2regions | region | region mask, not cells | segmentation-free |
