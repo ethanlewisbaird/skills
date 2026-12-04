@@ -13,6 +13,7 @@ Reusable agent skills for scientifically rigorous, productive bioinformatics wor
 | [single-cell-plot-style](skills/scRNAseq/single-cell-plot-style/SKILL.md) | Ethan's default feature/module-map palette, shared feature limits, and white-to-forest-green expression dotplots on a 0–2.5 colour scale. Includes reusable R plot components. |
 | [single-cell-differential-expression](skills/scRNAseq/single-cell-differential-expression/SKILL.md) | Within-state condition contrasts: exploratory Seurat screens, raw-count pseudobulks, sample/design gates and replicated edgeR QL tests. |
 | [scrna-integration](skills/scRNAseq/scrna-integration/SKILL.md) | Integration model comparison after diagnostics: paired mixing metrics, displacement versus composition change, detached-island evidence, representation and tuning sweeps, and correction-versus-preservation tables. |
+| [scenic-regulon-inference](skills/scRNAseq/scenic-regulon-inference/SKILL.md) | Transcription-factor regulon inference and evaluation: log-normalized loom gates, seeded GRNBoost2, cisTarget pruning, target-set-aware consensus, AUCell and RSS, permuted-expression and shuffled-adjacency controls, and condition limits. |
 | [reference-cluster-representation](skills/scRNAseq/reference-cluster-representation/SKILL.md) | Fixed-reference representation in a new dataset, including why a named old cluster is missing or scattered: validated transfer, matched-scope label adequacy, query attrition, composition, marker concordance and query-cluster fate. Separates merged, shifted, altered, depleted, low-confidence and undetected labels; CHOIR, ClustAssess and conformal options; eleven figures and synthetic tests. |
 | [ambient-rna-removal](skills/scRNAseq/ambient-rna-removal/SKILL.md) | Per-capture SoupX and CellBender estimation, visible rho gates, cell-call ownership, and verification that corrected counts reached the accepted object. |
 | [spatial-segmentation-cell-matrix](skills/spatial/spatial-segmentation-cell-matrix/SKILL.md) | Spatial transcriptomics segmentation and cell/region × gene matrix generation: platform audit, pixel-scale gate, method triage including segmentation-free, assignment preservation, Xenium Explorer bundle addition without duplication, and capture/boundary/marker-coherence evaluation. |
@@ -300,6 +301,21 @@ and symmetry, focal purity and pure-group counts against a deterministic fixture
 distance-summary extraction, marker/top-gap/reference dominance handling, and
 neighbour composition of a detached island shared across four samples. The fixture
 is synthetic; no fitted model or analysis object was involved.
+
+**2026-12-04 — SCENIC regulon inference.** `scenic-regulon-inference` (1,257
+words, 11 sections) passes the structural checker with one accepted warning (no
+licence field). Its synthetic consensus test passes eight assertions covering
+signs, duplicate targets, run support and the minimum-target rule. The real run
+used the accepted 57,851-cell gal-reference object with five seeds 42–46 (GRN
+array `47683`), cisTarget `47688`, consensus `47694` and AUCell `47695` in
+persistent session `scentinel-scenic-r` (job `47670`). It gave 60 consensus
+regulons and a 32-regulon high-confidence set; the five-run permuted pilot null
+was 65 at ≥3/5 and ≥10 targets and 5 at 5/5 and ≥20. A single run was not
+specific: the real pilot gave 308 modules versus 370 from permuted expression,
+and shuffling TF–target pairs reduced 272 modules to 172. What this does not
+establish: the null was estimated on 2,200 cells, not full size; co-expression is
+not causal; and the genotype comparison is descriptive and partly confounded
+with batch.
 
 `reference-cluster-representation` was extended on 2026-11-20 with the
 missing-cluster branch: matched-scope label adequacy, query attrition, marker
