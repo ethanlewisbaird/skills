@@ -108,7 +108,8 @@ Completion: an AUC matrix and cluster mean, RSS and top-regulon tables.
 
 Run the same pipeline on permuted expression: shuffle each gene's values across
 cells, which preserves marginals and destroys co-expression. Run the same number
-of seeds and the same consensus rule as the real data. Also shuffle TF–target
+of seeds and the same consensus rule as the real data.
+`scripts/make_pilot.py` builds the stratified pilot and its permuted counterpart. Also shuffle TF–target
 pairs within each TF and re-run cisTarget on the real expression; this isolates
 the enrichment step without another GRN.
 

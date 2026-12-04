@@ -302,7 +302,7 @@ distance-summary extraction, marker/top-gap/reference dominance handling, and
 neighbour composition of a detached island shared across four samples. The fixture
 is synthetic; no fitted model or analysis object was involved.
 
-**2026-12-04 — SCENIC regulon inference.** `scenic-regulon-inference` (1,257
+**2026-12-04 — SCENIC regulon inference.** `scenic-regulon-inference` (1,266
 words, 11 sections) passes the structural checker with one accepted warning (no
 licence field). Its synthetic consensus test passes eight assertions covering
 signs, duplicate targets, run support and the minimum-target rule. The real run
