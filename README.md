@@ -15,6 +15,7 @@ Reusable agent skills for scientifically rigorous, productive bioinformatics wor
 | [scrna-integration](skills/scRNAseq/scrna-integration/SKILL.md) | Integration model comparison after diagnostics: paired mixing metrics, displacement versus composition change, detached-island evidence, representation and tuning sweeps, and correction-versus-preservation tables. |
 | [scenic-regulon-inference](skills/scRNAseq/scenic-regulon-inference/SKILL.md) | Transcription-factor regulon inference and evaluation: log-normalized loom gates, seeded GRNBoost2, cisTarget pruning, target-set-aware consensus, AUCell and RSS, permuted-expression and shuffled-adjacency controls, and condition limits. |
 | [reference-cluster-representation](skills/scRNAseq/reference-cluster-representation/SKILL.md) | Fixed-reference representation in a new dataset, including why a named old cluster is missing or scattered: validated transfer, matched-scope label adequacy, query attrition, composition, marker concordance and query-cluster fate. Separates merged, shifted, altered, depleted, low-confidence and undetected labels; CHOIR, ClustAssess and conformal options; eleven figures and synthetic tests. |
+| [multi-reference-cell-annotation](skills/scRNAseq/multi-reference-cell-annotation/SKILL.md) | Multi-reference query annotation: within-label mixing gate, joint versus per-dataset route, per-reference label transfer, consensus with agreement, cluster-by-reference heatmap and consensus UMAP. |
 | [ambient-rna-removal](skills/scRNAseq/ambient-rna-removal/SKILL.md) | Per-capture SoupX and CellBender estimation, visible rho gates, cell-call ownership, and verification that corrected counts reached the accepted object. |
 | [spatial-segmentation-cell-matrix](skills/spatial/spatial-segmentation-cell-matrix/SKILL.md) | Spatial transcriptomics segmentation and cell/region × gene matrix generation: platform audit, pixel-scale gate, method triage including segmentation-free, assignment preservation, Xenium Explorer bundle addition without duplication, and capture/boundary/marker-coherence evaluation. |
 | [orthologue-coverage](skills/orthologue-coverage/SKILL.md) | Cross-species signature feasibility: stable-ID resolution, reciprocal score-best versus broader mapping, paralogue ambiguity and assayed/expressed coverage. Includes a metadata-only audit helper. |
@@ -316,6 +317,20 @@ and shuffling TF–target pairs reduced 272 modules to 172. What this does not
 establish: the null was estimated on 2,200 cells, not full size; co-expression is
 not causal; and the genotype comparison is descriptive and partly confounded
 with batch.
+
+**2026-12-07 — Multi-reference cell annotation.** `multi-reference-cell-annotation`
+(1,322 words, 12 sections) passes the structural checker with no warnings. Its
+synthetic consensus test passes from a clean shell (R 4.4.2, ggplot2; no Slurm,
+file-utility exemption). The real run used the accepted 57,851-cell query and four
+references (Dillon 98,884, Marques 12,671, Michki 6,092, Nguyen 29,387 usable;
+persistent sessions `scentinel-annotation-reference-r` job 47566 and
+`scentinel-annotation-nguyen-r` job 50038). Overall iLISI was 1.14–1.44, but the
+within-label same-dataset fraction was 0.951 for Harmony and 0.934 for scVI, so the
+joint embedding was rejected for per-dataset mapping. The per-dataset calls split
+systematically (Dillon/Marques `NB_typeI`, Michki `INP`, Nguyen `GMC`), which the
+heatmap and consensus UMAP report. What this does not establish: the synthetic
+tests validate helper logic, not biological labels; the consensus is a correlated
+vote, and the VNC/optic-lobe references are regional sensitivity, not ground truth.
 
 `reference-cluster-representation` was extended on 2026-11-20 with the
 missing-cluster branch: matched-scope label adequacy, query attrition, marker
