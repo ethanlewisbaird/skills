@@ -58,3 +58,14 @@ the region match is appropriate, or that the consensus is independent agreement.
 They validate the helper logic and record the real-data workflow; the annotation
 remains a reference-dependent set of evidence, and the accepted labels are
 Ethan's decision.
+
+### 2026-12-07 addendum
+
+`pda_consensus` now returns the per-reference call columns alongside the
+consensus, so the cluster-majority and UMAP helpers accept its output directly.
+The synthetic test asserts the retained columns and still passes. The September
+2024 object (43,777 cells, 16 clusters) was annotated unintegrated against
+Dillon, Marques, Michki and Nguyen in session `scentinel-annotation-nguyen-r`
+(Slurm 50038); the per-reference calls again split systematically (Dillon/Marques
+`NB_typeI`, Michki `INP`, Nguyen `GMC`), and the consensus was `NB_typeI` for 12
+of 16 clusters, `INP` for 7 and 10, `immature` for 13 and `glia` for 15.

@@ -67,6 +67,7 @@ pda_consensus <- function(calls, dataset_cols, coarse_map = NULL,
     n_agree = rowSums(mat == modal, na.rm = TRUE),
     n_datasets = rowSums(!is.na(mat)), stringsAsFactors = FALSE
   )
+  out <- cbind(calls[, dataset_cols, drop = FALSE], out)
   if (!is.null(coarse_map)) out$consensus_coarse <- unname(coarse_map[out$consensus])
   out[[consensus_col]] <- out$consensus
   out

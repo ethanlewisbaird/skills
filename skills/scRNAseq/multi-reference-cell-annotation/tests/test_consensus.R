@@ -20,7 +20,8 @@ stopifnot(
   cons$n_agree[4] == 3L,
   identical(cons$consensus[5], 'NB'),
   cons$n_agree[5] == 1L,
-  identical(cons$consensus_coarse[2], 'INP')
+  identical(cons$consensus_coarse[2], 'INP'),
+  all(c('A', 'B', 'C') %in% names(cons))
 )
 
 # All-missing row and tie behaviour.
