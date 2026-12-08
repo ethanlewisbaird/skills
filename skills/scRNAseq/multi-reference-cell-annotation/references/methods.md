@@ -34,28 +34,65 @@ effect that a joint atlas cannot remove.
   30 PCs; seed 42.
 - Seurat `FindTransferAnchors` with `reduction = 'pcaproject'`,
   `reference.reduction = 'pca'`, `normalization.method = 'LogNormalize'`.
-- `TransferData` returns the predicted fine label and a maximum score. The score
-  is a similarity score, not a calibrated probability.
+- `TransferData` returns the predicted label and a maximum score. The score is a
+  similarity score; calibrate it before calling it confidence.
 - Keep the reference and query objects unchanged; map on copies.
+- Variable features are selected inside each reference, so the shared set with
+  the query is smaller than 3,000. Record the overlap; observed 1,682-2,189 genes.
 
-## Consensus
+## Reference subsetting
 
-The consensus is the modal fine call across references for each cell. The
-agreement count is the number of references giving that call. Ties are broken by
-the order returned by `sort(table(...))`; state the tie rule in the analysis.
-Cluster majorities are computed per reference and for the consensus, with the
-within-cluster fraction. A per-dataset consensus is a vote among reference
-vocabularies; it is not independent evidence.
+A reference may mix lineages or regions. Subset it only with a criterion the
+paper states, and record the counts:
+
+- Michki type-II: `major_split == 'typeII'` and `label_score >= 0.4` keeps 4,009
+  of 6,092 cells; the optic-lobe cells are a different lineage.
+- A score-based label uses the argmax of the author's module scores plus a floor;
+  the argmax alone always assigns a label, even when every score is low.
+
+## Marker-panel scores
+
+Each panel gene is centred and scaled across all cells in the object, averaged
+within the panel, then averaged per cluster:
+
+```
+z_gc = (x_gc - mean_g) / sd_g
+panel_cl = mean_{g in panel} mean_{c in cluster} z_gc
+```
+
+A cluster score above 0 means the panel is expressed above the dataset average.
+This is a within-dataset contrast: in a homogeneous population every cluster is
+near 0 even when the programme is present throughout. Report `none` when the best
+panel is below 0.5, and state that this means no enrichment, not no expression.
+Panel genes overlap between stages (`ase` in neuroblast and GMC, `CycE` in
+neuroblast and INP), so the top panel is a relative ranking.
+
+## Heterogeneity and provenance
+
+Per cluster and reference, report the modal label, its fraction, and the Shannon
+entropy of the label distribution:
+
+```
+H = -sum_l p_l log p_l
+```
+
+`H = 0` is unanimous; higher values mean mixed calls. A cluster is `mixed` when at
+least three references have a top fraction below 0.6, or when the minimum top
+fraction across references is below 0.4. Report provenance as the share of cells
+using a published label versus a broad fallback, and region as the reference's
+anatomical scope with a match flag (brain, VNC, optic lobe, whole CNS).
 
 ## Figure construction
 
-- Heatmap: rows are clusters in numeric order, columns are references plus the
-  consensus, fill is the coarse call, tile text is fine call and fraction. Use a
-  categorical palette with one colour per coarse category, never a continuous
-  scale.
-- UMAP: use the accepted query coordinates; do not refit. Two panels: consensus
-  coarse call and the agreement count. A categorical palette is used for both;
-  the agreement panel keeps a legend.
+- Heatmap: rows are clusters in numeric order, columns are references, fill is
+  the reference (calls) or a sequential scale (entropy). Tile text is fine label
+  and fraction, or the entropy value.
+- Composition bars: one unit per figure (percent), stacked support categories
+  from a fixed qualitative palette, with the denominator in the subtitle.
+- UMAP: use the accepted query coordinates; do not refit. Continuous panels use
+  the feature palette with shared limits; categorical panels use the category
+  palette with a legend.
+- Marker heatmaps use a diverging scale anchored at 0 with symmetric limits.
 - Export JPEG at 300 dpi and quality 100; save the plot-ready coordinate and call
   tables.
 
@@ -68,7 +105,7 @@ vocabularies; it is not independent evidence.
 | Harmony `theta`/`lambda` improves overall but not within-label mixing | stop tuning; the batch is not removed |
 | scVI improves within-label only modestly | record the number; do not call the joint atlas usable |
 | One reference gives a constant label (all optic-lobe or all VNC GMC) | report it; a constant vote cannot support a subtype |
-| Per-reference calls split systematically by dataset | report the consensus with the disagreement; do not present it as independent agreement |
+| Per-reference calls split systematically by dataset | report each call with its disagreement; do not present it as agreement |
 | Region mismatch (VNC or optic lobe vs brain tumour) | label the reference as regional sensitivity, not ground truth |
 | `FindTransferAnchors(normalization.method = NULL)` | use `'LogNormalize'`; `NULL` is rejected |
 | Merged Seurat object exposes `counts.Sample1`, `counts.Sample2` | `JoinLayers()` before extracting counts |
@@ -76,10 +113,14 @@ vocabularies; it is not independent evidence.
 | 10x `ReadMtx` fails on a gene name with an apostrophe | sanitise the features file or replace the quote |
 | Raster UMAP is pale at default resolution | `raster.dpi = c(1500, 1500)` and a larger point size |
 | Pandas string dtype breaks a NumPy comparison | convert with `.astype(str).to_numpy()` |
+| `isoreg` fitted values paired with its unsorted `x` | `yf` is in sorted-score order; sort the scores before `approxfun` |
+| Marker rows bound to clusters by position after a lexicographic factor sort | join by key with `pda_merge_by_cluster` |
+| A zero-variance gene slotted into a panel mean as 0 | drop unexpressed genes; padding dilutes the panel |
+| A label with fewer than five cells in a stratified split | keep all of it in training; a one-cell holdout cannot be mapped |
 
 ## Limits
 
-The helper tests check consensus arithmetic, parsing, plotting return values and
-column validation. They do not establish that a reference label is correct, that a
-region is appropriate or that the consensus is biologically meaningful. Those are
+The helper tests check consensus arithmetic, calibration ordering, panel scores
+and key joins. They do not establish that a reference label is correct, that a
+region is appropriate, or that a calibrated call is biologically true. Those are
 analysis decisions, not software tests.

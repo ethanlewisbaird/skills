@@ -15,7 +15,7 @@ Reusable agent skills for scientifically rigorous, productive bioinformatics wor
 | [scrna-integration](skills/scRNAseq/scrna-integration/SKILL.md) | Integration model comparison after diagnostics: paired mixing metrics, displacement versus composition change, detached-island evidence, representation and tuning sweeps, and correction-versus-preservation tables. |
 | [scenic-regulon-inference](skills/scRNAseq/scenic-regulon-inference/SKILL.md) | Transcription-factor regulon inference and evaluation: log-normalized loom gates, seeded GRNBoost2, cisTarget pruning, target-set-aware consensus, AUCell and RSS, permuted-expression and shuffled-adjacency controls, and condition limits. |
 | [reference-cluster-representation](skills/scRNAseq/reference-cluster-representation/SKILL.md) | Fixed-reference representation in a new dataset, including why a named old cluster is missing or scattered: validated transfer, matched-scope label adequacy, query attrition, composition, marker concordance and query-cluster fate. Separates merged, shifted, altered, depleted, low-confidence and undetected labels; CHOIR, ClustAssess and conformal options; eleven figures and synthetic tests. |
-| [multi-reference-cell-annotation](skills/scRNAseq/multi-reference-cell-annotation/SKILL.md) | Multi-reference query annotation: within-label mixing gate, joint versus per-dataset route, per-reference label transfer, consensus with agreement, cluster-by-reference heatmap and consensus UMAP. |
+| [multi-reference-cell-annotation](skills/scRNAseq/multi-reference-cell-annotation/SKILL.md) | Multi-reference query annotation: within-label mixing gate, joint versus per-dataset route, each reference's published labels with provenance, per-cluster entropy and region, per-reference calibration on held-out cells, open-set support, marker-panel cross-check and the seven-figure reporting set. |
 | [ambient-rna-removal](skills/scRNAseq/ambient-rna-removal/SKILL.md) | Per-capture SoupX and CellBender estimation, visible rho gates, cell-call ownership, and verification that corrected counts reached the accepted object. |
 | [spatial-segmentation-cell-matrix](skills/spatial/spatial-segmentation-cell-matrix/SKILL.md) | Spatial transcriptomics segmentation and cell/region × gene matrix generation: platform audit, pixel-scale gate, method triage including segmentation-free, assignment preservation, Xenium Explorer bundle addition without duplication, and capture/boundary/marker-coherence evaluation. |
 | [orthologue-coverage](skills/orthologue-coverage/SKILL.md) | Cross-species signature feasibility: stable-ID resolution, reciprocal score-best versus broader mapping, paralogue ambiguity and assayed/expressed coverage. Includes a metadata-only audit helper. |
@@ -331,6 +331,21 @@ systematically (Dillon/Marques `NB_typeI`, Michki `INP`, Nguyen `GMC`), which th
 heatmap and consensus UMAP report. What this does not establish: the synthetic
 tests validate helper logic, not biological labels; the consensus is a correlated
 vote, and the VNC/optic-lobe references are regional sensitivity, not ground truth.
+
+**2026-12-08 — Multi-reference cell annotation, calibrated.** The skill was revised
+around the per-dataset no-consensus route and per-reference calibration (1,600
+words, 12 sections, structural checker clean). Both R test files pass from a clean
+shell (R 4.4.3; data frames only, file-utility exemption). Held-out accuracy was
+0.89–0.96 per reference, but a transfer score of 0.5 corresponded to 42–56%
+accuracy, so the fixed 0.5 cutoff was replaced by an isotonic score-to-accuracy
+curve; Ethan chose a 0.7 confidence target (71–80% implied accuracy). On the
+57,851-cell query, 1.8% of tumour cells then had no confident reference and 66%
+had at least three; the September 2024 object was 0.05% and 78%. The revision
+recorded two observed defects: `isoreg` returns fitted values in sorted-score
+order while `x` stays in input order, and a marker table bound by position after a
+lexicographic cluster sort silently shifted calls. What this does not establish:
+calibration measures consistency with each reference's own vocabulary, not
+biological truth, and no permuted-label null was run.
 
 `reference-cluster-representation` was extended on 2026-11-20 with the
 missing-cluster branch: matched-scope label adequacy, query attrition, marker

@@ -69,3 +69,63 @@ Dillon, Marques, Michki and Nguyen in session `scentinel-annotation-nguyen-r`
 (Slurm 50038); the per-reference calls again split systematically (Dillon/Marques
 `NB_typeI`, Michki `INP`, Nguyen `GMC`), and the consensus was `NB_typeI` for 12
 of 16 clusters, `INP` for 7 and 10, `immature` for 13 and `glia` for 15.
+
+## 2026-12-08
+
+### Functional test
+
+`Rscript --vanilla tests/test_consensus.R` and
+`Rscript --vanilla tests/test_calibration.R` both pass from the skill root
+(R 4.4.3; base, stats and ggplot2; data frames only, so no persistent
+interpreter or Slurm job was used).
+
+The calibration fixture covers: isotonic monotonicity and extremes, invariance to
+input row order, ties and duplicate scores, all-correct and all-wrong clamping,
+rejection of `NA` or length mismatch, applying a calibration table, a missing
+reference, panel-score sign and group contrast, a zero-variance gene not diluting
+a panel, rejection of a one-gene panel, key join under lexicographic order, and
+rejection of duplicated and unmatched cluster keys.
+
+### Real-data evidence
+
+Project `SCENTINELsep25_mar26_int`, session `scentinel-annotation-nguyen-r`
+(Slurm 50038), seed 42. Accepted query 57,851 cells (36,950 RNAi-only); September
+2024 object 43,777 cells (22,876 tumour). Four references: Dillon 98,884,
+Marques 12,671, Michki 4,009 type-II cells, Nguyen 29,387.
+
+- Per-reference held-out accuracy: Dillon 0.90, Marques 0.96, Michki 0.89,
+  Nguyen 0.95. Accuracy at score >= 0.5 was 0.90-0.97; below 0.5 it was 0.42-0.56.
+- Precision at 0.7 was 0.71-0.80; at 0.8 it was 0.79-0.91. Ethan chose 0.7.
+- Query at 0.7: 1.8% of tumour cells with no confident reference, 66% with at
+  least three. sep24: 0.05% and 78%.
+- Two defects were found and fixed during the revision. `isoreg` returns `yf` in
+  sorted-score order while `x` stays in input order, which inverted early
+  calibrations until a synthetic fixture caught it. The first sep24 marker table
+  bound marker rows to clusters by position while the panel matrix was in
+  lexicographic cluster order, shifting calls between clusters; the table was
+  rebuilt with a key join, and the probe is now `pda_merge_by_cluster`.
+- A zero-variance gene slotted into a panel mean as 0 diluted the score; the
+  helper now drops unexpressed genes.
+
+### Activation cold-read
+
+Prompts that should trigger the skill:
+
+1. "Annotate these tumour clusters against the Dillon, Marques, Michki and Nguyen
+   references."
+2. "Every transfer score is 0.97; how confident should I be in these calls?"
+3. "Which query clusters have no open-set support, and are the region mismatches
+   driving the calls?"
+
+Near-misses that should not trigger it:
+
+1. "Compare Harmony and scVI for integration." (scrna-integration)
+2. "Find markers for cluster 9." (single-cell differential expression)
+3. "Cluster the accepted object at resolution 0.8." (QC/clustering)
+
+### What this does not establish
+
+The synthetic tests validate helper logic and key joins, not biological labels.
+Calibration measures consistency with each reference's own vocabulary, not whether
+a tumour cell has a normal counterpart. The holdout is one random 80/20 split, so
+small references carry sampling error, and no permuted-label null was run.

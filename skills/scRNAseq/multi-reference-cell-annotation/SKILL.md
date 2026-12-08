@@ -1,207 +1,218 @@
 ---
 name: multi-reference-cell-annotation
 license: MIT
-description: Annotate a query dataset against several labelled references when a joint atlas may be batch-confounded. Diagnose overall versus within-label dataset mixing, choose joint or per-dataset mapping, transfer labels per reference, and report a consensus with per-dataset agreement rather than one vote. Includes R helpers for the cluster-by-reference call heatmap and the UMAP of consensus and agreement. Use when annotating tumour/query clusters with multiple wild-type references, comparing reference-specific calls, or visualising per-dataset consensus; QC, integration-model choice, differential expression and label curation are separate workflows.
+description: Annotate a query dataset against several labelled references when a joint atlas may be batch-confounded. Diagnose within-label dataset mixing, choose joint or per-dataset mapping, transfer each reference's own published labels, then calibrate transfer scores on held-out reference cells and flag cells that no reference supports. Report per-cluster label entropy, reference region and label provenance. Use when annotating tumour or query clusters with multiple wild-type references, auditing reference-specific calls, or deciding which calls are open-set; QC, integration-model choice, differential expression and label curation are separate workflows.
 ---
 
 # Multi-reference cell annotation
 
-Annotate a query against several labelled references and report where the
-references agree. The product is a per-reference call table, a consensus with an
-agreement count, a cluster-by-reference heatmap and a query UMAP of consensus and
-agreement. Ethan chooses the reference set, the label ontology, the joint versus
-per-dataset route, the tie rule and the validation design. The skill prevents two
-failures: reporting a joint-reference label as biology when the datasets separate
-within labels, and reporting a per-dataset majority as independent agreement when
-the references disagree systematically.
+Annotate a query against several labelled references and report what each
+supports. Products: a per-reference call table with calibrated confidence, a per-cluster
+table of fractions, entropy, provenance and region, and figures. Ethan chooses the reference set, ontology, route, consensus, confidence
+target and validation. The skill prevents calling a batch-separated atlas usable,
+a correlated vote agreement, or a similarity score a probability.
 
 ## Gates
 
 - Object-loading stages run in a verified persistent interpreter; record its
-  session name and Slurm job. The bundled R helper and its tests load no research
+  session name and Slurm job. The bundled R helpers and tests load no research
   objects and are file utilities.
-- A label is evidence, not identity. Do not invent a cell type that the reference
-  did not define; carry `published`, `derived-marker` or `unresolved` provenance.
+- A label is evidence, not identity. Use the reference's own published label. Do
+  not invent a harmonised cell type unless Ethan approves that ontology, and carry
+  `published-ident`, `paper-figure`, `paper-score` or `derived-broad` provenance.
 - A failed worker, missing reference or unreadable label column stops the stage.
   Do not replace it with a one-shot `Rscript` or a silently relabelled object.
 
-## 1. Fix the inputs and the ontology
+## 1. Fix inputs and audit labels
 
-Record one row per reference: object path, label column, region, developmental
-stage, cell count, label source and whether the region matches the query. Record
-the query object, partition, cells and biological unit (sample or pool). Write
-the coarse ontology and the fine labels that map into it; keep the fine label as
-a separate column.
+Record one row per reference: path, label field, cells, region, stage, label
+source, provenance, and any subsetting rule with cells kept and dropped. Record
+the query object, partition, cells and biological unit. Check the label column
+first: references carry an `Idents` vector, a figure-derived table, or module
+scores rather than a label column.
 
-| Reference | Cells | Label field | Region / stage | Provenance |
+| Reference | Cells | Label field | Source | Region / stage |
 |---|---:|---|---|---|
 | | | | | |
 
-Completion: every reference and the query has a row, every fine label has a
-coarse parent, and every region/stage match or mismatch is stated.
+Keep the published label as the analysis column. A broad fallback label is
+acceptable when the paper does not name those cells, but mark it `derived-broad`
+and report how many cells use it. A score-based reference needs an explicit argmax
+and a score floor; record both.
 
-## 2. Audit the labels
+Completion: every reference and the query has a row, every cell has a label and a
+provenance value, and every subsetting rule states the cells kept and dropped.
 
-Reference objects often carry clusters but not published cell types. Check the
-label column first; if it is absent, use the paper's annotation or derive the
-label from markers and mark it `derived-marker`. Keep `unresolved` as a value
-rather than forcing a name. Harmonise the label vocabulary before comparing
-references; the same word can mean different states in two datasets.
+## 2. Diagnose joint mixing
 
-Completion: a label-provenance table with no blank cell-type field, and an
-explicit list of labels that remain unresolved.
-
-## 3. Diagnose joint mixing
-
-Map or embed the references together once. Compute three numbers:
-
-- overall iLISI over the dataset labels;
-- balanced iLISI after equalising cells per dataset;
-- the **within-label same-dataset neighbour fraction**: for each label present
-  in two or more datasets, the fraction of a cell's k nearest neighbours from its
-  own dataset.
-
-Overall iLISI is confounded by dataset size and by genuine composition
-differences. The within-label fraction is the decision metric: high values mean
-the datasets remain separate even inside a shared label.
+Map or embed the references together once. Compute overall iLISI, balanced iLISI,
+and the within-label same-dataset neighbour fraction (formulas in
+[methods](references/methods.md)). Overall iLISI is confounded by dataset size and
+composition; the within-label fraction is the decision metric.
 
 | Pattern | Reading |
 |---|---|
-| within-label fraction near 1, balanced or not | dataset/batch effect; joint atlas is not usable |
-| within-label fraction low, overall low | composition difference; joint atlas may be usable |
-| within-label fraction falls after balancing | size-driven; recheck the balanced reference |
+| within-label fraction near 1, balanced or not | batch effect; a joint atlas is not usable |
+| within-label fraction low, overall low | composition difference; a joint atlas may be usable |
+| fraction falls after balancing | size-driven; recheck the balanced reference |
 
 Completion: a metrics table with the three numbers and the k used, saved with the
-embedding used for the plot.
+embedding plotted.
 
-## 4. Choose the route
+## 3. Choose the route
 
 The route is Ethan's decision. Present the evidence and two options:
 
-- **Joint reference:** usable when within-label mixing is acceptable and the
-  label vocabulary is harmonised. It pools evidence and gives one label space.
-- **Per-dataset mapping:** use when the joint embedding remains dataset-separated.
-  Each reference keeps its own manifold; the query is mapped to each and the
-  calls are combined.
+- **Joint reference:** one pooled label space, usable only when within-label
+  mixing is acceptable and the ontology is harmonised.
+- **Per-dataset mapping:** each reference keeps its own manifold and vocabulary;
+  the query is mapped to each and the calls are reported side by side.
 
-A stronger integration may be tested first (for example scVI), but record its
-within-label fraction. A method that improves overall mixing while leaving
-within-label mixing near 1 has not fixed the batch. Do not tune forever; stop
-when the within-label metric stops improving.
+Per-dataset mapping does not require a consensus. Prefer reporting each
+reference's call unless Ethan approves a shared vocabulary, because a consensus
+forces different papers' labels into one word. Test a stronger integration (for
+example scVI) once and record its within-label fraction; a method that improves
+overall mixing while leaving within-label mixing near 1 has not fixed the batch.
 
 Completion: a decision entry naming the route, the metric values and the route
-that was rejected.
+rejected.
 
-## 5. Map each reference
+## 4. Map each reference
 
 Run one reference at a time. Normalise it, select variable features, compute a
-PCA, and transfer the label to the query with Seurat anchors. Use
-`normalization.method = 'LogNormalize'`; the anchor function rejects `NULL`.
-Keep one row per query cell and one call column per reference.
+PCA, and transfer with Seurat anchors using `normalization.method = 'LogNormalize'`.
+Keep one row per query cell and one call plus one score column per reference.
 
 ```r
 source('scripts/per_dataset_annotation.R')
-calls <- pda_map_reference(reference = ref_nguyen, query = query,
-                           label_col = 'refined_label')
+calls <- pda_map_reference(reference = ref_dillon, query = query,
+                           label_col = 'paper_label')
 ```
 
-Completion: a cell-level table with `cell`, one call and one score column per
-reference, and no duplicated cell IDs.
+Subset a reference only for a stated author criterion (for example type-II cells
+with an author score floor); restriction can remove cells that would have
+supported a call. Record the variable features shared with the query: selecting
+independently per dataset leaves 1,600-2,200 shared genes in practice.
 
-## 6. Build the consensus
+Completion: a wide table with `cell`, one call and one score per reference, no
+duplicated cell IDs, and the reference sizes after subsetting.
 
-Combine the per-reference calls into the modal fine label, map it to the coarse
-label, and count how many references agree. Record the tie rule. Compute the
-per-cluster majority and fraction for every reference.
+## 5. Report per-reference calls and heterogeneity
+
+For each cluster and reference, report the modal label, its within-cluster
+fraction and the label entropy. Flag a cluster as mixed when several references
+have a low top fraction; do not hide a split call behind one modal label. Keep the
+reporting denominator identical across tables (for a tumour analysis, tumour cells
+only, not the gal control).
+
+| Column | Meaning |
+|---|---|
+| `*_label`, `*_fraction` | modal call and its share of the cluster |
+| `*_entropy` | Shannon entropy of the reference's labels in the cluster |
+| `*_provenance`, `*_region` | label source and reference region |
+| `mean_top_fraction` | mean share of the modal label across references |
+
+Completion: a cluster table with label, fraction and entropy for every reference,
+plus provenance and region, and a written list of mixed clusters.
+
+## 6. Calibrate and flag open-set cells
+
+A transfer score is a similarity score, not a probability. Fit a per-reference
+isotonic curve of observed accuracy against score on held-out reference cells,
+then apply it to every query call. Design, implementation and interpretation are
+in [calibration](references/calibration.md).
 
 ```r
-cell_cons <- pda_consensus(calls_wide, c('Dillon', 'Marques', 'Michki', 'Nguyen'),
-                           coarse_map = coarse_map)
-cluster_maj <- pda_cluster_majorities(cell_cons, 'cluster',
-                                      c('Dillon', 'Marques', 'Michki', 'Nguyen'))
+source('scripts/calibration.R')
+f <- pda_iso(holdout$score, holdout$correct)   # per reference
+p <- pda_calibrate(calls$Dillon_score, 'Dillon', holdout)
 ```
 
-The consensus is a vote among reference-specific vocabularies and biases, not
-independent biological agreement. Report the agreement count and the per-reference
-calls beside it.
+Hold out a stratified 20% of each reference (at least five cells per label), map
+those cells back to the remaining 80%, and keep the score/correct pairs. A
+reference counts as confident at a calibrated precision target that Ethan sets;
+record the target and the accuracy it implies. A cell is `uncertain` when no
+reference reaches it. The support count is a count of confident references, not a
+joint probability and not cross-vocabulary agreement.
 
-Completion: a cell-level consensus table and a cluster-level majority table, both
-with the agreement count or fraction.
+Completion: a calibration table, a per-cell calibrated table and a run record
+stating the holdout design, target and implied accuracy.
 
-## 7. Visualise the calls
+## 7. Cross-check with query-side panels
 
-Use the house categorical style from **single-cell-plot-style**. Produce:
+Score marker panels on the query itself and compare with the transferred call.
+Scale each gene across cells, average within panel, then average per cluster, so
+0 is the dataset average (`pda_panel_scores`). Report `none` when no panel exceeds
+0.5: that means no enrichment relative to this dataset, not absence of the
+programme. Panels often share genes between stages, so a top panel is a ranking,
+not a definitive stage call. A confident transfer with no panel support is a
+discordance to report, not to explain away.
 
-1. a cluster-by-reference call heatmap: rows are clusters in numeric order,
-   columns are references plus the consensus, fill is the coarse call, and the
-   tile text is the fine call plus its within-cluster fraction;
-2. a query UMAP with two panels: the per-dataset consensus and the number of
-   references agreeing. Keep the query's accepted UMAP coordinates; do not
-   refit them for the figure.
+Completion: a cluster-by-panel score table and a written list of agreements and
+discordances.
+
+## 8. Visualise
+
+Use the house style from **single-cell-plot-style**. Produce:
+
+1. cluster-by-reference calls with fine label and fraction;
+2. label entropy by cluster and reference;
+3. calibrated support composition per cluster;
+4. reference support and calibrated precision on the query UMAP (do not refit);
+5. best-supported reference by cluster, annotated with region;
+6. provenance composition (published versus fallback labels);
+7. query-side panel scores, with the print threshold named.
 
 ```r
-long <- pda_calls_long(cluster_maj, c('Dillon', 'Marques', 'Michki', 'Nguyen'), coarse_map)
-p_heat <- pda_call_heatmap(long)
-umap_plots <- pda_consensus_umap(query_umap, cell_cons,
-                                 c('Dillon', 'Marques', 'Michki', 'Nguyen'), coarse_map)
+pda_merge_by_cluster(cluster_table, marker_table)   # never bind by position
 ```
 
-Export 300 dpi JPEGs at quality 100 and save the plot-ready coordinates and call
-tables. State that the UMAP is the accepted display, not a new embedding.
+Join cluster tables by key with `pda_merge_by_cluster`; a lexicographic order
+(0, 1, 10, 11, 2) shifts rows when annotation is bound by position.
 
-Completion: two JPEGs, two plot-ready CSV files and a caption naming the
-references, the label ontology and the agreement definition.
-
-## 8. Validate and report
-
-Test the annotation against evidence the mapping did not use:
-
-- region and stage match between each reference and the query;
-- a held-out reference or sample, with the same coarse ontology;
-- label provenance and marker concordance for the stable calls;
-- the agreement distribution, not only the modal label.
-
-Report stable calls separately from reference-dependent and unresolved calls.
-Do not adopt a fine label such as `NB_typeI` as shared unless its markers are
-concordant across the references that support it.
-
-Completion: a validation record naming the held-out unit, the agreement
-distribution and every unresolved label; the report states the reference
-dependence.
+Completion: 300 dpi JPEGs, plot-ready CSVs, and captions naming the denominator,
+the calibration target and the panel threshold.
 
 ## Validation
 
-Run `Rscript --vanilla tests/test_consensus.R` from the skill root. The fixture
-uses synthetic data frames only, so it is a file utility and needs no persistent
-interpreter. The real-data run, activation prompts and limits are in
-[validation](references/validation.md); the metrics, mapping settings and observed
-failure modes are in [methods](references/methods.md).
+Run `Rscript --vanilla tests/test_consensus.R` and
+`Rscript --vanilla tests/test_calibration.R` from the skill root. On the real run,
+compare a marker row with its cluster to confirm the key join.
 
-Completion: the test passes from a clean shell and the validation record is dated.
+Report stable calls separately from reference-dependent and unresolved calls.
+Do not adopt a fine label as shared unless its markers are concordant across the
+references that support it. Record the run in
+[validation](references/validation.md) when the skill changes.
+
+Completion: both tests pass from a clean shell, and the record names the held-out
+unit, per-reference accuracy, the open-set fraction and every unresolved label.
 
 ## Decision request
 
 1. **Reference set and region match.** Which references, and is each region
    (central brain, optic lobe, VNC) appropriate for the query?
-2. **Label ontology.** Which coarse categories, and which fine labels are
-   comparable across references?
-3. **Route.** Joint reference or per-dataset mapping, given the within-label
-   mixing evidence?
-4. **Consensus rule.** Tie handling, minimum agreement for a call, and whether an
-   unresolved category is allowed.
-5. **Validation design.** Which held-out reference or sample, and what agreement
-   or marker evidence counts as support?
+2. **Label ontology.** Each reference's own labels, or an approved harmonised
+   vocabulary? If harmonised, which fine labels are comparable?
+3. **Route and consensus.** Joint or per-dataset, and is a consensus wanted?
+4. **Reference subsetting.** Any author-defined restriction and score floor?
+5. **Confidence target.** Which calibrated precision counts as confident, given
+   the accuracy it implies?
+6. **Panel threshold.** What counts as marker support, and are `none` calls
+   reported as unresolved?
+7. **Validation design.** Which held-out unit, and what marker or region evidence
+   counts as support?
 
 Each choice changes the labels downstream. Continue only independent work whose
 result does not depend on the answer.
 
 ## Limits
 
-- The consensus is a vote, not replication; correlated references inflate
-  apparent agreement.
-- Seurat transfer scores are similarity scores, not calibrated probabilities.
+- Calibration measures internal consistency with the reference's own labels, not
+  biological truth. A broad reference can be confidently wrong about a tumour.
+- Holdout calibration uses a smaller reference than the query does, so the query
+  estimate is, if anything, slightly conservative.
+- The support count is not cross-vocabulary agreement; two references can be
+  confident and still disagree.
 - Region mismatch (VNC or optic lobe against a brain tumour) can dominate the
-  nearest call.
-- The synthetic tests check the helper logic, not the biology.
-- A joint embedding that looks mixed in a UMAP may still separate within labels;
-  report the within-label fraction.
+  nearest call; report its share.
+- The synthetic tests check helper logic, not the biology.
