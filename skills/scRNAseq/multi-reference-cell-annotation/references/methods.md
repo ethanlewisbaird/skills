@@ -82,17 +82,43 @@ fraction across references is below 0.4. Report provenance as the share of cells
 using a published label versus a broad fallback, and region as the reference's
 anatomical scope with a match flag (brain, VNC, optic lobe, whole CNS).
 
+## Reference distance
+
+A call can be internally consistent yet far from every reference cell, so
+calibration is not a novelty measure. Project the query into each reference PCA:
+scale with the reference gene means and standard deviations, then multiply by the
+reference loadings. Divide the nearest-reference distance by the median
+nearest-neighbour distance among reference cells, so ~1 means "as close as
+reference cells are to one another". Exact search in 30 dimensions is near brute
+force, so use a stratified sample of about 30,000 reference cells and measure the
+baseline in the same sample. Record the projection, the sample size and the
+ratio; report the minimum ratio across references per cell.
+
 ## Figure construction
 
-- Heatmap: rows are clusters in numeric order, columns are references, fill is
-  the reference (calls) or a sequential scale (entropy). Tile text is fine label
-  and fraction, or the entropy value.
-- Composition bars: one unit per figure (percent), stacked support categories
-  from a fixed qualitative palette, with the denominator in the subtitle.
-- UMAP: use the accepted query coordinates; do not refit. Continuous panels use
-  the feature palette with shared limits; categorical panels use the category
-  palette with a legend.
-- Marker heatmaps use a diverging scale anchored at 0 with symmetric limits.
+- Calls heatmap: rows are clusters in numeric order, columns are references, fill
+  is the reference. Tile text is fine label and fraction.
+- Per-reference label map: one UMAP panel per reference, coloured by that
+  reference's own labels. Keep the ten most frequent labels and show the rest as
+  grey `other` when a palette would recycle; state the cut.
+- Entropy heatmap: sequential scale, 0 is unanimous; print the value.
+- Support bars: percent of each cluster by number of confident references, fixed
+  qualitative palette, denominator in the subtitle.
+- Distance figure: UMAP of the minimum ratio with squished limits, per-cluster
+  boxplots, and a cluster-by-reference tile of median ratios.
+- Region figure: plot only the rare categories (VNC-only, no confident
+  reference); the remainder is the non-VNC share, so a 100% stacked bar wastes
+  space.
+- Score distributions: boxplots, not violins. Thousands of cells collapse a
+  violin into a line, and the question is the low tail.
+- Concordance: row percentages of panel top against each reference label, with
+  each row summing to 100%; annotate tiles at 5% or more.
+- Stability: mean agreement with the full-reference call over repeated 80%
+  reference subsamples, as a cluster-by-reference tile; state the seed count.
+- Composition across objects: tile of label percent per object, facets per
+  reference with free y.
+- Dotplots: panel genes in the discordant clusters, house green scale 0-2.5,
+  group order fixed numerically.
 - Export JPEG at 300 dpi and quality 100; save the plot-ready coordinate and call
   tables.
 

@@ -153,15 +153,13 @@ discordances.
 
 ## 8. Visualise
 
-Use the house style from **single-cell-plot-style**. Produce:
-
-1. cluster-by-reference calls with fine label and fraction;
-2. label entropy by cluster and reference;
-3. calibrated support composition per cluster;
-4. reference support and calibrated precision on the query UMAP (do not refit);
-5. best-supported reference by cluster, annotated with region;
-6. provenance composition (published versus fallback labels);
-7. query-side panel scores, with the print threshold named.
+Use the house style from **single-cell-plot-style**. The minimum set is the
+cluster-by-reference calls, label entropy, calibrated support, calibrated
+precision and support on the query UMAP (do not refit), the best-supported
+reference by region, provenance, and the query-side panel scores. Add
+per-reference label maps, distance-to-reference novelty, panel dotplots,
+panel-label concordance and a subsampling-stability heatmap when the claim
+depends on them. Conventions are in [methods](references/methods.md#figure-construction).
 
 ```r
 pda_merge_by_cluster(cluster_table, marker_table)   # never bind by position

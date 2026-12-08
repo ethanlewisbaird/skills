@@ -129,3 +129,28 @@ The synthetic tests validate helper logic and key joins, not biological labels.
 Calibration measures consistency with each reference's own vocabulary, not whether
 a tumour cell has a normal counterpart. The holdout is one random 80/20 split, so
 small references carry sampling error, and no permuted-label null was run.
+
+### 2026-12-08 — visualisation batch
+
+Both SCENTINEL objects were run through the expanded figure set: the integrated
+gal+RNAi query (57,851 cells; 36,950 tumour) and the September 2024 object (43,777
+cells; 22,876 tumour), in session `scentinel-annotation-nguyen-r` (Slurm 50038).
+
+- Reference distance was measured by projecting each object into each reference
+  PCA with the reference gene means and standard deviations, then taking the
+  nearest of a stratified 30,000-cell reference sample. Median minimum ratio was
+  1.78 in the query and 1.68 in sep24; Marques was the most distant reference
+  (median 2.75 in the query).
+- Stability used three seeds and an 80% stratified reference subsample. Mean
+  agreement with the full-reference call was Dillon 0.92, Marques 0.86, Michki
+  0.94, Nguyen 0.96 in the query and 0.93, 0.89, 0.99, 0.96 in sep24.
+- The panel-label concordance check confirmed the expected pairs
+  (`mature neuron` 95% `stage_mature`, `Interneurons` 100%, `New-born neurons - 8`
+  100% `stage_gmc`) and showed that most neuroblast calls have no panel above 0.5.
+- One defect was fixed during the batch: a distance heatmap was initially plotted
+  from per-cell values instead of per-cluster medians, and the composite figure
+  titles collided. Both were corrected and the figures re-rendered.
+
+What this does not establish: the projection is an approximation (missing genes
+contribute zero), the baseline is measured in a 30,000-cell sample, three seeds
+give coarse stability resolution, and distance is not biological novelty.
