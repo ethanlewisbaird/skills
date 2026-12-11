@@ -25,11 +25,11 @@ signed scores are covered below.
 - Apply `sc_feature_style()` to each feature/map panel. Its palette matches the
   reference's `cols`: the first 18 colours of `colorRamps::matlab.like2(20)`, then
   `deeppink2`, `deeppink3`, and `deeppink4`.
-- For new Seurat feature plots use `pt.size = 0.3`, `order = TRUE`, `label = FALSE`,
+- For new Seurat feature plots use `pt.size = 0.1`, `order = TRUE`, `label = FALSE`,
   centre titles at size 10, and keep the existing assay, normalisation, scoring
-  method and transformation. `0.5` is too heavy on a dense UMAP: it fills gaps and
-  hides cluster boundaries; adapt it only for density or output size, and preserve
-  explicitly requested labels.
+  method and transformation. 0.1 is Ethan's default: on a 40,000-cell UMAP larger
+  points fill gaps, hide cluster boundaries and merge saturation bands into solid
+  blocks. Adapt only for sparse data or output size; preserve requested labels.
 - For MAGIC-imputed expression use `max.cutoff = "q99"`, matching the pipeline's
   published figures. Each gene is clipped at its own 99th percentile, so colour
   bars are not comparable between genes in one grid — say so. Keep the analysis's
@@ -42,27 +42,22 @@ signed scores are covered below.
   existing out-of-range policy through the helper's scale arguments when needed.
   A replacement ggplot scale with `limits = NULL` can lose Seurat's shared limits;
   `keep.scale = "feature"` alone is insufficient after replacing that scale.
-- Apply components to every plot in a split list, or use patchwork's `&` operator
-  when all affected plots should receive them. Keep categorical cluster maps
-  separate. Share a legend only when its numerical mapping is identical.
+- Apply the components to every panel, or use patchwork's `&` when all should
+  receive them. Keep categorical cluster maps separate; share a legend only when
+  its numerical mapping is identical.
 
 ```r
 # Standard multi-gene feature grid on a MAGIC-imputed assay.
 plots <- lapply(genes, function(g) {
   Seurat::FeaturePlot(seu, features = g, assay = "MAGIC_SCT", reduction = "umap",
-                      order = TRUE, pt.size = 0.3, label = FALSE,
+                      order = TRUE, pt.size = 0.1, label = FALSE,
                       max.cutoff = "q99") +
     sc_feature_style()
 })
 p <- patchwork::wrap_plots(plots, ncol = 3)
-```
 
-```r
-# plots: existing per-genotype ggplots for one feature.
-# feature_limits: the shared numeric limits from this analysis's cutoff policy.
-plots <- lapply(plots, function(p) {
-  p + sc_feature_style(limits = feature_limits)
-})
+# Per-genotype panels of one feature. feature_limits: the shared numeric limits.
+plots <- lapply(plots, function(p) p + sc_feature_style(limits = feature_limits))
 ```
 
 ## Tile heatmaps of signed scores
@@ -73,13 +68,11 @@ need a scale anchored at zero, because the midpoint is the interpretation.
 
 - Use a **diverging** scale with a light neutral midpoint and symmetric limits, for
   example `#3B4CC0` → `#F2F2F2` → `#B40426` with `oob = scales::squish`. Do not use
-  the feature palette or any sequential ramp (viridis, magma, blues): a sequential
-  ramp puts the neutral value at one end, so magnitude and direction cannot be read
-  separately.
+  the feature palette or a sequential ramp (viridis, magma, blues): it puts the
+  neutral value at one end, so magnitude and direction cannot be read separately.
 - Set `limits = c(-L, L)` from the displayed values taken together, and keep the
   same pair across panels that share a feature. State whether rows are standardised
-  per feature; standardising changes the question from absolute level to relative
-  ordering.
+  per feature, which changes the question from absolute level to relative ordering.
 - Sequential scales remain correct for non-negative quantities: expression level,
   fraction of expressing cells, accessibility counts.
 
@@ -91,13 +84,9 @@ diverging_fill <- function(name, limit) {
 }
 ```
 
-Keep legend encodings distinct: if shape already encodes a method, do not also
-draw a second legend with circles for a different aesthetic. Encode one variable
-per aesthetic, and drop a legend when the subtitle already explains it.
-
 ## Heatmaps: units, orientation and subtitles
 
-- Use **one unit per figure**. For composition or proportion heatmaps, use percent
+- Use **one unit per figure**. For composition heatmaps, use percent
   (0–100) on both the fill scale and any printed value, and name the legend
   `Percent of sample` or `Percent of query cluster`. Do not put fractions in the
   legend and percentages in the tiles. Tables may keep fractions with explicit
@@ -109,8 +98,7 @@ per aesthetic, and drop a legend when the subtitle already explains it.
   figure shows. Examples: `Percent of each sample's cells assigned to each
   reference label; columns sum to 100%` and `Percent of each query cluster's cells
   assigned to each reference label; query-cluster columns sum to 100%`.
-- In dense heatmaps, print values only above a threshold such as 20%; the printed
-  value must use the same unit as the fill.
+- Print values in dense heatmaps only above about 20%, in the same unit as the fill.
 - Signed difference heatmaps use percentage points, a diverging scale anchored at
   zero, and a subtitle naming the baseline and sign convention, for example
   `May minus flp in percentage points; positive means enriched in May`.
@@ -125,7 +113,7 @@ ggplot(long, aes(sample, reference_label, fill = percent)) +
             size = 2.2) +
   scale_fill_gradient(low = "#f7f7f7", high = "#08519c") +
   labs(title = "Reference-label composition",
-       subtitle = "Percent of each sample's cells assigned to each reference label; columns sum to 100%.",
+       subtitle = "Percent of cells per sample; columns sum to 100%.",
        x = NULL, y = "Reference label", fill = "Percent of sample")
 ```
 
@@ -207,7 +195,7 @@ dimensions, normally 300 dpi and quality 100, adjusted for readable text and pan
 count. Keep the existing base theme/layout unless a change is needed to match
 the settings above. Update the maintained analysis script/report generator so
 rerenders retain the style. Record the helper's source path and skills Git commit
-with the analysis's existing run information; use that revision to reproduce an
-older figure. Verify colour endpoints, shared limits, legends, and readable labels
-in the resulting plots. Use the project's persistent-analysis and scheduler rules
-when working with real analysis objects.
+in the run information so an older figure can be reproduced. Verify colour
+endpoints, shared limits, legends, and readable labels in the resulting plots. Use
+the project's persistent-analysis and scheduler rules when working with real
+analysis objects.

@@ -10,7 +10,7 @@ Reusable agent skills for scientifically rigorous, productive bioinformatics wor
 | [persistent-analysis](skills/persistent-analysis/SKILL.md) | Reuse loaded R/Seurat and Python interpreters across tasks/conversations through private Slurm queues; supports existing manual sessions and new tmux/screen workers. |
 | [seurat-qc-clustering](skills/scRNAseq/seurat-qc-clustering/SKILL.md) | Interactive Seurat QC and clustering: flexible inputs/metadata, dataset-specific QC, capture-aware doublets, diagnostic plots, user-selected sweeps and checkpoint resume in persistent R. |
 | [batch-effect-diagnostics](skills/scRNAseq/batch-effect-diagnostics/SKILL.md) | Diagnose sample-associated structure before integration: mixed-cluster pseudobulk, depth-matched cross-sample distances, covariate attribution, ambient limits and reference-label consistency. Includes reusable R functions and a synthetic test. |
-| [single-cell-plot-style](skills/scRNAseq/single-cell-plot-style/SKILL.md) | Ethan's default feature/module-map palette, shared feature limits, 0.3 pt points with q99 clipping on MAGIC-imputed expression, and white-to-forest-green expression dotplots on a 0–2.5 colour scale. Includes reusable R plot components. |
+| [single-cell-plot-style](skills/scRNAseq/single-cell-plot-style/SKILL.md) | Ethan's default feature/module-map palette, shared feature limits, 0.1 pt points with q99 clipping on MAGIC-imputed expression, and white-to-forest-green expression dotplots on a 0–2.5 colour scale. Includes reusable R plot components. |
 | [single-cell-differential-expression](skills/scRNAseq/single-cell-differential-expression/SKILL.md) | Within-state condition contrasts: exploratory Seurat screens, raw-count pseudobulks, sample/design gates and replicated edgeR QL tests. |
 | [scrna-integration](skills/scRNAseq/scrna-integration/SKILL.md) | Integration model comparison after diagnostics: paired mixing metrics, displacement versus composition change, detached-island evidence, representation and tuning sweeps, and correction-versus-preservation tables. |
 | [scenic-regulon-inference](skills/scRNAseq/scenic-regulon-inference/SKILL.md) | Transcription-factor regulon inference and evaluation: log-normalized loom gates, seeded GRNBoost2, cisTarget pruning, target-set-aware consensus, AUCell and RSS, permuted-expression and shuffled-adjacency controls, and condition limits. |
@@ -287,11 +287,12 @@ validity.
 2026-11-05 (Slurm job 40501; R 4.4.2, ggplot2 4.0.2, scales 1.4.0,
 colorRamps 2.3.4): shared feature-colour mappings across different panel ranges,
 retained negative scores, dotplot endpoint saturation, explicit palette overrides,
-and 300 dpi JPEG export. These checks did not load scientific analysis objects.
+and 300 dpi JPEG export. Checks did not load analysis objects.
 Revised 2026-12-11 after a SCENTINELsep24 marker grid: default point size reduced
-from 0.5 to 0.3, and `max.cutoff = "q99"` recorded as the convention for
-MAGIC-imputed feature plots. Both corrections came from Ethan; the earlier version
-had let the reference's raw range stand in for the pipeline's clipping policy.
+from 0.5 to 0.3, then to 0.1 once 0.3 still merged cells on a 43,777-cell UMAP, and
+`max.cutoff = "q99"` recorded as the convention for MAGIC-imputed feature plots.
+All three corrections came from Ethan; the original version had let the reference's
+raw range stand in for the pipeline's clipping policy and adopted its point size.
 
 `single-cell-differential-expression` passed skill validation and 19 synthetic R
 checks on 2026-11-06 in Slurm job 40677. Checks cover aggregation/metadata alignment,
