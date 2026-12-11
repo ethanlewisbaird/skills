@@ -25,13 +25,16 @@ signed scores are covered below.
 - Apply `sc_feature_style()` to each feature/map panel. Its palette matches the
   reference's `cols`: the first 18 colours of `colorRamps::matlab.like2(20)`, then
   `deeppink2`, `deeppink3`, and `deeppink4`.
-- For new Seurat feature plots use `pt.size = 0.5`, `order = TRUE`, and
-  `label = FALSE`; centre feature titles at size 10. Adapt point size when density
-  or output dimensions require it, and preserve explicitly requested labels.
-- Preserve the existing assay, normalization, scoring method, transformation,
-  limits, and cutoff policy. The reference's `q99` is an example, not a universal
-  cutoff. Retain negative module scores. The dotplot range below applies only to
-  expression dotplots.
+- For new Seurat feature plots use `pt.size = 0.3`, `order = TRUE`, `label = FALSE`,
+  centre titles at size 10, and keep the existing assay, normalisation, scoring
+  method and transformation. `0.5` is too heavy on a dense UMAP: it fills gaps and
+  hides cluster boundaries; adapt it only for density or output size, and preserve
+  explicitly requested labels.
+- For MAGIC-imputed expression use `max.cutoff = "q99"`, matching the pipeline's
+  published figures. Each gene is clipped at its own 99th percentile, so colour
+  bars are not comparable between genes in one grid — say so. Keep the analysis's
+  cutoff policy for other assays and retain negative module scores; the dotplot
+  range below is dotplot-only.
 - For each feature, use identical numerical colour limits across genotype panels
   (and other panels directly compared). Determine those limits from the analysis's
   existing policy using all displayed groups together. Pass the same pair to
@@ -42,6 +45,17 @@ signed scores are covered below.
 - Apply components to every plot in a split list, or use patchwork's `&` operator
   when all affected plots should receive them. Keep categorical cluster maps
   separate. Share a legend only when its numerical mapping is identical.
+
+```r
+# Standard multi-gene feature grid on a MAGIC-imputed assay.
+plots <- lapply(genes, function(g) {
+  Seurat::FeaturePlot(seu, features = g, assay = "MAGIC_SCT", reduction = "umap",
+                      order = TRUE, pt.size = 0.3, label = FALSE,
+                      max.cutoff = "q99") +
+    sc_feature_style()
+})
+p <- patchwork::wrap_plots(plots, ncol = 3)
+```
 
 ```r
 # plots: existing per-genotype ggplots for one feature.
@@ -100,9 +114,8 @@ per aesthetic, and drop a legend when the subtitle already explains it.
 - Signed difference heatmaps use percentage points, a diverging scale anchored at
   zero, and a subtitle naming the baseline and sign convention, for example
   `May minus flp in percentage points; positive means enriched in May`.
-- Keep one scale within a figure. Do not rescale each panel separately; if panels
-  use different denominators, use a separate figure or a shared scale covering all
-  panels.
+- Do not rescale each panel separately; if panels use different denominators, use a
+  separate figure or one shared scale covering all panels.
 
 ```r
 # Percent composition heatmap: one unit, categories on y, subtitle states denominator.
