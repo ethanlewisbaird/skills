@@ -341,9 +341,10 @@ vote, and the VNC/optic-lobe references are regional sensitivity, not ground tru
 around the per-dataset no-consensus route and per-reference calibration (1,600
 words, 12 sections, structural checker clean). Both R test files pass from a clean
 shell (R 4.4.3; data frames only, file-utility exemption). Held-out accuracy was
-0.89–0.96 per reference, but a transfer score of 0.5 corresponded to 42–56%
-accuracy, so the fixed 0.5 cutoff was replaced by an isotonic score-to-accuracy
-curve; Ethan chose a 0.7 confidence target (71–80% implied accuracy). On the
+0.89–0.96 per reference, but transfer scores below 0.5 corresponded to 42–56%
+accuracy (versus 90–97% at or above 0.5), so the fixed 0.5 cutoff was replaced by
+an isotonic score-to-accuracy curve; Ethan chose a 0.7 confidence target
+(71–80% implied accuracy). On the
 57,851-cell query, 1.8% of tumour cells then had no confident reference and 66%
 had at least three; the September 2024 object was 0.05% and 78%. The revision
 recorded two observed defects: `isoreg` returns fitted values in sorted-score
