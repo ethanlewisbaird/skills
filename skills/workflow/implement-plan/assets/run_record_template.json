@@ -1,0 +1,39 @@
+{
+  "question": "",
+  "approval": {
+    "approver": "Ethan Lewis Baird",
+    "date": "",
+    "plan": "logs/plan.md"
+  },
+  "command": "",
+  "commit": {
+    "git": "",
+    "uncommitted_source_changes": ""
+  },
+  "inputs": [
+    {
+      "path": "",
+      "version": "",
+      "cells": null,
+      "samples": null
+    }
+  ],
+  "parameters": {
+    "seed": null
+  },
+  "environment": {
+    "record": ""
+  },
+  "execution": {
+    "backend": "slurm_persistent",
+    "persistent_session": "",
+    "slurm_job_id": "",
+    "backend_detail": "",
+    "exemption": "",
+    "approval_reference": ""
+  },
+  "status": {
+    "state": "completed",
+    "reason": ""
+  }
+}

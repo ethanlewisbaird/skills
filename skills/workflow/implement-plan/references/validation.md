@@ -63,3 +63,53 @@ are untested in use.
 
 The gate now reads blocked entries from `logs/decisions.md`, and the Methods
 summary is drawn from the chosen entries rather than from a table in the plan.
+
+## 2026-12-15 — checkable future run records
+
+### Scope
+
+Ethan approved a forward-looking record template and checker after the OpenCode
+history audit found no explicit `implement-plan` activation in the 2026-11-14 to
+2026-12-13 session corpus and heterogeneous execution records across projects.
+Existing records and project schemas are not migrated. This is a file-only
+infrastructure change: no research object was loaded, no persistent worker or
+Slurm allocation was required, and no network was used.
+
+### Functional tests
+
+Run from the skill root:
+
+```bash
+python3 tests/test_check_run_record.py
+```
+
+All 14 tests pass with Python 3.12. They cover a valid Slurm-backed record;
+missing persistent-session and Slurm-job rejection; valid and invalid
+unscheduled GPU execution; valid and invalid file-utility exemptions; missing
+seed and uncommitted-source declarations; a failed status without a reason;
+successful and unsuccessful CLI exits; malformed JSON; and input-file hash
+preservation. The unscheduled red cases reproduce the observed failure mode of
+an execution without a Slurm job but without a documented exemption or approval
+reference. The checker uses only the Python standard library.
+
+### Structural check and installation
+
+```text
+PASS implement-plan: 897 words, 9 sections, 7 completion criteria,
+1 reference pointer, 0 errors, 0 warnings
+```
+
+`./sync_skills.py install` and `./sync_skills.py check` report `linked` in both
+discovery roots. The activation description is unchanged, so the 2026-11-23 cold
+read still applies: approved-plan execution and checkpoint resume trigger the
+skill; method selection, report writing and scientific debugging remain
+neighbours.
+
+### Limits
+
+The tests validate the record parser and its required-field rules. They do not
+show that a recorded session or job actually existed, that the run was
+scientifically valid, or that the workflow was followed. No end-to-end execution
+through `implement-plan` was present in the audited session corpus, so the
+sequence, checkpoint gates and deviation stop remain unvalidated in use. The new
+JSON format applies to future records only.

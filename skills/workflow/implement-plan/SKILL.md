@@ -86,13 +86,18 @@ second one; the fields below are the minimum either way.
 | inputs | object path, version, cell and sample counts |
 | parameters | every value that changes the result, including the seed |
 | environment | package versions or the environment record |
-| session and job | persistent session name and Slurm job ID |
+| execution | backend, persistent session and Slurm job, or the explicit exemption |
 | status | completed, failed or partial, with the reason |
 
-An empty session name or job ID means the run is incomplete: rerun it under the
-worker and update the record. A file-only stage states its exemption instead.
+For a new JSON record, copy the [run-record template](assets/run_record_template.json)
+and run the [record checker](scripts/check_run_record.py). Extend an existing
+project schema instead of migrating it. Slurm-backed object work needs a
+non-empty session and job. A file-only stage states why no research object was
+loaded. An unscheduled host records its persistent or detached session, backend,
+reason and decision or approval reference; a missing Slurm job is valid only in
+that exempt branch.
 
-Completion: every field is filled or its exemption stated.
+Completion: every field is filled or its exemption stated, and the checker passes.
 
 ## Update the narrative and commit
 
@@ -117,5 +122,9 @@ Completion: the next skill is named, or the stage is closed with its result.
 ## What this skill does not do
 
 It does not choose or revise a method, turn a result into a biological
-conclusion, or write the report. Development checks are in
-[the validation record](references/validation.md).
+conclusion, or write the report.
+
+## Validation
+
+Run `python3 tests/test_check_run_record.py`. The fixtures, red cases and limits
+are in [the validation record](references/validation.md).

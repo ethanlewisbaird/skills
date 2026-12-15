@@ -26,7 +26,7 @@ Reusable agent skills for scientifically rigorous, productive bioinformatics wor
 | [grill-analysis](skills/workflow/grill-analysis/SKILL.md) | Relentless design interview in numbered rounds: methodological decisions separated from operational ones, facts looked up rather than asked, and each decision appended to `logs/decisions.md` with the alternatives it beat. Owns the project-record layout. |
 | [to-analysis-plan](skills/workflow/to-analysis-plan/SKILL.md) | Synthesise a settled design into a frozen `logs/plan.md`; decisions stay in `logs/decisions.md`, where an unresolved method is blocked with options and a recommendation, and each figure names a falsifying outcome. |
 | [writing-for-agents](skills/workflow/writing-for-agents/SKILL.md) | Fork of the upstream guide to writing documents agents consume: context pointers, information hierarchy, completion criteria and pruning. |
-| [implement-plan](skills/workflow/implement-plan/SKILL.md) | Execute a frozen plan on the persistent worker: plan and object gates, dependency order, checkpoint reuse, validation-first checks, a run record with session and job, then the narrative update. |
+| [implement-plan](skills/workflow/implement-plan/SKILL.md) | Execute a frozen plan on the persistent worker: plan and object gates, dependency order, checkpoint reuse, validation-first checks, a checkable run record with session and job or an explicit exemption, then the narrative update. |
 | [analysis-retro](skills/workflow/analysis-retro/SKILL.md) | Retro on a session: read transcript, run records and Git history, then propose severity-ordered edits, preferring a deterministic check over a prose rule. |
 | [wayfinder](skills/workflow/wayfinder/SKILL.md) | Map an effort too large for one session as a shared decision map: destination, frontier, fog of war, out of scope, one ticket per session. |
 | [research](skills/workflow/research/SKILL.md) | Delegate one question to a fresh-context agent: primary sources at the installed version, one cited note, linked from the decision it informs. |
@@ -79,6 +79,15 @@ which `grill-analysis` owns, and `analysis.md` stays a report. What this does
 not establish: no grilling round, plan execution, map, probe, questionnaire or
 debug loop has been run through the set, so activation remains a cold-read
 judgement and the workflow rules are unvalidated in use.
+
+**2026-12-15 — checkable execution records.** `implement-plan` now bundles a
+future-record JSON template, a standard-library checker and fourteen passing
+synthetic tests. Slurm-backed object work requires session and job identifiers;
+unscheduled execution requires its backend, reason and approval reference; a
+file-only stage states its exemption. The tests cover missing fields, controlled
+CLI exits and input preservation. This validates parser behaviour only: it does
+not prove that recorded runs occurred, and no end-to-end `implement-plan` run was
+present in the audited session history. Existing project records are unchanged.
 
 **2026-11-23 — migration and map revision.** `migrate-project` (1,261 words) passes
 the structural checker with no warnings, extracted from the three migrations above.
