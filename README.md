@@ -283,16 +283,18 @@ pointers resolved, activation prompts were recorded, and key quoted numbers were
 checked against retained analysis records; the checker does not judge scientific
 validity.
 
-`single-cell-plot-style` passed skill validation and synthetic R checks on
-2026-11-05 (Slurm job 40501; R 4.4.2, ggplot2 4.0.2, scales 1.4.0,
-colorRamps 2.3.4): shared feature-colour mappings across different panel ranges,
-retained negative scores, dotplot endpoint saturation, explicit palette overrides,
-and 300 dpi JPEG export. Checks did not load analysis objects.
-Revised 2026-12-11 after a SCENTINELsep24 marker grid: default point size reduced
-from 0.5 to 0.3, then to 0.1 once 0.3 still merged cells on a 43,777-cell UMAP, and
-`max.cutoff = "q99"` recorded as the convention for MAGIC-imputed feature plots.
-All three corrections came from Ethan; the original version had let the reference's
-raw range stand in for the pipeline's clipping policy and adopted its point size.
+`single-cell-plot-style` now bundles seven synthetic R fixture groups
+([validation record](skills/scRNAseq/single-cell-plot-style/references/validation.md)),
+re-run on 2026-12-15 with R 4.4.2, ggplot2 4.0.2, scales 1.4.0 and colorRamps
+2.3.4. They cover shared feature-colour mappings, retained negative scores,
+dotplot endpoint saturation, explicit palette overrides, categorical overflow,
+cluster order and 300 dpi JPEG export. A mutant that ignored shared limits failed
+as required. The original 2026-11-05 report (Slurm job 40501) did not retain its
+test file, so the new suite is the reproducible baseline. Separately, Ethan's
+visual corrections on a 43,777-cell UMAP reduced point size from 0.5 to 0.3 to
+0.1 and recorded `max.cutoff = "q99"` for MAGIC-imputed expression. These tests
+validate helper mechanics, not a universal point size, clipping policy or
+biological interpretation.
 
 `single-cell-differential-expression` passed skill validation and 19 synthetic R
 checks on 2026-11-06 in Slurm job 40677. Checks cover aggregation/metadata alignment,

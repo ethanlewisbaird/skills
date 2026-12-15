@@ -199,3 +199,9 @@ in the run information so an older figure can be reproduced. Verify colour
 endpoints, shared limits, legends, and readable labels in the resulting plots. Use
 the project's persistent-analysis and scheduler rules when working with real
 analysis objects.
+
+## Validation
+
+Run `Rscript --vanilla tests/test_single_cell_plot_style.R` to check the helper
+on synthetic data. See [the validation record](references/validation.md) for the
+command, red control, real-data visual check and limits.
