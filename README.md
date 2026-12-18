@@ -19,6 +19,7 @@ Reusable agent skills for scientifically rigorous, productive bioinformatics wor
 | [multi-reference-cell-annotation](skills/scRNAseq/multi-reference-cell-annotation/SKILL.md) | Multi-reference query annotation: within-label mixing gate, joint versus per-dataset route, each reference's published labels with provenance, per-cluster entropy and region, per-reference calibration on held-out cells, open-set support, marker-panel cross-check and the seven-figure reporting set. |
 | [ambient-rna-removal](skills/scRNAseq/ambient-rna-removal/SKILL.md) | Per-capture SoupX and CellBender estimation, visible rho gates, cell-call ownership, and verification that corrected counts reached the accepted object. |
 | [spatial-segmentation-cell-matrix](skills/spatial/spatial-segmentation-cell-matrix/SKILL.md) | Spatial transcriptomics segmentation and cell/region × gene matrix generation: platform audit, pixel-scale gate, method triage including segmentation-free, assignment preservation, Xenium Explorer bundle addition without duplication, and capture/boundary/marker-coherence evaluation. |
+| [nanoCT-epigenetic-landscape](skills/epigenetics/nanoct-epigenetic-landscape/SKILL.md) | Interactive 3D nanoCT epigenetic landscapes for one region or a CSV: H3K27ac, H3K27me3, EP and optional RNA surfaces on the RNA UMAP, with high H3K27ac red, approved settings and persistent-worker checks. |
 | [orthologue-coverage](skills/orthologue-coverage/SKILL.md) | Cross-species signature feasibility: stable-ID resolution, reciprocal score-best versus broader mapping, paralogue ambiguity and assayed/expressed coverage. Includes a metadata-only audit helper. |
 | [human-relevancy-evaluation](skills/human-relevancy-evaluation/SKILL.md) | Human relevancy of a non-human disease model: claim ladder, bulk pan-disease resemblance, conserved signature, family and coexpression scoring, disease specificity, SAMap state mapping, annotation transfer, calibration nulls and measurement audits. |
 | [scientific-report-writing](skills/scientific-report-writing/SKILL.md) | Paper-style report from existing results: summary, claim-led Results, reproducible Methods and Limitations in `analysis.md`, viewed in VS Code, with technical provenance maintained separately. |
@@ -41,6 +42,8 @@ The scRNA-seq collection is under `skills/scRNAseq/`. Install the complete
 Slurm, and the companion persistent-analysis workflow.
 
 The spatial collection is under `skills/spatial/`.
+
+The epigenetics collection is under `skills/epigenetics/`.
 
 The agent workflow collection is under `skills/workflow/`. The chain is
 `grill-analysis` → `to-analysis-plan` → `implement-plan` →
@@ -459,6 +462,19 @@ a 57,851-cell object (persistent session `scentinel-lineage-r`, Slurm job 46638)
 exercised the partition, composition, resolution and size-matched adjacency steps
 and produced the size-bias and not-assessable rules now in the skill. The fixtures
 validate software behaviour; neither run establishes a biological lineage.
+
+`nanoct-epigenetic-landscape` passed the structural checker with zero errors or
+warnings and 21 synthetic Python tests on 2026-12-18
+(`/usr/bin/python3 tests/test_landscape_3d.py`; Python 3.10.12, NumPy 1.24.2,
+SciPy 1.10.1, Plotly 5.13.0, pysam 0.20.0). The tests cover region/CSV parsing,
+`chr`-prefix and missing-chromosome fragment checks, zero-coverage intervals,
+barcode alignment, EP sign, shrinkage order invariance, kNN transfer, synthetic
+surface peak recovery, high-ac-red palettes, colour limits and 3-versus-4-panel
+HTML round-trips. The completed 2026-12-17 merged01 run supplied known-answer
+evidence against archived `ENH:nvy1` HTML; the new helper is synthetic and loads
+no research object. This validates software behaviour, not biological activity or
+regulatory causality; activation was checked by manual cold-read prompts recorded
+in the skill's [validation record](skills/epigenetics/nanoct-epigenetic-landscape/references/validation.md).
 
 On an HPC, run resource-consuming checks through your scheduler. The skill can also be checked with Codex's official `skill-creator/scripts/quick_validate.py` when available.
 
