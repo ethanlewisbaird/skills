@@ -104,7 +104,10 @@ For external Assay5 objects with split layers, inspect them before a deliberate
 Skill checkpoints are plain Seurat RDS objects with workflow state in
 `seu@misc$qc_clustering`: representation, original assay, inputs/provenance, history,
 stage and current partition identity. They remain usable by downstream Seurat code.
-`qc_resume()` can assert stage and project. For a historical RDS without this state,
+`qc_resume()` can assert stage and project. A checkpoint is a full Seurat object;
+retain only the accepted/current object and explicit downstream-needed checkpoints,
+and archive superseded ones through **storage-reconciliation** before writing
+another full copy. For a historical RDS without this state,
 load once using `readRDS()` in the persistent initializer, then explicitly adopt it.
 There is no automatic restart, checkpoint discovery, overwrite, or replay.
 

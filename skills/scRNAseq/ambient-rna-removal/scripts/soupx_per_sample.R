@@ -13,7 +13,7 @@ suppressPackageStartupMessages({
 
 parse_args <- function(args) {
   out <- list(samples = NULL, cellranger = NULL, clusters = NULL, out = NULL,
-              round_to_int = FALSE, force_accept = FALSE)
+              round_to_int = FALSE, force_accept = FALSE, save_adjusted = FALSE)
   i <- 1L
   while (i <= length(args)) {
     key <- args[i]
@@ -24,6 +24,7 @@ parse_args <- function(args) {
     else if (key == "--out") out$out <- value
     else if (key == "--round-to-int") { out$round_to_int <- TRUE; i <- i - 1L }
     else if (key == "--force-accept") { out$force_accept <- TRUE; i <- i - 1L }
+    else if (key == "--save-adjusted") { out$save_adjusted <- TRUE; i <- i - 1L }
     else stop("unknown argument: ", key)
     i <- i + 2L
   }
@@ -71,7 +72,9 @@ main <- function() {
     message("Ambient estimate: ", sample)
     fit <- estimate_capture(sample, opt$cellranger, clusters, opt$force_accept)
     adjusted <- adjustCounts(fit$sc, roundToInt = opt$round_to_int)
-    saveRDS(adjusted, file.path(opt$out, paste0(sample, "_soupx_adjusted.rds")))
+    if (isTRUE(opt$save_adjusted)) {
+      saveRDS(adjusted, file.path(opt$out, paste0(sample, "_soupx_adjusted.rds")))
+    }
     profile <- fit$sc$soupProfile
     profile$gene <- rownames(profile)
     write.csv(profile, file.path(opt$out, paste0(sample, "_soup_profile.csv")), row.names = FALSE)

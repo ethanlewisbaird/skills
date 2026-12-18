@@ -39,9 +39,11 @@ Completion: the probe form is chosen and its size is stated.
 
 ## Keep it off the accepted object
 
-Run on the persistent worker, and load the accepted object read-only. Write any
-result to a checkpoint named `probe_<question>_<date>`, never over an accepted
-checkpoint and never into a shared object.
+Run on the persistent worker, and load the accepted object read-only. Prefer a
+memory-only probe or a small table; if a full probe checkpoint is unavoidable,
+write it to a checkpoint named `probe_<question>_<date>`, never over an accepted
+checkpoint and never into a shared object. Follow **storage-reconciliation** before
+creating or removing a full probe object.
 
 No persistence, no side effects on the project's metadata, no edits to the pipeline
 that the real run depends on.

@@ -22,4 +22,7 @@ d3 <- se_attribute_pcs(pcs, metadata, "sample_id",
 # predictions <- read.csv("tables/reference_predictions.csv")
 # d5 <- se_reference_consistency(predictions, focal, clusters = clusters)
 
-saveRDS(list(d1 = d1, d2 = d2, d3 = d3), "objects/batch_diagnostics.rds")
+dir.create("tables", recursive = TRUE, showWarnings = FALSE)
+write.csv(d1, "tables/batch_diagnostics_mixed_cluster_pseudobulk.csv", row.names = FALSE)
+write.csv(d2, "tables/batch_diagnostics_cross_sample_distance.csv", row.names = FALSE)
+write.csv(d3, "tables/batch_diagnostics_pc_attribution.csv", row.names = FALSE)

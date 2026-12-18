@@ -54,9 +54,9 @@ Completion: a transcript_id→cell_id table with a unique-key check, a mask or b
 
 Convert to the platform import format and build counts from the same assignment. Build the polygon file from cells with at least one assigned transcript, not from every mask label, and keep the mask label count and the polygon feature count as separate numbers. Record the feature count and the file md5; a polygon file rebuilt from the mask can silently reintroduce labels that no transcript supports. For Xenium, `xeniumranger import-segmentation` accepts transcript assignments and viz polygons; keep the `experiment_<method>.xenium` pointer. Build the cell × gene matrix from assigned transcripts, not a stale bundle table, and write native import files plus an AnnData/CellxGene-ready matrix with spatial coordinates.
 
-Add the method to an existing Xenium Explorer bundle; do not duplicate shared inputs. The bundle owns one `transcripts.zarr.zip`, `morphology_focus/`, `aux_outputs/` and `gene_panel.json`; a method contributes only its cell/feature zarr and analysis files plus a root pointer. `xeniumranger import-segmentation` writes a standalone `outs` that copies the shared payload; move the method files into the shared bundle, rewrite the pointer, verify every referenced path, then delete the standalone copy.
+Add the method to an existing Xenium Explorer bundle; do not duplicate shared inputs. The bundle owns one `transcripts.zarr.zip`, `morphology_focus/`, `aux_outputs/` and `gene_panel.json`; a method contributes only its cell/feature zarr and analysis files plus a root pointer. `xeniumranger import-segmentation` writes a standalone `outs` that copies the shared payload; move the method files into the shared bundle, rewrite the pointer, verify every referenced path, then delete the standalone copy. After the evaluation table is recorded, keep full assignment/bundle outputs only for accepted or explicitly comparative methods; archive unused method outputs and method-specific inputs through **storage-reconciliation**, never leaving one full copy per candidate method.
 
-Completion: import files, a counts matrix whose IDs match the assignment, and an experiment pointer plus method directory with no duplicated payload.
+Completion: import files, a counts matrix whose IDs match the assignment, an experiment pointer plus method directory with no duplicated payload, and no unused method copies left local.
 
 ## Evaluate the matrix
 
@@ -91,6 +91,7 @@ Completion: the run record and matrix path are written, the evaluation table is 
 4. Reference and markers: platform default, scRNA reference, combined normal + tumour reference, and the marker rule.
 5. Validation design: reference partition, denominator, ROI area, null, and whether a manual region is required.
 6. Bundle inclusion: add to the existing Xenium Explorer bundle, and confirm no shared input is duplicated.
+7. Which methods' full outputs are retained locally after evaluation; archive the rest via **storage-reconciliation**.
 
 ## Validation
 

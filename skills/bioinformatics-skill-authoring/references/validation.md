@@ -69,3 +69,11 @@ of a skill it inspects or any biological conclusion.
 
 Source baseline: commit `59f5b34` on `main`, before this skill was added.
 Skill commit: `906e02e` (`Add bioinformatics skill authoring workflow and checker`).
+
+## Storage-waste prevention revision — 2026-12-18
+
+Documentation-only change: added the storage save/checkpoint gate pointing to
+**storage-reconciliation**, so full object copies are not retained per stage,
+model or candidate policy. Official structural checker passed; existing
+functional tests were not rerun for this prose-only revision. This does not
+establish independent-agent behavior or change scientific decisions.

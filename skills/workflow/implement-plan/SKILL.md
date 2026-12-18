@@ -41,15 +41,18 @@ Completion: a live session is named, and its Slurm job is in the run record.
 ## Run the stages in order
 
 Follow the plan's dependency order and reuse the checkpoints it names. A stage
-that modifies the object writes a new checkpoint with a name and a date; an
-accepted object is never overwritten in place.
+that modifies the object writes a new full checkpoint only when the plan names an
+explicit accepted or downstream-needed checkpoint; an accepted object is never
+overwritten in place. Otherwise persist derived tables and coordinates and discard
+the in-memory model. Before saving another full copy, archive the superseded
+checkpoint through **storage-reconciliation**.
 
 Persist plot-ready derived data (embeddings, assignments, cluster and sample
 metadata) before discarding a model. Re-running a fit to recolour a figure is a
 defect, not a cost of the work.
 
-Completion: each stage has its checkpoint path, and no accepted object was
-overwritten.
+Completion: each stage has its checkpoint or table path, no accepted object was
+overwritten, and no unneeded full object is retained.
 
 ## Validate before the stage that could break it
 

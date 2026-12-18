@@ -113,3 +113,11 @@ scientifically valid, or that the workflow was followed. No end-to-end execution
 through `implement-plan` was present in the audited session corpus, so the
 sequence, checkpoint gates and deviation stop remain unvalidated in use. The new
 JSON format applies to future records only.
+
+## Storage-waste prevention revision — 2026-12-18
+
+Documentation-only change: added the storage save/checkpoint gate pointing to
+**storage-reconciliation**, so full object copies are not retained per stage,
+model or candidate policy. Official structural checker passed; existing
+functional tests were not rerun for this prose-only revision. This does not
+establish independent-agent behavior or change scientific decisions.

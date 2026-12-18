@@ -143,3 +143,11 @@ The login-node orchestration command `python tests/test_launchers.py` created on
 - Base-R sinks capture R-level output, messages and warnings. Direct native-library/subprocess file-descriptor writes may reach the original terminal/startup log instead; redirect important subprocess output explicitly. Full arbitrary native-R stdout capture was not established.
 - Host sandbox permissions must allow writes to the selected registry and project. This skill does not grant permissions or authorize destructive analysis operations.
 - Claude Code/OpenCode runtime behavior was not tested. There is no automatic registry cleanup, checkpointing, worker restart, task replay or object reload.
+
+## Storage-waste prevention revision — 2026-12-18
+
+Documentation-only change: added the storage save/checkpoint gate pointing to
+**storage-reconciliation**, so full object copies are not retained per stage,
+model or candidate policy. Official structural checker passed; existing
+functional tests were not rerun for this prose-only revision. This does not
+establish independent-agent behavior or change scientific decisions.

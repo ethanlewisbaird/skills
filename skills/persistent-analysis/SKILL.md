@@ -47,7 +47,7 @@ Use `--session NAME run analysis.R` (or `.py`) for a bounded wait, or `submit an
 
 Scripts execute sequentially in the chosen interpreter and project working directory. R expressions use `.GlobalEnv`; Python uses the attached user namespace. New variables persist. Join task-created background work before returning; fire-and-forget threads/futures would break sequential mutation assumptions.
 
-Keep plot-ready derived data before discarding a provisional model. Write its coordinates, assignments and sample/cluster metadata to the analysis directory (for example `tables/<comparison>_umap.csv`) and retain the object while the comparison is under review. A persistent worker avoids reloading inputs; it cannot recover a derived object that a script removed. Do not rerun a fitting or integration step only to recolour or replot a result.
+Keep plot-ready derived data before discarding a provisional model. Write its coordinates, assignments and sample/cluster metadata to the analysis directory (for example `tables/<comparison>_umap.csv`) and retain the object while the comparison is under review. A persistent worker avoids reloading inputs; it cannot recover a derived object that a script removed. Do not rerun a fitting or integration step only to recolour or replot a result. Keep one accepted central object per dataset; write downstream results as sidecar tables unless Ethan accepts a new full object. Before saving or removing a large checkpoint, follow **storage-reconciliation**.
 
 ## Verify outputs
 

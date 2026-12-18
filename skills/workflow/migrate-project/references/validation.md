@@ -64,3 +64,11 @@ completed-and-reported and completed-unreported branches are still reasoned, not
 exercised, and a project whose records exist only in a notebook was not tested.
 No project without Git was migrated. Nothing here establishes that a migrated
 record improves a later session.
+
+## Storage-waste prevention revision — 2026-12-18
+
+Documentation-only change: added the storage save/checkpoint gate pointing to
+**storage-reconciliation**, so full object copies are not retained per stage,
+model or candidate policy. Official structural checker passed; existing
+functional tests were not rerun for this prose-only revision. This does not
+establish independent-agent behavior or change scientific decisions.

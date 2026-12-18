@@ -8,6 +8,7 @@ Reusable agent skills for scientifically rigorous, productive bioinformatics wor
 | --- | --- |
 | [bioinformatics-socratic-mentor](skills/bioinformatics-socratic-mentor/SKILL.md) | Delegate computation while keeping the scientific reasoning visible: explanation-first plain-language reporting in every reply, five modes, opt-in assessment, scientific validity safeguards, and optional private learning records. |
 | [persistent-analysis](skills/persistent-analysis/SKILL.md) | Reuse loaded R/Seurat and Python interpreters across tasks/conversations through private Slurm queues; supports existing manual sessions and new tmux/screen workers. |
+| [storage-reconciliation](skills/workflow/storage-reconciliation/SKILL.md) | Prevent and reconcile storage waste: save gates, sidecar table exports, safe SMB archive verification, manifests, canonical-object audit and `/home` path migration. |
 | [seurat-qc-clustering](skills/scRNAseq/seurat-qc-clustering/SKILL.md) | Interactive Seurat QC and clustering: flexible inputs/metadata, dataset-specific QC, capture-aware doublets, diagnostic plots, user-selected sweeps and checkpoint resume in persistent R. |
 | [batch-effect-diagnostics](skills/scRNAseq/batch-effect-diagnostics/SKILL.md) | Diagnose sample-associated structure before integration: mixed-cluster pseudobulk, depth-matched cross-sample distances, covariate attribution, ambient limits and reference-label consistency. Includes reusable R functions and a synthetic test. |
 | [single-cell-plot-style](skills/scRNAseq/single-cell-plot-style/SKILL.md) | Ethan's default feature/module-map palette, shared feature limits, 0.1 pt points with q99 clipping on MAGIC-imputed expression, and white-to-forest-green expression dotplots on a 0–2.5 colour scale. Includes reusable R plot components. |
@@ -97,6 +98,20 @@ and resolved tickets share one scheme. Neither is used end to end yet: no ticket
 has been resolved into a `D` entry, and only the live-question branch of the
 migration classification has been exercised.
 
+**2026-12-18 — storage-reconciliation and prevention gates.** New
+`storage-reconciliation` skill (1,145 words, 11 sections) bundles
+`archive_paths.py` and `audit_storage.py`; six archive-helper tests and three
+audit-helper tests pass on synthetic fixtures, including protected-path refusal,
+tar symlink preservation, failed size verification leaving local files intact and
+stale-path/README detection. `AGENTS.md` now points to the skill and moved the
+long canonical/archive history to `~/.config/opencode/references/storage_and_canonical.md`.
+Existing skills received storage gates: no full object per model/stage/candidate,
+no duplicate shared inputs, archive-before-delete, and an opt-in SoupX adjusted
+matrix flag; ambient provenance and batch-effect diagnostic tests passed after
+the changes. What this does not establish: live SMB upload behavior, independent
+agent compliance, or that every existing project README already declares its
+canonical object; a project audit is still required before the `/home` move.
+
 ## Using the workflow
 
 The workflow turns a question into a recorded decision, a frozen plan, a run with
@@ -120,6 +135,7 @@ skill disagree, the skill is authoritative and this page is the bug.
 | A method's behaviour needs checking against its source | `research` |
 | A choice cannot be settled on paper | `pilot-probe` |
 | A session cost too much, or an error escaped | `analysis-retro` |
+| A large object, duplicate checkpoint, archive cleanup or `/home` move is needed | `storage-reconciliation` |
 | An existing project needs decision and run records | `migrate-project` |
 
 ### The chain

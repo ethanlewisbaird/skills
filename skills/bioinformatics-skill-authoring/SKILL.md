@@ -207,6 +207,9 @@ by default.
   clean.
 - No rule is duplicated, no environment is restated, and no tutorial voice
   remains.
+- No instruction creates a second full copy of an accepted object or duplicates
+  shared inputs; derived outputs are tables unless an accepted object is explicitly
+  required, and large-object cleanup names the archive-before-delete gate.
 
 ## Validation
 

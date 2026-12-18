@@ -42,3 +42,13 @@ Known limits:
 - D2 is density-sensitive and not a formal batch test.
 - D4 requires per-sample ambient estimates; a global profile cannot attribute.
 - D5 depends on the reference model, mapping policy and query covariate coverage.
+
+## Storage-waste prevention revision — 2026-12-18
+
+Changed the example configuration to write the three diagnostics tables as CSV
+files in `tables/` instead of one `objects/batch_diagnostics.rds` list.
+`Rscript --vanilla tests/test_diagnostics.R` passed after the change (fixture
+mixed-cluster similarity, depth-matched displacement, partial sample R2 and
+reference composition); R parse check passed. The asset itself was not run
+against a research object; this validates the bundled diagnostics script and
+the table-writing form only.

@@ -88,7 +88,10 @@ sets, and a TF-name mean conflates them.
 
 Completion: a consensus GMT, an annotated table with the support and Jaccard
 columns, and a high-confidence subset. `scripts/consensus_regulons.py` builds
-these.
+these. Keep per-run adjacency/ctx files only while building the consensus and
+controls; once the consensus and calibration tables are recorded, archive or
+remove superseded run directories through **storage-reconciliation**. Do not save
+a full copy of the accepted object per run.
 
 ## Score activity and specificity
 

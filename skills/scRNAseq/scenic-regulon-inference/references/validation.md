@@ -77,3 +77,11 @@ in `pyscenic/logs/run_record.md`; the 2024 audit is in
 - The Imp/Syp correlations and overlaps are broad and do not show that Imp or
   Syp regulates the inferred TFs.
 - Software behaviour and stability are not a biological conclusion.
+
+## Storage-waste prevention revision — 2026-12-18
+
+Documentation-only change: added the storage save/checkpoint gate pointing to
+**storage-reconciliation**, so full object copies are not retained per stage,
+model or candidate policy. Official structural checker passed; existing
+functional tests were not rerun for this prose-only revision. This does not
+establish independent-agent behavior or change scientific decisions.

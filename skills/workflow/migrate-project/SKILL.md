@@ -31,6 +31,10 @@ record written after the fact cannot recover what was decided at the time.
 Completion: every project in scope is classified, with the evidence for the class
 (last commit, report presence, recent activity).
 
+Storage cleanup, duplicate-object archiving and moving the data root to `/home`
+are **storage-reconciliation**, not part of record adoption. Keep this skill's
+inventory read-only and leave existing paths unchanged.
+
 ## Inventory it read-only
 
 For each live question, record without changing anything:

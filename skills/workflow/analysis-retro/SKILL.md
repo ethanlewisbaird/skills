@@ -35,6 +35,7 @@ Adapted from the upstream retro, in the order that usually pays:
 | Worker and state | stale session, second writer, object reloaded for a recolour, fitting rerun for a plot, expensive exploration | a stage cost more than it should |
 | Record completeness | missing session name, Slurm job, commit, seed or input version | a run cannot be reproduced from its record |
 | Navigation | the accepted object, checkpoint, script or run record took searching | the session spent time finding something it had used before |
+| Storage waste | multiple full object checkpoints, duplicated inputs, unarchived raw runs or per-method outputs left local | project size grows or a save duplicates an accepted object or shared input |
 | Skill drift | a skill teaches a superseded setting, an earlier dataset's value or a command that no longer exists | a skill was loaded and misled |
 | AGENTS.md | duplicated rules, no-ops, standing instructions that belong in a check | the steering file grew or contradicted itself |
 | Tool economy | repeated object loads, full-table reads, token-expensive calls | an expensive call repeated |

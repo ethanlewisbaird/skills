@@ -133,3 +133,11 @@ cluster-based doublet fit and the updated test expectations. Job `46013` covered
 final helper with `class_column` removal and direct cell indexing. The run record is
 `logs/validation_record.R`; generated fixtures were removed. This validates software
 behaviour, not the doublet policy or thresholds of any real dataset.
+
+## Storage-waste prevention revision — 2026-12-18
+
+Documentation-only change: added the storage save/checkpoint gate pointing to
+**storage-reconciliation**, so full object copies are not retained per stage,
+model or candidate policy. Official structural checker passed; existing
+functional tests were not rerun for this prose-only revision. This does not
+establish independent-agent behavior or change scientific decisions.

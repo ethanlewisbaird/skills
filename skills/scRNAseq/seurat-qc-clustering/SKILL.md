@@ -149,9 +149,13 @@ the relevant stage, including concrete API examples and stage-specific checks.
   result in the narrative. Retain a rejected experiment only as the summary the
   project standards require.
 - Save/resume checkpoints only at explicit, useful stages. `qc_checkpoint()` writes a
-  Seurat RDS with provenance; `qc_resume()` loads only the identified checkpoint.
-  Do not put `readRDS()` in repeatable plot scripts. Legacy RDS files can be read once
-  in an initializer and explicitly adopted after validating metadata and assays.
+  full Seurat RDS with provenance; `qc_resume()` loads only the identified checkpoint.
+  Keep one accepted/current object and only checkpoints an explicit downstream stage
+  needs. Before writing another full checkpoint, archive or replace the superseded one
+  through **storage-reconciliation**; never retain every candidate-sweep object. Prefer
+  the workflow's tables when they carry the result. Do not put `readRDS()` in repeatable
+  plot scripts. Legacy RDS files can be read once in an initializer and explicitly
+  adopted after validating metadata and assays.
 - Keep one compact record and execution log per substantive run. `qc_run_record()`
   records commands, inputs, settings, seed, environment, source hashes/status and Slurm
   identity. Persistent queue task logs can supply execution output; record session,

@@ -36,7 +36,11 @@ Rscript scripts/soupx_per_sample.R --samples NW,NM_1,NM_2,NMA \
 The script writes one row per capture: rho, whether the automatic estimate passed
 SoupX's own gate or was overridden, droplet and cell counts, the shared-profile
 fraction, and the top 10 soup genes. It records the gate result instead of hiding
-it, because overriding a rejected rho is a decision that must be visible.
+it, because overriding a rejected rho is a decision that must be visible. It writes
+only summary and soup-profile tables by default; pass `--save-adjusted` only when
+an accepted object will be built from those corrected matrices. After corrected
+counts are adopted or compared, archive raw CellBender/SoupX intermediates and
+unused matrices through **storage-reconciliation**.
 
 Check the estimate before using it:
 
@@ -119,3 +123,5 @@ entries, plus a third matrix that matches neither. It checks match detection eve
 when cells or genes are reordered and subset, and that an unmatched object is
 reported as unknown rather than silently attributed. This validates software
 behaviour, not a biological conclusion.
+
+See [validation](references/validation.md) for the dated storage revision record.

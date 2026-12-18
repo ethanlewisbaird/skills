@@ -117,9 +117,12 @@ fixed across models, and vary one axis per sweep:
 
 Score every model with `integ_model_summary()` and persist each model's embedding
 and assignments to `tables/` before its object is discarded, so a later recolour or
-replot does not require a refit.
+replot does not require a refit. Do not save a full Seurat object per model; keep
+only the accepted model object and archive or remove superseded model checkpoints
+through **storage-reconciliation**.
 
-Completion: one row per model in one table, each row traceable to saved coordinates.
+Completion: one row per model in one table, each row traceable to saved coordinates,
+and no full object retained per candidate model.
 
 ## Weigh correction against preservation
 
@@ -164,3 +167,5 @@ The fixture has two shared states, one focal-enriched state and a detached islan
 shared across samples. It checks ARI symmetry and identity, focal purity, neighbour
 composition of the island, and the preservation summary's marker and reference
 handling. This validates software behaviour, not a biological conclusion.
+
+See [validation](references/validation.md) for the dated storage revision record.
