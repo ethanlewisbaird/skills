@@ -49,12 +49,12 @@ From the skills repository, with the verified environment:
 
 ```bash
 srun --partition=fast --ntasks=1 --cpus-per-task=2 --mem=8G --time=00:20:00 \
-  /data/ebaird/miniconda3/envs/R_process7/bin/Rscript --vanilla \
+  /home/ebaird/miniconda3/envs/R_process7/bin/Rscript --vanilla \
   'skills/scRNAseq/seurat-qc-clustering/tests/test_workflow.R'
 
 srun --partition=fast --ntasks=1 --cpus-per-task=1 --mem=5G --time=00:05:00 \
-  env PATH=/data/ebaird/miniconda3/envs/R_process7/bin:/data/ebaird/miniconda3/bin:/usr/bin:/bin \
-  /data/ebaird/miniconda3/bin/python 'skills/scRNAseq/seurat-qc-clustering/tests/test_persistent.py'
+  env PATH=/home/ebaird/miniconda3/envs/R_process7/bin:/home/ebaird/miniconda3/bin:/usr/bin:/bin \
+  /home/ebaird/miniconda3/bin/python 'skills/scRNAseq/seurat-qc-clustering/tests/test_persistent.py'
 ```
 
 These use synthetic fixtures and a test-owned temporary queue worker. Private queue

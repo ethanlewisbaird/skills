@@ -20,7 +20,7 @@ were instruction reviews, not new independent-agent behavioral tests.
 
 The revised `examples/plot_umap.R` passed a synthetic Slurm check as job `40459`:
 `srun --partition=fast --ntasks=1 --cpus-per-task=1 --mem=4G --time=00:05:00`
-with `/data/ebaird/miniconda3/envs/R_process7/bin/Rscript --vanilla`, serial
+with `/home/ebaird/miniconda3/envs/R_process7/bin/Rscript --vanilla`, serial
 BLAS/OpenMP, R 4.4.2, Seurat 5.3.0 and SeuratObject 5.1.0. The fixture used seed 1,
 a 20-gene/12-cell count matrix and an assigned two-dimensional embedding. It verified
 unchanged object state, registered output, a closed graphics device and no implicit

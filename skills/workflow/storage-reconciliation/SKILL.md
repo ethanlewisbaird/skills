@@ -143,7 +143,7 @@ mount works from `~/.local/bin`, and the stale-root audit is clean.
 - No cleanup script prunes directories recursively or touches `.git` internals.
 - Shared references and accepted objects are protected explicitly.
 - Agent-facing docs use relative paths or one documented root, never a new
-  hard-coded `/data/ebaird` path.
+  hard-coded `/home/ebaird` path.
 
 ## Decision request
 

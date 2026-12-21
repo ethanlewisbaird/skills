@@ -11,7 +11,7 @@ to local project storage before running computation.
 Use the system `gio` because the conda `gio` on PATH lacks the SMB backend:
 
 ```bash
-PATH=/usr/bin:/bin:/usr/sbin:/sbin /data/ebaird/.local/bin/mnt-storage
+PATH=/usr/bin:/bin:/usr/sbin:/sbin /home/ebaird/.local/bin/mnt-storage
 ```
 
 `mnt-storage` pipes the credentials from `~/.smbcred-scentinel` and refreshes the

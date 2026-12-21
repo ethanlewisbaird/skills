@@ -3,7 +3,7 @@
 ## 2026-11-30
 
 Completed the coexpression-conservation run in the same analysis
-(`/data/ebaird/RNA_and_ATAC/analysis/TCGA_analysis/`). The run used 8,705 fly
+(`/home/ebaird/RNA_and_ATAC/analysis/TCGA_analysis/`). The run used 8,705 fly
 tumour cells and 8,000 neoplastic 10x cells from four held-out GBmap studies
 (Couturier2020, Bhaduri2020, Wang2019, Wang2020; 2,000 each), with reciprocal
 top-partner conservation at k=10 and a k=5/10/20/50 sweep. Persistent session
@@ -49,7 +49,7 @@ sensitivity-only.
 ## 2026-11-20
 
 Converted from the completed fly neuroblast tumour versus human glioma analysis at
-`/data/ebaird/RNA_and_ATAC/analysis/TCGA_analysis/` (2026-11-05 to 2026-11-17).
+`/home/ebaird/RNA_and_ATAC/analysis/TCGA_analysis/` (2026-11-05 to 2026-11-17).
 The source run included bulk pan-cancer ranking, conserved program and family
 scoring, disease specificity, SAMap state mapping, calibration nulls, HPO/TCGA
 annotation transfer and measurement audits. Accepted outputs and run records are

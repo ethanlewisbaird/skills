@@ -7,7 +7,7 @@ Run from the skill root on 2026-11-20.
 | Command | Environment | Result |
 | --- | --- | --- |
 | `python3 tests/test_evaluate_assignments.py` | system Python 3.12, pandas 3.1, pyarrow 26 | pass |
-| `/data/ebaird/miniconda3/envs/sainsc/bin/python tests/test_check_platform_inputs.py` | sainsc env, tifffile 2026.10.15 | pass |
+| `/home/ebaird/miniconda3/envs/sainsc/bin/python tests/test_check_platform_inputs.py` | sainsc env, tifffile 2026.10.15 | pass |
 
 `test_evaluate_assignments.py` covers a perfect assignment, a merged method cell,
 a split reference cell, unmatched transcripts, duplicate transcript IDs, and a
@@ -26,7 +26,7 @@ reported PASS on 2026-11-20: 1,503 words, 12 sections, 9 completion criteria,
 
 Installed with `./sync_skills.py install`; both `~/.agents/skills` and
 `~/.config/opencode/skills` report `linked`, and the checker passes from the
-installed path. Initial release commit `a3712c3` in `/data/ebaird/skills`.
+installed path. Initial release commit `a3712c3` in `/home/ebaird/skills`.
 
 ## Activation prompts
 

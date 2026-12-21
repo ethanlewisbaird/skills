@@ -8,7 +8,7 @@ license: MIT
 
 Use Ethan's preferred style unless he requests an override. Read the existing
 plotting code first and apply this style to the plots in scope. The reference is
-`/data/ebaird/scRNAseq/pipeline/scRNAseq_pipeline/core/4-composition_DEG_signatures.r`.
+`/home/ebaird/scRNAseq/pipeline/scRNAseq_pipeline/core/4-composition_DEG_signatures.r`.
 The bundled [R helper](scripts/single_cell_plot_style.R) holds the exact colours
 and theme settings; source it from this skill's resolved installation directory.
 Dependencies are `ggplot2`, `scales`, and `colorRamps`; Seurat is needed for the

@@ -7,7 +7,7 @@ future and RhpcBLASctl; clustering sweep layouts use patchwork. Check these in t
 chosen compute environment; do not install packages automatically to hide a mismatch.
 Marker dotplot squishing uses scales, normally already present with Seurat/ggplot2.
 
-On Ethan's HPC, the existing `/data/ebaird/miniconda3/envs/R_process7` environment
+On Ethan's HPC, the existing `/home/ebaird/miniconda3/envs/R_process7` environment
 contains the dependencies. This is a verified candidate, not permission to switch a
 live interpreter or proof that it matches every project's accepted environment.
 
@@ -156,7 +156,7 @@ cutoffs, gene exclusions or cluster mappings from that export are defaults here.
 Runtime code and tests are independent of the pipeline repository.
 
 The maintained source is
-`/data/ebaird/skills/skills/scRNAseq/seurat-qc-clustering`, published at
+`/home/ebaird/skills/skills/scRNAseq/seurat-qc-clustering`, published at
 `https://github.com/ethanlewisbaird/skills/tree/main/skills/scRNAseq/seurat-qc-clustering`.
 Ethan's installation is a private copy at
 `/home/ebaird/.config/opencode/skills/seurat-qc-clustering`, discovered through

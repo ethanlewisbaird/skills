@@ -1,18 +1,18 @@
 # Migrating the data root to /home
 
-The current root is `/data/ebaird`; it is temporary. Treat the root as one
+The current root is `/home/ebaird`; it is temporary. Treat the root as one
 documented value rather than scattering it through new scripts and skills.
 
 ## Before moving
 
 1. Inventory active project roots, canonical objects, shared references, archive
-   manifests, symlinks and hard-coded `/data/ebaird` paths in scripts, READMEs
+   manifests, symlinks and hard-coded `/home/ebaird` paths in scripts, READMEs
    and agent-facing documents. Use `scripts/audit_storage.py` with
-   `--stale-pattern /data/ebaird` and record the count.
+   `--stale-pattern /home/ebaird` and record the count.
 2. Confirm the new root and its quota with Ethan. Preserve accepted objects,
    external references and archive mappings in the project READMEs.
 3. Copy `mnt-storage` to `~/.local/bin/mnt-storage` and ensure the profile check
-   and any automation invoke it there; do not depend on `/data/ebaird` during or
+   and any automation invoke it there; do not depend on `/home/ebaird` during or
    after migration.
 4. Archive or remove superseded bulk first so the move carries only accepted
    objects, kept tables, scripts and provenance. Follow the archive-before-delete

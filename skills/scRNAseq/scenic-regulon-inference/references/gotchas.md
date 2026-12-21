@@ -12,7 +12,7 @@ CP10K values are below ~15; counts can reach thousands.
 ## The input is gone or the recorded command cannot run
 
 The 2024 job script pointed to a loom under a deleted
-`/data/ebaird/scRNAseqreports` tree and to a `code/pyscenic.py` that did not
+`/home/ebaird/scRNAseqreports` tree and to a `code/pyscenic.py` that did not
 exist (the actual script was in `code/extra/`). The retained run could not be
 rerun. Keep the loom, its generating script, the exact command and hashes with
 the result.

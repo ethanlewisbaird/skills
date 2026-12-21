@@ -1,7 +1,7 @@
 # Worked example: fly neuroblast tumours versus human glioma
 
 Completed 2026-11-05 to 2026-11-17 at
-`/data/ebaird/RNA_and_ATAC/analysis/TCGA_analysis/`. This is a pattern
+`/home/ebaird/RNA_and_ATAC/analysis/TCGA_analysis/`. This is a pattern
 reference, not a reusable result: its reference choices, thresholds and
 comparators were dataset-specific and went through Ethan's decision protocol.
 

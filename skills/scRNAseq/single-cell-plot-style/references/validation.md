@@ -18,7 +18,7 @@ persistent-analysis and Slurm requirements therefore do not apply.
 Command, run from the skill root:
 
 ```bash
-/data/ebaird/miniconda3/envs/R_process7/bin/Rscript --vanilla \
+/home/ebaird/miniconda3/envs/R_process7/bin/Rscript --vanilla \
   tests/test_single_cell_plot_style.R
 ```
 

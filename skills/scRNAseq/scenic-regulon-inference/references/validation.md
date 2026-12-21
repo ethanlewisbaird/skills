@@ -3,8 +3,8 @@
 ## 2026-12-04 — synthetic test and real-data run
 
 Environment: Python 3.10.16 with `loompy`, `pandas`, `numpy`, `scipy`,
-`pyarrow` (`/data/ebaird/miniconda3/envs/pyscenic`); R 4.4.2 with Seurat 5.3.0
-(`/data/ebaird/miniconda3/envs/R_process7`).
+`pyarrow` (`/home/ebaird/miniconda3/envs/pyscenic`); R 4.4.2 with Seurat 5.3.0
+(`/home/ebaird/miniconda3/envs/R_process7`).
 
 ### Synthetic test
 

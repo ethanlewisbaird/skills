@@ -249,7 +249,7 @@ run_tests <- function() {
   fail(qc_report_update(file.path(fixture, "nonexistent.html"), sections), "Ask Ethan")
   fail(qc_save_plot(ggplot2::ggplot(), file.path(fixture, "bad.png")), ".jpeg")
   qc_run_record(file.path(skill, "logs", "validation_record.R"),
-                  command = paste("srun --partition=fast --ntasks=1 --cpus-per-task=2 --mem=8G --time=00:20:00 /data/ebaird/miniconda3/envs/R_process7/bin/Rscript --vanilla", shQuote(normalizePath(script_path))),
+                  command = paste("srun --partition=fast --ntasks=1 --cpus-per-task=2 --mem=8G --time=00:20:00 /home/ebaird/miniconda3/envs/R_process7/bin/Rscript --vanilla", shQuote(normalizePath(script_path))),
                   inputs = "Synthetic fixtures generated in tests/test_workflow.R; no research data",
                   parameters = list(expression = c(600L, 360L), captures = 2L, samples = 3L), seed = 73L,
                   source_root = system2("git", c("-C", shQuote(skill), "rev-parse", "--show-toplevel"), stdout = TRUE),

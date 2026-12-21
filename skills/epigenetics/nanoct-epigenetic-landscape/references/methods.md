@@ -2,7 +2,7 @@
 
 This skill was extracted from the completed 2026-12-17 regional 3D landscape run and its predecessors. The validated run record is
 `5kb_scglue/binlinks/merged01/bivalency/epigenetic_landscape_kv_enhancers/logs/2026-12-17_region_3D_summary_2L_8822257_8822506.md`
-under the project root `/data/ebaird/nanoCT`. All paths below are relative to that project root unless absolute. The validated output directory was initialized as its own Git repository at commit `c6fceefbc05cd90acdb43604ad8e58d30bd43e97`.
+under the project root `/home/ebaird/nanoCT`. All paths below are relative to that project root unless absolute. The validated output directory was initialized as its own Git repository at commit `c6fceefbc05cd90acdb43604ad8e58d30bd43e97`.
 
 ## Validated reference inputs
 
