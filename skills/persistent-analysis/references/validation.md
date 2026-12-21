@@ -151,3 +151,14 @@ Documentation-only change: added the storage save/checkpoint gate pointing to
 model or candidate policy. Official structural checker passed; existing
 functional tests were not rerun for this prose-only revision. This does not
 establish independent-agent behavior or change scientific decisions.
+
+## Worker umask for shared outputs — 2026-12-21
+
+Workers used `umask 077`, so R/Python tasks created analysis outputs as `600`
+and collaborators could not read them after the `/home/ebaird` migration.
+Changed worker launcher and CLI umask to `0002`; private state files remain
+`0700` directories and `0600` files via explicit `chmod`/`mkdir` modes and the
+`private()` gate. `python3 tests/test_bridge.py` passed protocol tests; Slurm
+integration tests still require running under an allocation. This changes
+output-file modes only and does not establish collaborator write access; use
+`chmod` or a shared group for write collaboration.

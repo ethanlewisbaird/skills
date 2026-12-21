@@ -535,7 +535,9 @@ def main():
 
 
 if __name__ == '__main__':
-    os.umask(0o077)
+    # Private queue/state files are chmod 600/700 explicitly; use 0002 so task
+    # outputs are readable by collaborators (the previous 0077 created 600 files).
+    os.umask(0o002)
     try:
         sys.exit(main())
     except (OSError, ValueError, subprocess.SubprocessError) as error:
